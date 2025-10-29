@@ -1,0 +1,67 @@
+{
+    "name": "crm-fe",
+    "version": "0.0.0",
+    "type": "module",
+    "scripts": {
+        "ng": "ng",
+        "start": "ng serve",
+        "build": "ng build",
+        "watch": "ng build --watch --configuration development",
+        "test": "ng test",
+        "serve:ssr:crm-fe": "node dist/crm-fe/server/server.mjs",
+        "lint": "ng lint"
+    },
+    "prettier": {
+        "printWidth": 100,
+        "singleQuote": true,
+        "overrides": [
+            {
+                "files": "*.html",
+                "options": {
+                    "parser": "angular"
+                }
+            }
+        ]
+    },
+    "private": true,
+    "dependencies": {
+        "@angular/common": "^20.3.7",
+        "@angular/compiler": "^20.3.7",
+        "@angular/core": "^20.3.7",
+        "@angular/forms": "^20.3.7",
+        "@angular/platform-browser": "^20.3.7",
+        "@angular/platform-server": "^20.3.7",
+        "@angular/router": "^20.3.7",
+        "@angular/ssr": "^20.3.7",
+        "express": "^5.1.0",
+        "glob": "^11.0.3",
+        "rimraf": "^6.0.1",
+        "rxjs": "^7.8.2",
+        "tslib": "^2.8.1"
+    },
+    "devDependencies": {
+        "@angular-eslint/builder": "^20.5.0",
+        "@angular-eslint/eslint-plugin": "^20.5.0",
+        "@angular-eslint/eslint-plugin-template": "^20.5.0",
+        "@angular-eslint/template-parser": "^20.5.0",
+        "@angular/build": "^20.3.7",
+        "@angular/cli": "^20.3.7",
+        "@angular/compiler-cli": "^20.3.7",
+        "@eslint/js": "^9.38.0",
+        "@types/express": "^5.0.5",
+        "@types/jasmine": "^5.1.12",
+        "@types/node": "^24.9.2",
+        "@typescript-eslint/eslint-plugin": "^8.46.2",
+        "@typescript-eslint/parser": "^8.46.2",
+        "angular-eslint": "20.5.0",
+        "eslint": "^9.38.0",
+        "jasmine-core": "^5.12.0",
+        "karma": "^6.4.4",
+        "karma-chrome-launcher": "^3.2.0",
+        "karma-coverage": "^2.2.1",
+        "karma-jasmine": "^5.1.0",
+        "karma-jasmine-html-reporter": "^2.1.0",
+        "typescript": "^5.9.3",
+        "typescript-eslint": "^8.46.2"
+    }
+}
