@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ElementRef, ViewChild, OnDestroy } from "@angular/core";
+import { Component, AfterViewInit, ElementRef, ViewChild, OnDestroy, inject } from "@angular/core";
 import { ChartConfiguration } from "chart.js";
 import { DataTable } from "simple-datatables";
 import { CommonModule } from "@angular/common";
@@ -18,7 +18,7 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
     @ViewChild("datatablesSimple")
     protected tableRef: ElementRef<HTMLTableElement> | null = null;
 
-    public constructor(protected readonly platformService: PlatformService) { }
+    protected readonly platformService = inject(PlatformService);
 
     protected readonly lineChartData: ChartConfiguration<"line">["data"] = {
         labels: ["Mar 1", "Mar 2", "Mar 3", "Mar 4", "Mar 5", "Mar 6", "Mar 7", "Mar 8", "Mar 9", "Mar 10", "Mar 11", "Mar 12", "Mar 13"],

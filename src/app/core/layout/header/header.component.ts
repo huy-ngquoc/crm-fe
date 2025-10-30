@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Renderer2 } from "@angular/core";
+import { AfterViewInit, Component, inject, Renderer2 } from "@angular/core";
 import { PlatformService } from "../../services/platform.util";
 
 @Component({
@@ -8,10 +8,8 @@ import { PlatformService } from "../../services/platform.util";
     templateUrl: "./header.component.html",
 })
 export class HeaderComponent implements AfterViewInit {
-
-    constructor(
-        private readonly platformService: PlatformService,
-        private readonly renderer: Renderer2) { }
+    private readonly platformService = inject(PlatformService);
+    private readonly renderer = inject(Renderer2);
 
     ngAfterViewInit(): void {
         if (!this.platformService.isBrowser()) {
