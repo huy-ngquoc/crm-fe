@@ -1,0 +1,39 @@
+import { AfterViewInit, Component, Renderer2 } from "@angular/core";
+import { PlatformService } from "../../services/platform.util";
+
+@Component({
+    standalone: true,
+    selector: "app-header",
+    imports: [],
+    templateUrl: "./header.component.html",
+})
+export class HeaderComponent implements AfterViewInit {
+
+    constructor(
+        private readonly platformService: PlatformService,
+        private readonly renderer: Renderer2) { }
+
+    ngAfterViewInit(): void {
+        if (!this.platformService.isBrowser()) {
+            return;
+        }
+
+        // Persist sidebar toggle between refreshes
+        if (localStorage.getItem("sb|sidebar-toggle") === "true") {
+            document.body.classList.toggle("sb-sidenav-toggled");
+        }
+    }
+
+    onToggleSidebar(event: Event): void {
+        event.preventDefault();
+
+        const has = document.body.classList.contains("sb-sidenav-toggled");
+        if (has) {
+            this.renderer.removeClass(document.body, "sb-sidenav-toggled");
+        } else {
+            this.renderer.addClass(document.body, "sb-sidenav-toggled");
+        }
+        localStorage.setItem("sb|sidebar-toggle", String(!has));
+    }
+}
+

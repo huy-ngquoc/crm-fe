@@ -21,13 +21,29 @@
                         "tsConfig": "tsconfig.app.json",
                         "inlineStyleLanguage": "scss",
                         "assets": [
+                            "src/favicon.ico",
+                            "src/assets",
                             {
                                 "glob": "**/*",
                                 "input": "public"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "node_modules/@fortawesome/fontawesome-free/webfonts",
+                                "output": "assets/webfonts"
                             }
                         ],
                         "styles": [
-                            "src/styles.scss"
+                            "src/styles.scss",
+                            "node_modules/bootstrap/dist/css/bootstrap.min.css",
+                            "node_modules/simple-datatables/dist/style.css",
+                            "node_modules/startbootstrap-sb-admin/dist/css/styles.css",
+                            "node_modules/@fortawesome/fontawesome-free/css/all.min.css"
+                        ],
+                        "scripts": [
+                            "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js",
+                            "node_modules/startbootstrap-sb-admin/dist/js/scripts.js",
+                            "node_modules/simple-datatables/dist/index.js"
                         ],
                         "server": "src/main.server.ts",
                         "outputMode": "server",
