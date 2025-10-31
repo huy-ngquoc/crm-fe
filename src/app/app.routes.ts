@@ -1,6 +1,7 @@
 import { Routes } from "@angular/router";
 
 const dashboardPath = "dashboard";
+const userPath = "user";
 
 export const routes: Routes = [
     {
@@ -13,6 +14,12 @@ export const routes: Routes = [
         loadComponent: () =>
             import("./features/dashboard/dashboard.component")
                 .then(m => m.DashboardComponent),
+    },
+    {
+        path: userPath,
+        loadComponent: () =>
+            import("./features/user/user.component")
+                .then(m => m.UserComponent),
     },
     {
         path: "**",
