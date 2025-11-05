@@ -1,0 +1,71 @@
+<h1 class="mt-4">Manage users</h1>
+<ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item">
+        <a href="/admin">Dashboard</a>
+    </li>
+    <li class="breadcrumb-item active">
+        User
+    </li>
+</ol>
+
+<div class="mt-sm-5 mt-1">
+    <div class="row">
+        <div class="col-12 mx-auto">
+            <div class="d-sm-flex justify-content-between">
+                <h2>Users table</h2>
+                <a class="btn btn-primary" href="/admin/user/create">Create a new user</a>
+            </div>
+        </div>
+    </div>
+    <hr />
+    <div class="row">
+        <div class="col-12 mx-auto">
+            <table mat-table [dataSource]="dataSource" matSort>
+
+                <ng-container matColumnDef="id">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>No.</th>
+                    <td mat-cell *matCellDef="let element">{{element.id}}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="fullName">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Full name</th>
+                    <td mat-cell *matCellDef="let element">{{element.fullName}}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="username">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Username</th>
+                    <td mat-cell *matCellDef="let element">{{element.username}}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="email">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+                    <td mat-cell *matCellDef="let element">{{element.email}}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="salutation">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Salutation</th>
+                    <td mat-cell *matCellDef="let element">{{element.salutation | textOr:"-" }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="roleCode">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Role code</th>
+                    <td mat-cell *matCellDef="let element">{{element.roleCode | textOr:"-" }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="jobTitle">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Job title</th>
+                    <td mat-cell *matCellDef="let element">{{element.jobTitle | textOr:"-" }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="managedByFullName">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Managed by</th>
+                    <td mat-cell *matCellDef="let element">{{element.managedByFullName | textOr:"-" }}</td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+            </table>
+        </div>
+    </div>
+</div>
