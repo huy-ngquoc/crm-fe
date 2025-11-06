@@ -5,7 +5,7 @@ import { MatSort, MatSortModule } from "@angular/material/sort";
 import { TextOrPipe } from "../../../shared/pipes/text-or.pipe";
 
 @Component({
-    templateUrl: "user.component.html",
+    templateUrl: "user.page.html",
     imports: [MatTableModule, TextOrPipe, MatSortModule],
 })
 export class UserComponent implements AfterViewInit {

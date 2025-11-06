@@ -7,8 +7,8 @@ export const routes: Routes = [
         component: MainLayoutComponent,
         children: [
             { path: "", pathMatch: "full", redirectTo: "dashboard" },
-            { path: "dashboard", loadComponent: () => import("./features/dashboard/dashboard.component").then(m => m.DashboardComponent) },
-            { path: "users", loadComponent: () => import("./features/users/components/user.component").then(m => m.UserComponent) },
+            { path: "dashboard", loadComponent: () => import("./features/dashboard/dashboard.page").then(m => m.DashboardComponent) },
+            { path: "users", loadComponent: () => import("./features/users/pages/user.page").then(m => m.UserComponent) },
         ],
     },
     {
