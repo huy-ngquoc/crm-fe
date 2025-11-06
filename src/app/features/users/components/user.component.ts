@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, ViewChild } from "@angular/core";
 import { MatTableDataSource, MatTableModule } from "@angular/material/table";
 import { UserBasicInfoResponseDto } from "../dtos/user-basic-info-response.dto";
-import { TextOrPipe } from "../../../core/pipes/text-or.pipe";
 import { MatSort, MatSortModule } from "@angular/material/sort";
+import { TextOrPipe } from "../../../shared/pipes/text-or.pipe";
 
 @Component({
     templateUrl: "user.component.html",

@@ -1,13 +1,13 @@
 import { AfterViewInit, Component, inject, Renderer2 } from "@angular/core";
-import { PlatformService } from "../../services/platform.util";
+import { PlatformService } from "../../../../shared/services/platform.service";
 
 @Component({
     standalone: true,
-    selector: "app-header",
+    selector: "app-main-header",
     imports: [],
-    templateUrl: "./header.component.html",
+    templateUrl: "./main-header.component.html",
 })
-export class HeaderComponent implements AfterViewInit {
+export class MainHeaderComponent implements AfterViewInit {
     private readonly platformService = inject(PlatformService);
     private readonly renderer = inject(Renderer2);
 
