@@ -49,7 +49,10 @@
                         "outputMode": "server",
                         "ssr": {
                             "entry": "src/server.ts"
-                        }
+                        },
+                        "allowedCommonJsDependencies": [
+                            "simple-datatables"
+                        ]
                     },
                     "configurations": {
                         "production": {

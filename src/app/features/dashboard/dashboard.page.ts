@@ -3,7 +3,7 @@ import { ChartConfiguration } from "chart.js";
 import { DataTable } from "simple-datatables";
 import { CommonModule } from "@angular/common";
 import { provideCharts, withDefaultRegisterables, BaseChartDirective } from "ng2-charts";
-import { PlatformService } from "../../shared/services/platform.service";
+import { PlatformService } from "../../core/services/platform.service";
 
 @Component({
     standalone: true,

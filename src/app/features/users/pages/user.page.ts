@@ -5,6 +5,7 @@ import { MatSort, MatSortModule } from "@angular/material/sort";
 import { TextOrPipe } from "../../../shared/pipes/text-or.pipe";
 
 @Component({
+    standalone: true,
     templateUrl: "user.page.html",
     imports: [MatTableModule, TextOrPipe, MatSortModule],
 })

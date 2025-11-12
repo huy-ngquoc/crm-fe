@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, inject, Renderer2 } from "@angular/core";
-import { PlatformService } from "../../../../shared/services/platform.service";
+import { PlatformService } from "../../../services/platform.service";
 
 @Component({
     standalone: true,
