@@ -9,9 +9,8 @@ import {
 } from "@angular/common/http";
 import { Observable, throwError } from "rxjs";
 import { catchError, switchMap } from "rxjs/operators";
-import { AuthService, AuthTokenResponseDto } from "./auth.service";
-import { environment } from "../../../environments/environment";
-import { SKIP_AUTH } from "./auth.tokens";
+import { AuthService, AuthTokenResponseDto } from "../services/auth.service";
+import { SKIP_AUTH } from "../tokens/auth.tokens";
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
@@ -24,9 +23,7 @@ export class AuthInterceptor implements HttpInterceptor {
 
         let req = httpRequest;
         const accessToken = this.authService.getAccessToken();
-        if ((accessToken != null) &&
-            (!httpRequest.url.startsWith(environment.authBaseUrl)) &&
-            httpRequest.url.startsWith(environment.apiBaseUrl)) {
+        if (accessToken != null) {
             req = this.attachAccessToken(req, accessToken);
         }
 

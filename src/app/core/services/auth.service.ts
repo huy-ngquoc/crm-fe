@@ -1,9 +1,9 @@
 import { inject, Injectable } from "@angular/core";
 import { HttpClient, HttpContext } from "@angular/common/http";
-import { catchError, map, shareReplay, tap } from "rxjs/operators";
+import { catchError, shareReplay, tap } from "rxjs/operators";
 import { environment } from "../../../environments/environment";
-import { EMPTY, Observable, throwError } from "rxjs";
-import { SKIP_AUTH } from "./auth.tokens";
+import { Observable, throwError } from "rxjs";
+import { SKIP_AUTH } from "../tokens/auth.tokens";
 import { PlatformService } from "./platform.service";
 
 export interface LoginRequestDto {
@@ -88,13 +88,13 @@ export class AuthService {
             );
     }
 
-    public isExpired(skewMillisec = 0) {
+    public isExpired(skewSeconds = 0) {
         const payload = this.getPayload();
         if (payload?.exp == null) {
             return true;
         }
 
-        return Date.now() < (payload.exp - skewMillisec);
+        return Date.now() >= ((payload.exp - skewSeconds) * 1000);
     }
 
     public isLoggedIn(): boolean {

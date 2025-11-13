@@ -1,0 +1,13 @@
+export type PageMetadata = {
+    size: number,
+    totalElements: number,
+    totalPages: number,
+    number: number,
+};
+
+export type PagedModel<T, K extends string> = {
+    _embedded: {
+        [key in K]: T[]
+    };
+    page: PageMetadata;
+};

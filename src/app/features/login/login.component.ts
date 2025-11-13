@@ -1,14 +1,14 @@
 import { Component, inject } from "@angular/core";
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from "@angular/forms";
-import { AuthService, LoginRequestDto } from "../../../core/services/auth.service";
+import { AuthService, LoginRequestDto } from "../../core/services/auth.service";
 import { ActivatedRoute, Router } from "@angular/router";
 
 @Component({
     standalone: true,
-    templateUrl: "./login.page.html",
+    templateUrl: "./login.component.html",
     imports: [FormsModule, ReactiveFormsModule],
 })
-export class LoginPage {
+export class LoginComponent {
     private readonly router = inject(Router);
     private readonly route = inject(ActivatedRoute);
     private readonly authService = inject(AuthService);
