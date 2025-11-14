@@ -3,11 +3,12 @@ import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../../environments/environment";
 import { Observable } from "rxjs";
 import { UserDetailInfo, UserPagedResponse } from "./user.model";
+import { SortModel } from "../../../shared/models/sort.model";
 
 @Injectable({ providedIn: "root" })
 export class UserService {
     private readonly httpClient = inject(HttpClient);
-    private readonly apiUrl = `${environment.apiBaseUrl}/user`;
+    private readonly apiUrl = `${environment.apiBaseUrl}/users`;
 
     public findAll(
         page?: number | null,
@@ -18,6 +19,7 @@ export class UserService {
         createdTo?: string | null,
         updatedFrom?: string | null,
         updatedTo?: string | null,
+        sortModel?: SortModel | null,
     ): Observable<UserPagedResponse> {
         let httpParams = new HttpParams();
 
@@ -53,6 +55,11 @@ export class UserService {
 
         if (updatedTo != null) {
             httpParams = httpParams.set("updatedTo", updatedTo);
+        }
+
+        if (sortModel != null) {
+            const sortParam = `${sortModel.name},${sortModel.asc ? "asc" : "desc"}`;
+            httpParams = httpParams.set("sort", sortParam);
         }
 
         return this.httpClient.get<UserPagedResponse>(
