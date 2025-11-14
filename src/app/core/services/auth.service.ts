@@ -5,6 +5,9 @@ import { environment } from "../../../environments/environment";
 import { Observable, throwError } from "rxjs";
 import { SKIP_AUTH } from "../tokens/auth.tokens";
 import { PlatformService } from "./platform.service";
+import { Permission } from "../enums/permission.enum";
+import { jwtDecode } from "jwt-decode";
+
 
 export interface LoginRequestDto {
     username: string;
@@ -23,7 +26,7 @@ export interface AuthTokenResponseDto {
 type JwtPayload = {
     sub?: string;
     exp?: number; // seconds since epoch
-    authorities?: string[] | string;
+    permissions?: Permission[] | Permission;
     [k: string]: unknown;
 };
 
@@ -108,30 +111,23 @@ export class AuthService {
         }
 
         try {
-            const [, payload] = accessToken.split(".");
-            const json = atob(this.pad(payload.replaceAll("-", "+").replaceAll("_", "/")));
-            return JSON.parse(json);
+            return jwtDecode<T>(accessToken);
         } catch {
             return null;
         }
     }
 
-    private pad(input: string) {
-        // base64url padding
-        return input + "=".repeat((4 - (input.length % 4)) % 4);
-    }
-
-    public hasAuthority(authority: string): boolean {
+    public hasPermission(requiredPermission: Permission): boolean {
         const payload = this.getPayload();
         if (payload == null) {
             return false;
         }
 
-        if (Array.isArray(payload.authorities)) {
-            return payload.authorities.includes(authority);
+        if (Array.isArray(payload.permissions)) {
+            return payload.permissions.includes(requiredPermission);
         }
 
-        return payload.authorities === authority;
+        return payload.permissions === requiredPermission;
     }
 
     public getUsername(): string | undefined {

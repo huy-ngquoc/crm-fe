@@ -2,6 +2,8 @@ import { Routes } from "@angular/router";
 import { MainLayoutComponent } from "./core/layouts/main-layout/main-layout.component";
 import { AuthLayoutComponent } from "./core/layouts/auth-layout/auth-layout.component";
 import { AuthGuard } from "./core/guards/auth.guard";
+import { PermissionGuard } from "./core/guards/permission.guard";
+import { Permission } from "./core/enums/permission.enum";
 
 export const routes: Routes = [
     {
@@ -11,7 +13,14 @@ export const routes: Routes = [
         children: [
             { path: "", pathMatch: "full", redirectTo: "dashboard" },
             { path: "dashboard", loadComponent: () => import("./features/dashboard/dashboard.component").then(m => m.DashboardComponent) },
-            { path: "users", loadComponent: () => import("./features/users/user-list/user-list.page").then(m => m.UserListComponent) },
+            {
+                path: "users",
+                canActivate: [PermissionGuard],
+                loadComponent: () => import("./features/users/user-list/user-list.page").then(m => m.UserListComponent),
+                data: {
+                    permission: Permission.USERS_MANAGEMENT
+                }
+            },
         ],
     },
     {
