@@ -1,5 +1,4 @@
-import { MatSort, SortDirection } from "@angular/material/sort";
-import { dir } from "console";
+import { SortDirection } from "@angular/material/sort";
 
 export type SortModel = {
     name: string,

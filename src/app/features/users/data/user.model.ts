@@ -20,6 +20,8 @@ export type UserBasicInfo = {
     roleCode: string;
     jobTitle: string | null;
     managedByFullName: string | null;
+    createdAt: string;
+    updatedAt: string;
 };
 
 export type UserDetailInfo = {

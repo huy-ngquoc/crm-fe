@@ -16,7 +16,7 @@ export const routes: Routes = [
             {
                 path: "users",
                 canActivate: [PermissionGuard],
-                loadComponent: () => import("./features/users/user-list/user-list.page").then(m => m.UserListComponent),
+                loadComponent: () => import("./features/users/user-list/user-list.component").then(m => m.UserListComponent),
                 data: {
                     permission: Permission.USERS_MANAGEMENT
                 }
