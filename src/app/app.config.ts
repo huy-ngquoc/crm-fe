@@ -5,6 +5,7 @@ import { routes } from "./app.routes";
 import { provideClientHydration, withEventReplay } from "@angular/platform-browser";
 import { HTTP_INTERCEPTORS, provideHttpClient, withFetch, withInterceptorsFromDi } from "@angular/common/http";
 import { AuthInterceptor } from "./core/interceptors/auth.interceptor";
+import { LoadingInterceptor } from "./core/interceptors/loading.interceptor";
 
 export const appConfig: ApplicationConfig = {
     providers: [

@@ -1,0 +1,7 @@
+@if (isLoading()) {
+@if(customLoadingIndicator != null) {
+<ng-container *ngTemplateOutlet="customLoadingIndicator" />
+} @else {
+<mat-spinner diameter="30"></mat-spinner>
+}
+}
