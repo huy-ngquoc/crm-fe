@@ -1,20 +1,24 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, ViewChild } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, inject, viewChild } from "@angular/core";
 import { MatTableModule } from "@angular/material/table";
-import { MatSort, MatSortModule } from "@angular/material/sort";
+import { MatSort, MatSortModule, Sort } from "@angular/material/sort";
 import { TextOrPipe } from "../../../shared/pipes/text-or.pipe";
 import { UserService } from "../data/user.service";
-import { UserBasicInfo } from "../data/user.model";
 import { MatPaginator, MatPaginatorModule, PageEvent } from "@angular/material/paginator";
-import { catchError, debounceTime, distinctUntilChanged, map, merge, of, startWith, switchMap, tap } from "rxjs";
-import { FormControl, ReactiveFormsModule } from "@angular/forms";
+import { catchError, debounceTime, distinctUntilChanged, map, merge, of, shareReplay, startWith, Subject, switchMap } from "rxjs";
+import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { MatInputModule } from "@angular/material/input";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatButtonModule } from "@angular/material/button";
 import { MatIconModule } from "@angular/material/icon";
-import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatTooltipModule } from "@angular/material/tooltip";
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
+import { MatSelectModule } from "@angular/material/select";
+import { MatDatepickerModule } from "@angular/material/datepicker";
+import { MatNativeDateModule } from "@angular/material/core";
+import { LoadingIndicator } from "../../../core/layouts/components/loading-indicator/loading-indicator.component";
+import { toSignal } from "@angular/core/rxjs-interop";
 import { toSortModel } from "../../../shared/models/sort.model";
 
 @Component({
@@ -34,86 +38,106 @@ import { toSortModel } from "../../../shared/models/sort.model";
         MatProgressSpinnerModule,
         TextOrPipe,
         MatTooltipModule,
+        MatSelectModule,
+        MatNativeDateModule,
+        MatDatepickerModule,
+        LoadingIndicator,
     ],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class UserListComponent implements AfterViewInit {
+export class UserListComponent {
     private readonly userService = inject(UserService);
-    private readonly cdr = inject(ChangeDetectorRef);
 
     protected readonly displayedColumns: readonly string[] = [
         "id", "fullName", "username", "email", "salutation", "role", "jobTitle", "managedBy", "createdAt", "updatedAt", "actions"];
-    protected dataSource: UserBasicInfo[] = [];
-
-    protected totalElements = 0;
-    protected pageSize = 10;
-    protected pageIndex = 0;
     protected pageSizeOptions: readonly number[] = [5, 10, 25, 100];
 
-    protected isLoadingResults = true;
-    protected isRateLimitReached = false;
-    protected readonly searchControl = new FormControl("");
+    protected readonly filterForm = new FormGroup({
+        q: new FormControl(""),
+        roleIds: new FormControl<number[]>([]),
+        createdFrom: new FormControl<Date | null>(null),
+        createdTo: new FormControl<Date | null>(null),
+        updatedFrom: new FormControl<Date | null>(null),
+        updatedTo: new FormControl<Date | null>(null),
+    });
 
-    @ViewChild(MatPaginator) protected paginator!: MatPaginator;
-    @ViewChild(MatSort) protected sort!: MatSort;
+    private readonly pageEvent$ = new Subject<PageEvent>();
+    private readonly sortEvent$ = new Subject<Sort>();
+    private readonly enterSearch$ = new Subject<void>();
 
-    public ngAfterViewInit(): void {
-        this.sort.sortChange.subscribe(() => (this.paginator.pageIndex = 0));
+    // TODO: hard-code
+    protected roles = [
+        { id: 1, name: "ADMIN" },
+        { id: 2, name: "USER" },
+        { id: 3, name: "MANAGER" },
+    ];
 
-        const searchChanges$ = this.searchControl.valueChanges.pipe(
-            debounceTime(500),
-            distinctUntilChanged(),
-            tap(() => {
-                this.paginator.pageIndex = 0;
-                this.pageIndex = 0;
-            }),
-        );
+    protected readonly paginator = viewChild(MatPaginator);
+    protected readonly sort = viewChild(MatSort);
 
+    private readonly usersResource$ = merge(
         merge(
-            this.sort.sortChange,
-            this.paginator.page,
-            searchChanges$,
-        ).pipe(
-            startWith({}),
-            switchMap(() => {
-                this.isLoadingResults = true;
+            this.filterForm.valueChanges.pipe(debounceTime(500), distinctUntilChanged()),
+            this.enterSearch$,
+            this.sortEvent$,
+        ).pipe(map(() => ({ resetPage: true, pageEvent: null as PageEvent | null }))),
+        this.pageEvent$.pipe(map(pageEvent => ({ resetPage: false, pageEvent }))),
+    ).pipe(
+        startWith({ resetPage: true, pageEvent: null }),
+        switchMap(event => {
+            const currentPaginator = this.paginator();
+            let pageIndex = 0;
+            let pageSize = 10;
 
-                const searchQuery = this.searchControl.value;
-                const sortModel = toSortModel(this.sort.active, this.sort.direction);
+            if ((!event.resetPage) && (event.pageEvent != null)) {
+                pageIndex = event.pageEvent.pageIndex;
+                pageSize = event.pageEvent.pageSize;
+            } else if (currentPaginator == null) {
+                // Do nothing.
+            } else {
+                currentPaginator.pageIndex = 0;
+                pageSize = currentPaginator.pageSize;
+            }
 
-                // TODO: params
-                return this.userService.findAll(
-                    this.pageIndex,
-                    this.pageSize,
-                    searchQuery,
-                    null,
-                    null,
-                    null,
-                    null,
-                    null,
-                    sortModel,
-                ).pipe(
-                    catchError(() => of(null)),
-                );
-            }),
-            map(data => {
-                this.isLoadingResults = false;
-                this.isRateLimitReached = (data == null);
-                if (data == null) {
-                    return [];
-                }
+            const { q, roleIds, createdFrom, createdTo, updatedFrom, updatedTo } = this.filterForm.getRawValue();
+            const sortModel = toSortModel(this.sort()?.active, this.sort()?.direction);
 
-                this.totalElements = data.page.totalElements;
-                return data._embedded.users;
-            }),
-        ).subscribe(data => {
-            this.dataSource = data;
-            this.cdr.markForCheck();
-        });
+            return this.userService.findAll({
+                pageIndex,
+                pageSize,
+                q,
+                roleIds,
+                createdFrom,
+                createdTo,
+                updatedFrom,
+                updatedTo,
+                sortModel,
+            }).pipe(
+                catchError(() => of(null)),
+            );
+        }),
+        shareReplay(1),
+    );
+
+    protected readonly apiResult = toSignal(this.usersResource$, { initialValue: null });
+    protected readonly dataSource = computed(() => this.apiResult()?._embedded?.users ?? []);
+    protected readonly totalElements = computed(() => this.apiResult()?.page.totalElements ?? 0);
+    protected readonly pageIndex = computed(() => this.apiResult()?.page.number ?? 0);
+    protected readonly pageSize = computed(() => this.apiResult()?.page.size ?? 10);
+
+    protected onPageChange(event: PageEvent) {
+        this.pageEvent$.next(event);
     }
 
-    protected onPageChange(event: PageEvent): void {
-        this.pageIndex = event.pageIndex;
-        this.pageSize = event.pageSize;
+    protected onSortChange(sort: Sort) {
+        this.sortEvent$.next(sort);
+    }
+
+    protected onEnterSearch() {
+        this.enterSearch$.next();
+    }
+
+    protected clearControl(controlName: keyof typeof this.filterForm.controls) {
+        this.filterForm.controls[controlName].setValue(null);
     }
 }

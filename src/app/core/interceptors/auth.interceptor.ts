@@ -1,4 +1,3 @@
-// src/app/auth/auth.interceptor.ts
 import { inject, Injectable } from "@angular/core";
 import {
     HttpEvent,
@@ -10,7 +9,7 @@ import {
 import { Observable, throwError } from "rxjs";
 import { catchError, switchMap } from "rxjs/operators";
 import { AuthService, AuthTokenResponseDto } from "../services/auth.service";
-import { SKIP_AUTH } from "../tokens/auth.tokens";
+import { SKIP_AUTH } from "../tokens/skip-auth.token";
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {

@@ -1,4 +1,5 @@
 import { PagedModel } from "../../../shared/models/pagination.model";
+import { SortModel } from "../../../shared/models/sort.model";
 
 export const Salutation = {
     NONE: "NONE",
@@ -48,3 +49,15 @@ export type UserDetailInfo = {
 };
 
 export type UserPagedResponse = PagedModel<UserBasicInfo, "users">;
+
+export interface UserListFilterCriteria {
+    pageIndex?: number | null;
+    pageSize?: number | null;
+    q?: string | null;
+    roleIds?: number[] | null;
+    createdFrom?: Date | null;
+    createdTo?: Date | null;
+    updatedFrom?: Date | null;
+    updatedTo?: Date | null;
+    sortModel?: SortModel | null;
+}

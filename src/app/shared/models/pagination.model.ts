@@ -7,8 +7,8 @@ export type PageMetadata = {
 
 export type PagedModel<T, K extends string> = {
     _embedded: {
-        [key in K]: T[]
-    };
+        [key in K]: T[] | null | undefined
+    } | null | undefined;
     page: PageMetadata;
 };
 

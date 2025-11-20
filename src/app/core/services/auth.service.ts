@@ -3,11 +3,10 @@ import { HttpClient, HttpContext } from "@angular/common/http";
 import { catchError, shareReplay, tap } from "rxjs/operators";
 import { environment } from "../../../environments/environment";
 import { Observable, throwError } from "rxjs";
-import { SKIP_AUTH } from "../tokens/auth.tokens";
+import { SKIP_AUTH } from "../tokens/skip-auth.token";
 import { PlatformService } from "./platform.service";
 import { Permission } from "../enums/permission.enum";
 import { jwtDecode } from "jwt-decode";
-
 
 export interface LoginRequestDto {
     username: string;
@@ -25,7 +24,7 @@ export interface AuthTokenResponseDto {
 
 type JwtPayload = {
     sub?: string;
-    exp?: number; // seconds since epoch
+    exp?: number;
     permissions?: Permission[] | Permission;
     [k: string]: unknown;
 };
@@ -39,8 +38,6 @@ export class AuthService {
     private readonly platformService = inject(PlatformService);
 
     public login(requestDto: LoginRequestDto): Observable<AuthTokenResponseDto> {
-        this.clearTokens();
-
         return this.httpClient
             .post<AuthTokenResponseDto>(`${environment.authBaseUrl}/login`, requestDto).pipe(
                 tap((responseDto: AuthTokenResponseDto) => {
@@ -64,7 +61,6 @@ export class AuthService {
         const requestDto: RefreshTokenRequestDto = {
             refreshToken,
         };
-        this.clearTokens();
 
         return this.httpClient
             .post<AuthTokenResponseDto>(
