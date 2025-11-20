@@ -33,13 +33,12 @@ export class AuthInterceptor implements HttpInterceptor {
                     return throwError(() => err);
                 }
 
-                this.authService.refresh().pipe(
+                return this.authService.refresh().pipe(
                     switchMap((responseDto: AuthTokenResponseDto) => {
                         const retryReq = this.attachAccessToken(req, responseDto.accessToken);
                         return next.handle(retryReq);
                     }),
                 );
-                return throwError(() => err);
             }));
     }
 
