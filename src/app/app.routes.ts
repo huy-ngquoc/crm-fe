@@ -16,10 +16,19 @@ export const routes: Routes = [
             {
                 path: "users",
                 canActivate: [PermissionGuard],
-                loadComponent: () => import("./features/users/user-list/user-list.component").then(m => m.UserListComponent),
                 data: {
-                    permission: Permission.USERS_MANAGEMENT
-                }
+                    permission: Permission.USERS_MANAGEMENT,
+                },
+                children: [
+                    {
+                        path: "",
+                        loadComponent: () => import("./features/users/user-list/user-list.component").then(m => m.UserListComponent),
+                    },
+                    {
+                        path: ":idStr",
+                        loadComponent: () => import("./features/users/user-detail/user-detail.component").then(m => m.UserDetailComponent),
+                    },
+                ],
             },
         ],
     },
