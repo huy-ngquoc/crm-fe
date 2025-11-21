@@ -20,6 +20,7 @@ import { MatNativeDateModule } from "@angular/material/core";
 import { LoadingIndicator } from "../../../core/layouts/components/loading-indicator/loading-indicator.component";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { toSortModel } from "../../../shared/models/sort.model";
+import { defaultPageSize, defaultPageSizeOptions } from "../../../shared/models/pagination.model";
 
 @Component({
     standalone: true,
@@ -35,7 +36,6 @@ import { toSortModel } from "../../../shared/models/sort.model";
         MatFormFieldModule,
         MatButtonModule,
         MatIconModule,
-        MatProgressSpinnerModule,
         TextOrPipe,
         MatTooltipModule,
         MatSelectModule,
@@ -50,7 +50,7 @@ export class UserListComponent {
 
     protected readonly displayedColumns: readonly string[] = [
         "id", "fullName", "username", "email", "salutation", "role", "jobTitle", "managedBy", "createdAt", "updatedAt", "actions"];
-    protected pageSizeOptions: readonly number[] = [5, 10, 25, 100];
+    protected readonly pageSizeOptions = defaultPageSizeOptions;
 
     protected readonly filterForm = new FormGroup({
         q: new FormControl(""),
@@ -87,20 +87,21 @@ export class UserListComponent {
         switchMap(event => {
             const currentPaginator = this.paginator();
             let pageIndex = 0;
-            let pageSize = 10;
+            let pageSize = defaultPageSize;
 
             if ((!event.resetPage) && (event.pageEvent != null)) {
                 pageIndex = event.pageEvent.pageIndex;
                 pageSize = event.pageEvent.pageSize;
-            } else if (currentPaginator == null) {
-                // Do nothing.
-            } else {
+            } else if (currentPaginator != null) {
                 currentPaginator.pageIndex = 0;
                 pageSize = currentPaginator.pageSize;
+            } else {
+                // Do nothing.
             }
 
             const { q, roleIds, createdFrom, createdTo, updatedFrom, updatedTo } = this.filterForm.getRawValue();
-            const sortModel = toSortModel(this.sort()?.active, this.sort()?.direction);
+            const sort = this.sort();
+            const sortModel = toSortModel(sort?.active, sort?.direction);
 
             return this.userService.findAll({
                 pageIndex,
@@ -123,7 +124,7 @@ export class UserListComponent {
     protected readonly dataSource = computed(() => this.apiResult()?._embedded?.users ?? []);
     protected readonly totalElements = computed(() => this.apiResult()?.page.totalElements ?? 0);
     protected readonly pageIndex = computed(() => this.apiResult()?.page.number ?? 0);
-    protected readonly pageSize = computed(() => this.apiResult()?.page.size ?? 10);
+    protected readonly pageSize = computed(() => this.apiResult()?.page.size ?? defaultPageSize);
 
     protected onPageChange(event: PageEvent) {
         this.pageEvent$.next(event);

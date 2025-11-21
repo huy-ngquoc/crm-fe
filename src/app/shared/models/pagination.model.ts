@@ -12,4 +12,6 @@ export type PagedModel<T, K extends string> = {
     page: PageMetadata;
 };
 
-export const pageSizeOptions: readonly number[] = [5, 10, 20, 50, 100];
+export const defaultPageSizeOptions: readonly number[] = [5, 10, 20, 50, 100];
+
+export const defaultPageSize = 10;

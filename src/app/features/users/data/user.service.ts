@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../../environments/environment";
 import { Observable } from "rxjs";
-import { UserDetailInfo, UserListFilterCriteria, UserPagedResponse } from "./user.model";
+import { UserDetailInfo, UserListFilterCriteria, UserPagedModel } from "./user.model";
 import { DateUtil } from "../../../shared/utils/date.util";
 
 @Injectable({ providedIn: "root" })
@@ -10,7 +10,7 @@ export class UserService {
     private readonly httpClient = inject(HttpClient);
     private readonly apiUrl = `${environment.apiBaseUrl}/users`;
 
-    public findAll(criteria: UserListFilterCriteria): Observable<UserPagedResponse> {
+    public findAll(criteria: UserListFilterCriteria): Observable<UserPagedModel> {
         let params = new HttpParams();
 
         if (criteria.pageIndex != null) {
@@ -49,7 +49,7 @@ export class UserService {
             }
         }
 
-        return this.httpClient.get<UserPagedResponse>(this.apiUrl, { params });
+        return this.httpClient.get<UserPagedModel>(this.apiUrl, { params });
     }
 
     public findById(id: number): Observable<UserDetailInfo> {

@@ -48,9 +48,9 @@ export type UserDetailInfo = {
     updatedAt: string;
 };
 
-export type UserPagedResponse = PagedModel<UserBasicInfo, "users">;
+export type UserPagedModel = PagedModel<UserBasicInfo, "users">;
 
-export interface UserListFilterCriteria {
+export type UserListFilterCriteria = {
     pageIndex?: number | null;
     pageSize?: number | null;
     q?: string | null;
