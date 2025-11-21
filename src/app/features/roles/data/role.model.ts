@@ -1,0 +1,22 @@
+import { Permission } from "../../../core/enums/permission.enum";
+import { PagedModel } from "../../../shared/models/pagination.model";
+import { SortModel } from "../../../shared/models/sort.model";
+
+export type RoleBasicInfo = {
+    id: number;
+    code: string;
+    permissions: Set<Permission>;
+};
+
+export type RolePagedModel = PagedModel<RoleBasicInfo, "roles">;
+
+export type RoleListFilterCriteria = {
+    pageIndex?: number | null;
+    pageSize?: number | null;
+    sortModel?: SortModel | null;
+};
+
+export type RoleDetailInfo = {
+    code: string,
+    permissions: Set<Permission>;
+};

@@ -30,6 +30,24 @@ export const routes: Routes = [
                     },
                 ],
             },
+            {
+                path: "roles",
+                canActivate: [PermissionGuard],
+                canActivateChild: [PermissionGuard],
+                data: {
+                    permission: Permission.ROLES_MANAGEMENT,
+                },
+                children: [
+                    {
+                        path: "",
+                        loadComponent: () => import("./features/roles/role-list/role-list.component").then(m => m.RoleListComponent),
+                    },
+                    {
+                        path: ":idStr",
+                        loadComponent: () => import("./features/roles/role-detail/role-detail.component").then(m => m.RoleDetailComponent),
+                    },
+                ],
+            },
         ],
     },
     {
