@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, inject, viewChild } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal, viewChild } from "@angular/core";
 import { MatTableModule } from "@angular/material/table";
 import { MatSort, MatSortModule, Sort } from "@angular/material/sort";
 import { TextOrPipe } from "../../../shared/pipes/text-or.pipe";
 import { UserService } from "../data/user.service";
 import { MatPaginator, MatPaginatorModule, PageEvent } from "@angular/material/paginator";
-import { catchError, debounceTime, distinctUntilChanged, map, merge, of, shareReplay, startWith, Subject, switchMap } from "rxjs";
+import { catchError, debounceTime, distinctUntilChanged, finalize, map, merge, of, shareReplay, startWith, Subject, switchMap } from "rxjs";
 import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
 import { RouterLink } from "@angular/router";
@@ -21,6 +21,9 @@ import { LoadingIndicator } from "../../../core/layouts/components/loading-indic
 import { toSignal } from "@angular/core/rxjs-interop";
 import { toSortModel } from "../../../shared/models/sort.model";
 import { defaultPageSize, defaultPageSizeOptions } from "../../../shared/models/pagination.model";
+import { ScrollNearEndDirective } from "../../../core/directives/scroll-near-end.directive";
+import { RoleBasicInfo, RoleListFilterCriteria } from "../../roles/data/role.model";
+import { RoleService } from "../../roles/data/role.service";
 
 @Component({
     standalone: true,
@@ -42,11 +45,13 @@ import { defaultPageSize, defaultPageSizeOptions } from "../../../shared/models/
         MatNativeDateModule,
         MatDatepickerModule,
         LoadingIndicator,
+        ScrollNearEndDirective,
     ],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class UserListComponent {
+export class UserListComponent implements OnInit {
     private readonly userService = inject(UserService);
+    private readonly roleService = inject(RoleService);
 
     protected readonly displayedColumns: readonly string[] = [
         "id", "fullName", "username", "email", "salutation", "role", "jobTitle", "managedBy", "createdAt", "updatedAt", "actions"];
@@ -65,12 +70,14 @@ export class UserListComponent {
     private readonly sortEvent$ = new Subject<Sort>();
     private readonly enterSearch$ = new Subject<void>();
 
-    // TODO: hard-code
-    protected roles = [
-        { id: 1, name: "ADMIN" },
-        { id: 2, name: "USER" },
-        { id: 3, name: "MANAGER" },
-    ];
+    protected readonly roleList = signal<RoleBasicInfo[]>([]);
+    protected readonly isRoleLoading = signal(false);
+    private isRoleLastPage = false;
+    private readonly roleFilterCriteria: RoleListFilterCriteria = {
+        pageIndex: 0,
+        pageSize: 20,
+        sortModel: { name: "name", asc: true },
+    };
 
     protected readonly paginator = viewChild(MatPaginator);
     protected readonly sort = viewChild(MatSort);
@@ -140,5 +147,46 @@ export class UserListComponent {
 
     protected clearControl(controlName: keyof typeof this.filterForm.controls) {
         this.filterForm.controls[controlName].setValue(null);
+    }
+
+    protected onScrollRoleListNearEnd() {
+        this.loadRoles();
+    }
+
+    public ngOnInit(): void {
+        this.loadRoles();
+    }
+
+    private loadRoles() {
+        // 2. GUARD: Nếu đang loading hoặc đã hết trang -> Dừng ngay
+        if (this.isRoleLoading() || this.isRoleLastPage) {
+            return;
+        }
+
+        // 3. Set loading = true
+        this.isRoleLoading.set(true);
+
+        this.roleService.findAll(this.roleFilterCriteria)
+            .pipe(
+                finalize(() => this.isRoleLoading.set(false))
+            )
+            .subscribe({
+                next: res => {
+                    const newRoles = res._embedded?.roles ?? [];
+
+                    if (res.page && res.page.number >= res.page.totalPages - 1) {
+                        this.isRoleLastPage = true;
+                    }
+
+                    if (!this.isRoleLastPage) {
+                        this.roleFilterCriteria.pageIndex = (this.roleFilterCriteria.pageIndex ?? 0) + 1;
+                    }
+
+                    this.roleList.update(current => [...current, ...newRoles]);
+                },
+                error: (err) => {
+                    console.error(err);
+                }
+            });
     }
 }

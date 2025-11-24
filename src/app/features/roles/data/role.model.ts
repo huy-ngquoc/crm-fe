@@ -2,6 +2,14 @@ import { Permission } from "../../../core/enums/permission.enum";
 import { PagedModel } from "../../../shared/models/pagination.model";
 import { SortModel } from "../../../shared/models/sort.model";
 
+export type RoleSimpleInfo = {
+    id: number;
+    code: string;
+};
+
+export type RoleSimplePagedModel = PagedModel<RoleBasicInfo, "roles">;
+
+
 export type RoleBasicInfo = {
     id: number;
     code: string;

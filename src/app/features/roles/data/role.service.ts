@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../../environments/environment";
-import { RoleBasicInfo, RoleDetailInfo, RoleListFilterCriteria, RolePagedModel } from "./role.model";
+import { RoleBasicInfo, RoleDetailInfo, RoleListFilterCriteria, RolePagedModel, RoleSimplePagedModel } from "./role.model";
 import { map, Observable, tap } from "rxjs";
 import { Permission } from "../../../core/enums/permission.enum";
 
@@ -46,6 +46,24 @@ export class RoleService {
                 };
             }),
         );
+    }
+
+    public findAllSimple(criteria: RoleListFilterCriteria): Observable<RoleSimplePagedModel> {
+        let params = new HttpParams();
+
+        if (criteria.pageIndex != null) {
+            params = params.set("page", criteria.pageIndex);
+        }
+
+        if (criteria.pageSize != null) {
+            params = params.set("size", criteria.pageSize);
+        }
+
+        if (criteria.sortModel != null) {
+            params = params.set("sort", `${criteria.sortModel.name},${criteria.sortModel.asc ? "asc" : "desc"}`);
+        }
+
+        return this.httpClient.get<RoleSimplePagedModel>(this.apiUrl, { params });
     }
 
     public findById(id: number): Observable<RoleDetailInfo> {
