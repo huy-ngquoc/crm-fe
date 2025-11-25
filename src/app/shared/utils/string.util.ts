@@ -3,7 +3,7 @@ export class StringUtil {
     }
 
     public static hasText(str: string | null | undefined): boolean {
-        return (str != null) && (str.length > 0) && (str.trim().length > 0);
+        return (str != null) && /\S/.test(str);
     }
 
     public static trim(str: string | null | undefined): string | null | undefined {

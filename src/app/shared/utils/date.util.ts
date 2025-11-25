@@ -6,7 +6,7 @@ export class DateUtil {
             return null;
         }
 
-        return formatDate(date, "yyyy-MM-dd", "en-US");
+        return formatDate(date, "yyyy-MM-dd", "en-GB");
     }
 
     public static toDisplayDateTime(date: Date | null | undefined): string | null {
@@ -14,6 +14,6 @@ export class DateUtil {
             return null;
         }
 
-        return formatDate(date, "dd/MM/yyyy HH:mm:ss", "en-US");
+        return formatDate(date, "dd/MM/yyyy HH:mm:ss", "en-GB");
     }
 }
