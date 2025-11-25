@@ -21,6 +21,7 @@ import { Permission } from "../../../core/enums/permission.enum";
 @Component({
     standalone: true,
     templateUrl: "role-list.component.html",
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         RouterLink,
@@ -36,7 +37,6 @@ import { Permission } from "../../../core/enums/permission.enum";
         MatSelectModule,
         LoadingIndicator,
     ],
-    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RoleListComponent {
     private readonly roleService = inject(RoleService);

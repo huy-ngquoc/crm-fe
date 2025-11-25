@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal, viewChild } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, inject, OnInit, viewChild } from "@angular/core";
 import { MatTableModule } from "@angular/material/table";
 import { MatSort, MatSortModule, Sort } from "@angular/material/sort";
 import { TextOrPipe } from "../../../shared/pipes/text-or.pipe";
 import { UserService } from "../data/user.service";
 import { MatPaginator, MatPaginatorModule, PageEvent } from "@angular/material/paginator";
-import { catchError, debounceTime, distinctUntilChanged, finalize, map, merge, of, shareReplay, startWith, Subject, switchMap } from "rxjs";
+import { catchError, debounceTime, distinctUntilChanged, map, merge, of, shareReplay, startWith, Subject, switchMap } from "rxjs";
 import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
 import { RouterLink } from "@angular/router";
@@ -13,7 +13,6 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatButtonModule } from "@angular/material/button";
 import { MatIconModule } from "@angular/material/icon";
 import { MatTooltipModule } from "@angular/material/tooltip";
-import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 import { MatSelectModule } from "@angular/material/select";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatNativeDateModule } from "@angular/material/core";
@@ -22,12 +21,13 @@ import { toSignal } from "@angular/core/rxjs-interop";
 import { toSortModel } from "../../../shared/models/sort.model";
 import { defaultPageSize, defaultPageSizeOptions } from "../../../shared/models/pagination.model";
 import { ScrollNearEndDirective } from "../../../core/directives/scroll-near-end.directive";
-import { RoleBasicInfo, RoleListFilterCriteria } from "../../roles/data/role.model";
-import { RoleService } from "../../roles/data/role.service";
+import { RoleOptionsService } from "../../roles/data/role-options.service";
+import { PlatformService } from "../../../core/services/platform.service";
 
 @Component({
     standalone: true,
     templateUrl: "user-list.component.html",
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         RouterLink,
@@ -47,11 +47,15 @@ import { RoleService } from "../../roles/data/role.service";
         LoadingIndicator,
         ScrollNearEndDirective,
     ],
-    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        RoleOptionsService,
+    ],
 })
 export class UserListComponent implements OnInit {
     private readonly userService = inject(UserService);
-    private readonly roleService = inject(RoleService);
+
+    protected readonly platformService = inject(PlatformService);
+    protected readonly roleOptionsService = inject(RoleOptionsService);
 
     protected readonly displayedColumns: readonly string[] = [
         "id", "fullName", "username", "email", "salutation", "role", "jobTitle", "managedBy", "createdAt", "updatedAt", "actions"];
@@ -69,15 +73,6 @@ export class UserListComponent implements OnInit {
     private readonly pageEvent$ = new Subject<PageEvent>();
     private readonly sortEvent$ = new Subject<Sort>();
     private readonly enterSearch$ = new Subject<void>();
-
-    protected readonly roleList = signal<RoleBasicInfo[]>([]);
-    protected readonly isRoleLoading = signal(false);
-    private isRoleLastPage = false;
-    private readonly roleFilterCriteria: RoleListFilterCriteria = {
-        pageIndex: 0,
-        pageSize: 20,
-        sortModel: { name: "name", asc: true },
-    };
 
     protected readonly paginator = viewChild(MatPaginator);
     protected readonly sort = viewChild(MatSort);
@@ -133,6 +128,10 @@ export class UserListComponent implements OnInit {
     protected readonly pageIndex = computed(() => this.apiResult()?.page.number ?? 0);
     protected readonly pageSize = computed(() => this.apiResult()?.page.size ?? defaultPageSize);
 
+    public ngOnInit(): void {
+        //      this.roleOptionsService.loadNextRoles();
+    }
+
     protected onPageChange(event: PageEvent) {
         this.pageEvent$.next(event);
     }
@@ -147,46 +146,5 @@ export class UserListComponent implements OnInit {
 
     protected clearControl(controlName: keyof typeof this.filterForm.controls) {
         this.filterForm.controls[controlName].setValue(null);
-    }
-
-    protected onScrollRoleListNearEnd() {
-        this.loadRoles();
-    }
-
-    public ngOnInit(): void {
-        this.loadRoles();
-    }
-
-    private loadRoles() {
-        // 2. GUARD: Nếu đang loading hoặc đã hết trang -> Dừng ngay
-        if (this.isRoleLoading() || this.isRoleLastPage) {
-            return;
-        }
-
-        // 3. Set loading = true
-        this.isRoleLoading.set(true);
-
-        this.roleService.findAll(this.roleFilterCriteria)
-            .pipe(
-                finalize(() => this.isRoleLoading.set(false))
-            )
-            .subscribe({
-                next: res => {
-                    const newRoles = res._embedded?.roles ?? [];
-
-                    if (res.page && res.page.number >= res.page.totalPages - 1) {
-                        this.isRoleLastPage = true;
-                    }
-
-                    if (!this.isRoleLastPage) {
-                        this.roleFilterCriteria.pageIndex = (this.roleFilterCriteria.pageIndex ?? 0) + 1;
-                    }
-
-                    this.roleList.update(current => [...current, ...newRoles]);
-                },
-                error: (err) => {
-                    console.error(err);
-                }
-            });
     }
 }

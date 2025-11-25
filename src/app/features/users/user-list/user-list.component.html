@@ -3,9 +3,7 @@
     <li class="breadcrumb-item">
         <a routerLink="">Dashboard</a>
     </li>
-    <li class="breadcrumb-item active">
-        Users
-    </li>
+    <li class="breadcrumb-item active">Users</li>
 </ol>
 
 <div class="mt-sm-5 mt-1">
@@ -21,47 +19,59 @@
     <hr />
     <form [formGroup]="filterForm" (keyup.enter)="onEnterSearch()">
         <div class="row">
-
             <div class="col-md-7 col-12">
                 <mat-form-field appearance="outline" class="w-100">
                     <mat-label>Search...</mat-label>
-                    <input matInput formControlName="q" placeholder="Keyword">
+                    <input matInput formControlName="q" placeholder="Keyword" />
                     @if (filterForm.controls.q.value) {
-                    <button type="button" matIconSuffix mat-icon-button (click)="clearControl('q')">
-                        <mat-icon>close</mat-icon>
-                    </button>
+                        <button type="button" matIconSuffix mat-icon-button (click)="clearControl('q')">
+                            <mat-icon>close</mat-icon>
+                        </button>
                     }
                     <mat-icon matSuffix>search</mat-icon>
                 </mat-form-field>
             </div>
 
-            <div class=" col-md-5 col-12">
+            <div class="col-md-5 col-12">
                 <mat-form-field appearance="outline" class="w-100">
                     <mat-label>Roles</mat-label>
-                    <mat-select formControlName="roleIds" multiple appScrollNearEnd
-                        (nearEnd)="onScrollRoleListNearEnd()">
-                        @for (role of roleList(); track role.id) {
-                        <mat-option [value]="role.id">{{role.code}}</mat-option>
+                    <mat-select
+                        formControlName="roleIds"
+                        multiple
+                        appScrollNearEnd
+                        (nearEnd)="roleOptionsService.loadNextRoles()"
+                    >
+                        @if (platformService.isBrowser()) {
+                            @let roleList = roleOptionsService.roleList();
+                            @if (roleList.length <= 0) {
+                                <mat-option [value]="null" disabled="true">None</mat-option>
+                            } @else {
+                                @for (role of roleList; track role.id) {
+                                    <mat-option [value]="role.id">{{ role.code }}</mat-option>
+                                }
+                            }
                         }
                     </mat-select>
                 </mat-form-field>
             </div>
-
         </div>
 
         <div class="row">
-
             <div class="col-md-3 col-12">
                 <mat-form-field appearance="outline" class="w-100">
                     <mat-label>Created From</mat-label>
-                    <input matInput [matDatepicker]="pickerCreatedFrom" formControlName="createdFrom">
+                    <input matInput [matDatepicker]="pickerCreatedFrom" formControlName="createdFrom" />
                     <mat-datepicker-toggle matIconSuffix [for]="pickerCreatedFrom"></mat-datepicker-toggle>
                     <mat-datepicker #pickerCreatedFrom></mat-datepicker>
                     @if (filterForm.controls.createdFrom.value) {
-                    <button type="button" matIconSuffix mat-icon-button
-                        (click)="filterForm.controls.createdFrom.setValue(null); $event.stopPropagation()">
-                        <mat-icon>close</mat-icon>
-                    </button>
+                        <button
+                            type="button"
+                            matIconSuffix
+                            mat-icon-button
+                            (click)="filterForm.controls.createdFrom.setValue(null); $event.stopPropagation()"
+                        >
+                            <mat-icon>close</mat-icon>
+                        </button>
                     }
                 </mat-form-field>
             </div>
@@ -69,14 +79,18 @@
             <div class="col-md-3 col-12">
                 <mat-form-field appearance="outline" class="w-100">
                     <mat-label>Created To</mat-label>
-                    <input matInput [matDatepicker]="pickerCreatedTo" formControlName="createdTo">
+                    <input matInput [matDatepicker]="pickerCreatedTo" formControlName="createdTo" />
                     <mat-datepicker-toggle matIconSuffix [for]="pickerCreatedTo"></mat-datepicker-toggle>
                     <mat-datepicker #pickerCreatedTo></mat-datepicker>
                     @if (filterForm.controls.createdTo.value) {
-                    <button type="button" matIconSuffix mat-icon-button
-                        (click)="filterForm.controls.createdTo.setValue(null); $event.stopPropagation()">
-                        <mat-icon>close</mat-icon>
-                    </button>
+                        <button
+                            type="button"
+                            matIconSuffix
+                            mat-icon-button
+                            (click)="filterForm.controls.createdTo.setValue(null); $event.stopPropagation()"
+                        >
+                            <mat-icon>close</mat-icon>
+                        </button>
                     }
                 </mat-form-field>
             </div>
@@ -84,14 +98,18 @@
             <div class="col-md-3 col-12">
                 <mat-form-field appearance="outline" class="w-100">
                     <mat-label>Updated From</mat-label>
-                    <input matInput [matDatepicker]="pickerUpdatedFrom" formControlName="updatedFrom">
+                    <input matInput [matDatepicker]="pickerUpdatedFrom" formControlName="updatedFrom" />
                     <mat-datepicker-toggle matIconSuffix [for]="pickerUpdatedFrom"></mat-datepicker-toggle>
                     <mat-datepicker #pickerUpdatedFrom></mat-datepicker>
                     @if (filterForm.controls.updatedFrom.value) {
-                    <button type="button" matIconSuffix mat-icon-button
-                        (click)="filterForm.controls.updatedFrom.setValue(null); $event.stopPropagation()">
-                        <mat-icon>close</mat-icon>
-                    </button>
+                        <button
+                            type="button"
+                            matIconSuffix
+                            mat-icon-button
+                            (click)="filterForm.controls.updatedFrom.setValue(null); $event.stopPropagation()"
+                        >
+                            <mat-icon>close</mat-icon>
+                        </button>
                     }
                 </mat-form-field>
             </div>
@@ -99,84 +117,95 @@
             <div class="col-md-3 col-12">
                 <mat-form-field appearance="outline" class="w-100">
                     <mat-label>Updated To</mat-label>
-                    <input matInput [matDatepicker]="pickerUpdatedTo" formControlName="updatedTo">
+                    <input matInput [matDatepicker]="pickerUpdatedTo" formControlName="updatedTo" />
                     <mat-datepicker-toggle matIconSuffix [for]="pickerUpdatedTo"></mat-datepicker-toggle>
                     <mat-datepicker #pickerUpdatedTo></mat-datepicker>
                     @if (filterForm.controls.updatedTo.value) {
-                    <button type="button" matIconSuffix mat-icon-button
-                        (click)="filterForm.controls.updatedTo.setValue(null); $event.stopPropagation()">
-                        <mat-icon>close</mat-icon>
-                    </button>
+                        <button
+                            type="button"
+                            matIconSuffix
+                            mat-icon-button
+                            (click)="filterForm.controls.updatedTo.setValue(null); $event.stopPropagation()"
+                        >
+                            <mat-icon>close</mat-icon>
+                        </button>
                     }
                 </mat-form-field>
             </div>
-
         </div>
     </form>
     <div class="row">
         <div class="col-12 mx-auto">
-
             <table mat-table [dataSource]="dataSource()" matSort (matSortChange)="onSortChange($event)">
-
                 <ng-container matColumnDef="id">
                     <th mat-header-cell *matHeaderCellDef mat-sort-header>No.</th>
-                    <td mat-cell *matCellDef="let user">{{user.id}}</td>
+                    <td mat-cell *matCellDef="let user">{{ user.id }}</td>
                 </ng-container>
 
                 <ng-container matColumnDef="fullName">
                     <th mat-header-cell *matHeaderCellDef>Full name</th>
-                    <td mat-cell *matCellDef="let user">{{user.fullName}}</td>
+                    <td mat-cell *matCellDef="let user">{{ user.fullName }}</td>
                 </ng-container>
 
                 <ng-container matColumnDef="username">
                     <th mat-header-cell *matHeaderCellDef mat-sort-header>Username</th>
-                    <td mat-cell *matCellDef="let user">{{user.username}}</td>
+                    <td mat-cell *matCellDef="let user">{{ user.username }}</td>
                 </ng-container>
 
                 <ng-container matColumnDef="email">
                     <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
-                    <td mat-cell *matCellDef="let user">{{user.email}}</td>
+                    <td mat-cell *matCellDef="let user">{{ user.email }}</td>
                 </ng-container>
 
                 <ng-container matColumnDef="salutation">
                     <th mat-header-cell *matHeaderCellDef mat-sort-header>Salutation</th>
-                    <td mat-cell *matCellDef="let user">{{user.salutation | textOr:"-" }}</td>
+                    <td mat-cell *matCellDef="let user">{{ user.salutation | textOr: "-" }}</td>
                 </ng-container>
 
                 <ng-container matColumnDef="role">
                     <th mat-header-cell *matHeaderCellDef mat-sort-header>Role</th>
-                    <td mat-cell *matCellDef="let user">{{user.roleCode | textOr:"-" }}</td>
+                    <td mat-cell *matCellDef="let user">{{ user.roleCode | textOr: "-" }}</td>
                 </ng-container>
 
                 <ng-container matColumnDef="jobTitle">
                     <th mat-header-cell *matHeaderCellDef mat-sort-header>Job title</th>
-                    <td mat-cell *matCellDef="let user">{{user.jobTitle | textOr:"-" }}</td>
+                    <td mat-cell *matCellDef="let user">{{ user.jobTitle | textOr: "-" }}</td>
                 </ng-container>
 
                 <ng-container matColumnDef="managedBy">
                     <th mat-header-cell *matHeaderCellDef>Managed by</th>
-                    <td mat-cell *matCellDef="let user">{{user.managedByFullName | textOr:"-" }}</td>
+                    <td mat-cell *matCellDef="let user">{{ user.managedByFullName | textOr: "-" }}</td>
                 </ng-container>
 
                 <ng-container matColumnDef="createdAt">
                     <th mat-header-cell *matHeaderCellDef mat-sort-header>Created at</th>
-                    <td mat-cell *matCellDef="let user">{{user.createdAt | date : 'dd/MM/yyyy HH:mm:ss' }}</td>
+                    <td mat-cell *matCellDef="let user">{{ user.createdAt | date: "dd/MM/yyyy HH:mm:ss" }}</td>
                 </ng-container>
 
                 <ng-container matColumnDef="updatedAt">
                     <th mat-header-cell *matHeaderCellDef mat-sort-header>Updated at</th>
-                    <td mat-cell *matCellDef="let user">{{user.updatedAt | date : 'dd/MM/yyyy HH:mm:ss' }}</td>
+                    <td mat-cell *matCellDef="let user">{{ user.updatedAt | date: "dd/MM/yyyy HH:mm:ss" }}</td>
                 </ng-container>
 
                 <ng-container matColumnDef="actions">
                     <th mat-header-cell *matHeaderCellDef>Actions</th>
                     <td mat-cell *matCellDef="let user">
-                        <button type="button" mat-icon-button color="primary" [routerLink]="[user.id]"
-                            matTooltip="View detail">
+                        <button
+                            type="button"
+                            mat-icon-button
+                            color="primary"
+                            [routerLink]="[user.id]"
+                            matTooltip="View detail"
+                        >
                             <mat-icon>info</mat-icon>
                         </button>
-                        <button type="button" mat-icon-button color="primary" [routerLink]="['update',user.id]"
-                            matTooltip="Update info">
+                        <button
+                            type="button"
+                            mat-icon-button
+                            color="primary"
+                            [routerLink]="['update', user.id]"
+                            matTooltip="Update info"
+                        >
                             <mat-icon>edit</mat-icon>
                         </button>
                         <button mat-icon-button color="danger" matTooltip="Delete">
@@ -186,18 +215,22 @@
                 </ng-container>
 
                 <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
 
                 <tr class="mat-row" *matNoDataRow>
-                    <td class="mat-cell text-center p-3" [attr.colspan]="displayedColumns.length">
-                        No data found!
-                    </td>
+                    <td class="mat-cell text-center p-3" [attr.colspan]="displayedColumns.length">No data found!</td>
                 </tr>
             </table>
 
-            <mat-paginator [length]="totalElements()" [pageSizeOptions]="pageSizeOptions" (page)="onPageChange($event)"
-                [pageSize]="pageSize()" [pageIndex]="pageIndex()" showFirstLastButtons aria-label="Select page">
-            </mat-paginator>
+            <mat-paginator
+                [length]="totalElements()"
+                [pageSizeOptions]="pageSizeOptions"
+                (page)="onPageChange($event)"
+                [pageSize]="pageSize()"
+                [pageIndex]="pageIndex()"
+                showFirstLastButtons
+                aria-label="Select page"
+            ></mat-paginator>
         </div>
     </div>
 </div>
