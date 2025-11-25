@@ -25,6 +25,10 @@ export const routes: Routes = [
                         loadComponent: () => import("./features/users/user-list/user-list.component").then(m => m.UserListComponent),
                     },
                     {
+                        path: "create",
+                        loadComponent: () => import("./features/users/user-creation/user-creation.component").then(m => m.UserCreationComponent),
+                    },
+                    {
                         path: ":idStr",
                         loadComponent: () => import("./features/users/user-detail/user-detail.component").then(m => m.UserDetailComponent),
                     },

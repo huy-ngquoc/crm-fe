@@ -12,6 +12,13 @@ export const Salutation = {
 
 export type Salutation = (typeof Salutation)[keyof typeof Salutation];
 
+export const salutationList: readonly string[] = Object.values(Salutation);
+
+export type UserSimpleInfo = {
+    id: number;
+    fullName: string;
+};
+
 export type UserBasicInfo = {
     id: number;
     fullName: string;
@@ -54,10 +61,49 @@ export type UserListFilterCriteria = {
     pageIndex?: number | null;
     pageSize?: number | null;
     q?: string | null;
+    isManager?: boolean | null;
     roleIds?: number[] | null;
     createdFrom?: Date | null;
     createdTo?: Date | null;
     updatedFrom?: Date | null;
     updatedTo?: Date | null;
     sortModel?: SortModel | null;
-}
+};
+
+export type UserCreationRequest = {
+    firstName: string;
+    lastName: string;
+    username: string;
+    password: string;
+    email?: string | null;
+    address?: string | null;
+    phone?: string | null;
+    birthDate?: string | null;
+    salutation: Salutation;
+    roleId: number | null;
+    jobTitle?: string | null;
+    isActive: boolean;
+    managedById?: number | null;
+    isManager: boolean;
+    hiringDate?: string | null;
+    terminationDate?: string | null;
+};
+
+export type UserFormRawValue = {
+    firstName: string;
+    lastName: string;
+    username: string;
+    password: string;
+    email?: string | null;
+    address?: string | null;
+    phone?: string | null;
+    birthDate?: Date | null;
+    salutation: Salutation;
+    roleId: number | null;
+    jobTitle?: string | null;
+    isActive: boolean;
+    managedById?: number | null;
+    isManager: boolean;
+    hiringDate?: Date | null;
+    terminationDate?: Date | null;
+};
