@@ -190,25 +190,13 @@
                 <ng-container matColumnDef="actions">
                     <th mat-header-cell *matHeaderCellDef>Actions</th>
                     <td mat-cell *matCellDef="let user">
-                        <button
-                            type="button"
-                            mat-icon-button
-                            color="primary"
-                            [routerLink]="[user.id]"
-                            matTooltip="View detail"
-                        >
+                        <a mat-icon-button color="primary" [routerLink]="[user.id]" matTooltip="View detail">
                             <mat-icon>info</mat-icon>
-                        </button>
-                        <button
-                            type="button"
-                            mat-icon-button
-                            color="primary"
-                            [routerLink]="['update', user.id]"
-                            matTooltip="Update info"
-                        >
+                        </a>
+                        <a mat-icon-button color="primary" [routerLink]="['update', user.id]" matTooltip="Update info">
                             <mat-icon>edit</mat-icon>
-                        </button>
-                        <button mat-icon-button color="danger" matTooltip="Delete">
+                        </a>
+                        <button type="button" mat-icon-button color="primary" matTooltip="Delete">
                             <mat-icon>delete</mat-icon>
                         </button>
                     </td>
