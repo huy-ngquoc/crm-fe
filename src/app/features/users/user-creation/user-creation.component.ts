@@ -18,8 +18,7 @@ import { MatIconModule } from "@angular/material/icon";
 import { ScrollNearEndDirective } from "../../../core/directives/scroll-near-end.directive";
 import { PlatformService } from "../../../core/services/platform.service";
 import { ErrorStateMatcher } from "@angular/material/core";
-import { catchError, map, Observable, of, switchMap, timer } from "rxjs";
-import { StringUtil } from "../../../shared/utils/string.util";
+import { UserValidators } from "../shared/user.validators";
 
 class ConfirmPasswordStateMatcher implements ErrorStateMatcher {
     public isErrorState(control: FormControl | null, _form: FormGroupDirective | NgForm | null): boolean {
@@ -95,7 +94,7 @@ export class UserCreationComponent {
         }),
         username: new FormControl("", {
             validators: [Validators.required, Validators.minLength(2), Validators.maxLength(30)],
-            asyncValidators: [this.usernameUniqueValidator()],
+            asyncValidators: [UserValidators.usernameUnique(this.userService)],
             nonNullable: true,
         }),
         password: new FormControl("", {
@@ -108,7 +107,7 @@ export class UserCreationComponent {
         }),
         email: new FormControl<string | null>(null, {
             validators: [Validators.email, Validators.minLength(2), Validators.maxLength(100)],
-            asyncValidators: [this.emailUniqueValidator()],
+            asyncValidators: [UserValidators.emailUnique(this.userService)],
         }),
         address: new FormControl<string | null>(null, {
             validators: [Validators.pattern(/\S/), Validators.minLength(2), Validators.maxLength(200)],
@@ -148,36 +147,6 @@ export class UserCreationComponent {
 
         const password = control.get("password")?.value;
         return (password === confirmPassword) ? null : { passwordMismatch: true };
-    }
-
-    private usernameUniqueValidator(): AsyncValidatorFn {
-        return (control: AbstractControl): Observable<ValidationErrors | null> => {
-            const username = control.value;
-            if (!StringUtil.hasText(username)) {
-                return of(null);
-            }
-
-            return timer(1000).pipe(
-                switchMap(() => this.userService.checkUsernameUnique(username)),
-                map(isUnique => isUnique ? null : { usernameTaken: true }),
-                catchError(() => of(null)),
-            );
-        };
-    }
-
-    private emailUniqueValidator(): AsyncValidatorFn {
-        return (control: AbstractControl): Observable<ValidationErrors | null> => {
-            const email = control.value;
-            if (!StringUtil.hasText(email)) {
-                return of(null);
-            }
-
-            return timer(1000).pipe(
-                switchMap(() => this.userService.checkEmailUnique(email)),
-                map(isUnique => isUnique ? null : { emailTaken: true }),
-                catchError(() => of(null)),
-            );
-        };
     }
 
     protected onCreationFormSubmit() {
