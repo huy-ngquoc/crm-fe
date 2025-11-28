@@ -30,7 +30,20 @@ export const routes: Routes = [
                     },
                     {
                         path: ":idStr",
-                        loadComponent: () => import("./features/users/user-detail/user-detail.component").then(m => m.UserDetailComponent),
+                        children: [
+                            {
+                                path: "",
+                                loadComponent: () => import("./features/users/user-detail/user-detail.component").then(m => m.UserDetailComponent),
+                            },
+                            {
+                                path: "update",
+                                loadComponent: () => import("./features/users/user-update/user-update.component").then(m => m.UserUpdateComponent),
+                            },
+                            {
+                                path: "change-password",
+                                loadComponent: () => import("./features/users/user-change-password/user-change-password.component").then(m => m.UserChangePasswordComponent),
+                            },
+                        ],
                     },
                 ],
             },

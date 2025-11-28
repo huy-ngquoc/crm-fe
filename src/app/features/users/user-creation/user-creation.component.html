@@ -178,25 +178,40 @@
                     </mat-form-field>
                 </div>
                 <div class="col-md-4 col-12">
-                    <mat-form-field appearance="outline" class="w-100">
-                        <mat-label>Birth date</mat-label>
-                        <input
-                            matInput
-                            [matDatepicker]="pickerBirth"
-                            [formControl]="creationForm.controls.birthDate"
-                            [min]="minDate"
-                            [max]="today"
-                        />
-                        <mat-datepicker-toggle matIconSuffix [for]="pickerBirth"></mat-datepicker-toggle>
-                        <mat-datepicker #pickerBirth></mat-datepicker>
-                        @if (creationForm.controls.birthDate.hasError("matDatepickerParse")) {
-                            <mat-error>Invalid date format</mat-error>
-                        } @else if (creationForm.controls.birthDate.hasError("matDatepickerMax")) {
-                            <mat-error>Date cannot be in the future</mat-error>
-                        } @else if (creationForm.controls.birthDate.hasError("matDatepickerMin")) {
-                            <mat-error>Date cannot be too far in the past from present</mat-error>
-                        }
-                    </mat-form-field>
+                    <div class="d-flex align-items-start gap-1">
+                        <mat-form-field appearance="outline" class="w-100">
+                            <mat-label>Birth date</mat-label>
+                            <input
+                                matInput
+                                [matDatepicker]="pickerBirth"
+                                [formControl]="creationForm.controls.birthDate"
+                                [min]="minDate"
+                                [max]="today"
+                            />
+                            @if (creationForm.controls.birthDate.value) {
+                                <button
+                                    type="button"
+                                    matIconSuffix
+                                    mat-icon-button
+                                    (click)="
+                                        creationForm.controls.birthDate.setValue(null);
+                                        creationForm.controls.birthDate.markAsDirty()
+                                    "
+                                >
+                                    <mat-icon>close</mat-icon>
+                                </button>
+                            }
+                            <mat-datepicker-toggle matIconSuffix [for]="pickerBirth"></mat-datepicker-toggle>
+                            <mat-datepicker #pickerBirth></mat-datepicker>
+                            @if (creationForm.controls.birthDate.hasError("matDatepickerParse")) {
+                                <mat-error>Invalid date format</mat-error>
+                            } @else if (creationForm.controls.birthDate.hasError("matDatepickerMax")) {
+                                <mat-error>Date cannot be in the future</mat-error>
+                            } @else if (creationForm.controls.birthDate.hasError("matDatepickerMin")) {
+                                <mat-error>Date cannot be too far in the past from present</mat-error>
+                            }
+                        </mat-form-field>
+                    </div>
                 </div>
                 <div class="col-md-2 col-12">
                     <mat-checkbox color="primary" [formControl]="creationForm.controls.isActive">Active</mat-checkbox>
@@ -249,18 +264,21 @@
                                     }
                                 }
                             </mat-select>
+                            @if (creationForm.controls.managedById.value) {
+                                <button
+                                    type="button"
+                                    mat-icon-button
+                                    matIconSuffix
+                                    (click)="
+                                        $event.stopPropagation();
+                                        creationForm.controls.managedById.setValue(null);
+                                        creationForm.controls.managedById.markAsDirty()
+                                    "
+                                >
+                                    <mat-icon>close</mat-icon>
+                                </button>
+                            }
                         </mat-form-field>
-
-                        @if (creationForm.controls.managedById.value != null) {
-                            <button
-                                mat-icon-button
-                                color="warn"
-                                (click)="creationForm.controls.managedById.setValue(null)"
-                                type="button"
-                            >
-                                <mat-icon>close</mat-icon>
-                            </button>
-                        }
                     </div>
                 </div>
                 <div class="col-md-2 col-12">
@@ -270,52 +288,82 @@
 
             <div class="row g-3 mb-3">
                 <div class="col-md-4 col-12">
-                    <mat-form-field appearance="outline" class="w-100">
-                        <mat-label>Hiring date</mat-label>
-                        <input
-                            matInput
-                            [matDatepicker]="pickerHiring"
-                            [formControl]="creationForm.controls.hiringDate"
-                            [min]="minDate"
-                            [max]="today"
-                        />
-                        <mat-datepicker-toggle matIconSuffix [for]="pickerHiring"></mat-datepicker-toggle>
-                        <mat-datepicker #pickerHiring></mat-datepicker>
-                        @if (creationForm.controls.hiringDate.hasError("matDatepickerParse")) {
-                            <mat-error>Invalid date format</mat-error>
-                        } @else if (creationForm.controls.hiringDate.hasError("matDatepickerMax")) {
-                            <mat-error>Date cannot be in the future</mat-error>
-                        } @else if (creationForm.controls.hiringDate.hasError("matDatepickerMin")) {
-                            <mat-error>Date cannot be too far in the past from present</mat-error>
-                        }
-                    </mat-form-field>
+                    <div class="d-flex align-items-start gap-1">
+                        <mat-form-field appearance="outline" class="w-100">
+                            <mat-label>Hiring date</mat-label>
+                            <input
+                                matInput
+                                [matDatepicker]="pickerHiring"
+                                [formControl]="creationForm.controls.hiringDate"
+                                [min]="minDate"
+                                [max]="today"
+                            />
+                            @if (creationForm.controls.hiringDate.value != null) {
+                                <button
+                                    type="button"
+                                    mat-icon-button
+                                    matIconSuffix
+                                    (click)="
+                                        creationForm.controls.hiringDate.setValue(null);
+                                        creationForm.controls.hiringDate.markAsDirty()
+                                    "
+                                >
+                                    <mat-icon>close</mat-icon>
+                                </button>
+                            }
+                            <mat-datepicker-toggle matIconSuffix [for]="pickerHiring"></mat-datepicker-toggle>
+                            <mat-datepicker #pickerHiring></mat-datepicker>
+                            @if (creationForm.controls.hiringDate.hasError("matDatepickerParse")) {
+                                <mat-error>Invalid date format</mat-error>
+                            } @else if (creationForm.controls.hiringDate.hasError("matDatepickerMax")) {
+                                <mat-error>Date cannot be in the future</mat-error>
+                            } @else if (creationForm.controls.hiringDate.hasError("matDatepickerMin")) {
+                                <mat-error>Date cannot be too far in the past from present</mat-error>
+                            }
+                        </mat-form-field>
+                    </div>
                 </div>
                 <div class="col-md-4 col-12">
-                    <mat-form-field appearance="outline" class="w-100">
-                        <mat-label>Termination date</mat-label>
-                        <input
-                            matInput
-                            [matDatepicker]="pickerTermination"
-                            [formControl]="creationForm.controls.terminationDate"
-                            [min]="minDate"
-                            [max]="today"
-                        />
-                        <mat-datepicker-toggle matIconSuffix [for]="pickerTermination"></mat-datepicker-toggle>
-                        <mat-datepicker #pickerTermination></mat-datepicker>
-                        @if (creationForm.controls.terminationDate.hasError("matDatepickerParse")) {
-                            <mat-error>Invalid date format</mat-error>
-                        } @else if (creationForm.controls.terminationDate.hasError("matDatepickerMax")) {
-                            <mat-error>Date cannot be in the future</mat-error>
-                        } @else if (creationForm.controls.terminationDate.hasError("matDatepickerMin")) {
-                            <mat-error>Date cannot be too far in the past from present</mat-error>
-                        }
-                    </mat-form-field>
+                    <div class="d-flex align-items-start gap-1">
+                        <mat-form-field appearance="outline" class="w-100">
+                            <mat-label>Termination date</mat-label>
+                            <input
+                                matInput
+                                [matDatepicker]="pickerTermination"
+                                [formControl]="creationForm.controls.terminationDate"
+                                [min]="minDate"
+                                [max]="today"
+                            />
+                            @if (creationForm.controls.terminationDate.value != null) {
+                                <button
+                                    type="button"
+                                    mat-icon-button
+                                    matIconSuffix
+                                    (click)="
+                                        creationForm.controls.terminationDate.setValue(null);
+                                        creationForm.controls.terminationDate.markAsDirty()
+                                    "
+                                >
+                                    <mat-icon>close</mat-icon>
+                                </button>
+                            }
+                            <mat-datepicker-toggle matIconSuffix [for]="pickerTermination"></mat-datepicker-toggle>
+                            <mat-datepicker #pickerTermination></mat-datepicker>
+                            @if (creationForm.controls.terminationDate.hasError("matDatepickerParse")) {
+                                <mat-error>Invalid date format</mat-error>
+                            } @else if (creationForm.controls.terminationDate.hasError("matDatepickerMax")) {
+                                <mat-error>Date cannot be in the future</mat-error>
+                            } @else if (creationForm.controls.terminationDate.hasError("matDatepickerMin")) {
+                                <mat-error>Date cannot be too far in the past from present</mat-error>
+                            }
+                        </mat-form-field>
+                    </div>
                 </div>
             </div>
 
             <div class="row g-3 mb-3">
                 <div class="col-12 d-grid gap-3 d-sm-flex flex-wrap">
-                    <a class="btn btn-secondary" routerLink="/roles">Back</a>
+                    <a class="btn btn-secondary" routerLink="/users">Back</a>
 
                     <button class="btn btn-warning me-sm-auto" type="button" (click)="creationForm.reset()">
                         Reset

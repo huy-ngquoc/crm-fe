@@ -143,8 +143,4 @@ export class UserListComponent implements OnInit {
     protected onEnterSearch() {
         this.enterSearch$.next();
     }
-
-    protected clearControl(controlName: keyof typeof this.filterForm.controls) {
-        this.filterForm.controls[controlName].setValue(null);
-    }
 }

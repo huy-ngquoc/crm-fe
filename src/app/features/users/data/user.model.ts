@@ -23,7 +23,7 @@ export type UserBasicInfo = {
     id: number;
     fullName: string;
     username: string;
-    email: string;
+    email: string | null;
     salutation: Salutation;
     roleCode: string;
     jobTitle: string | null;
@@ -37,7 +37,7 @@ export type UserDetailInfo = {
     firstName: string;
     lastName: string;
     username: string;
-    email: string;
+    email: string | null;
     address: string | null;
     phone: string | null;
     birthDate: string | null;
@@ -75,35 +75,80 @@ export type UserCreationRequest = {
     lastName: string;
     username: string;
     password: string;
-    email?: string | null;
-    address?: string | null;
-    phone?: string | null;
-    birthDate?: string | null;
+    email: string | null;
+    address: string | null;
+    phone: string | null;
+    birthDate: string | null;
     salutation: Salutation;
     roleId: number | null;
-    jobTitle?: string | null;
+    jobTitle: string | null;
     isActive: boolean;
-    managedById?: number | null;
+    managedById: number | null;
     isManager: boolean;
-    hiringDate?: string | null;
-    terminationDate?: string | null;
+    hiringDate: string | null;
+    terminationDate: string | null;
 };
 
-export type UserFormRawValue = {
+export type UserCreationFormRawValue = {
     firstName: string;
     lastName: string;
     username: string;
     password: string;
-    email?: string | null;
-    address?: string | null;
-    phone?: string | null;
-    birthDate?: Date | null;
+    email: string | null;
+    address: string | null;
+    phone: string | null;
+    birthDate: Date | null;
     salutation: Salutation;
     roleId: number | null;
-    jobTitle?: string | null;
+    jobTitle: string | null;
     isActive: boolean;
-    managedById?: number | null;
+    managedById: number | null;
     isManager: boolean;
-    hiringDate?: Date | null;
-    terminationDate?: Date | null;
+    hiringDate: Date | null;
+    terminationDate: Date | null;
 };
+
+export type UserUpdateRequest = {
+    firstName: string;
+    lastName: string;
+    email: string | null;
+    address: string | null;
+    phone: string | null;
+    birthDate: string | null;
+    salutation: Salutation;
+    roleId: number | null;
+    jobTitle: string | null;
+    isActive: boolean;
+    managedById: number | null;
+    isManager: boolean;
+    hiringDate: string | null;
+    terminationDate: string | null;
+};
+
+export type UserUpdateFormRawValue = {
+    firstName: string;
+    lastName: string;
+    email: string | null;
+    address: string | null;
+    phone: string | null;
+    birthDate: Date | null;
+    salutation: Salutation;
+    roleId: number | null;
+    jobTitle: string | null;
+    isActive: boolean;
+    managedById: number | null;
+    isManager: boolean;
+    hiringDate: Date | null;
+    terminationDate: Date | null;
+};
+
+export type UserChangePasswordRequest = {
+    newPassword: string
+    confirmPassword: string
+};
+
+export type UserChangePasswordFormRawValue = {
+    newPassword: string
+    confirmPassword: string
+};
+

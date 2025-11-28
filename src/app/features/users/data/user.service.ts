@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../../environments/environment";
 import { Observable } from "rxjs";
-import { UserCreationRequest, UserDetailInfo, UserFormRawValue, UserListFilterCriteria, UserPagedModel } from "./user.model";
+import { UserCreationRequest, UserDetailInfo, UserCreationFormRawValue, UserListFilterCriteria, UserPagedModel, UserUpdateFormRawValue, UserUpdateRequest, UserChangePasswordFormRawValue, UserChangePasswordRequest } from "./user.model";
 import { DateUtil } from "../../../shared/utils/date.util";
 
 @Injectable({ providedIn: "root" })
@@ -56,19 +56,29 @@ export class UserService {
         return this.httpClient.get<UserPagedModel>(this.apiUrl, { params });
     }
 
+    public checkUsernameUnique(username: string, excludeId?: number | null): Observable<boolean> {
+        return this.httpClient.post<boolean>(`${this.apiUrl}/check-username`, {
+            username,
+            excludeId,
+        });
+    }
+
+    public checkEmailUnique(email: string, excludeId?: number | null): Observable<boolean> {
+        return this.httpClient.post<boolean>(`${this.apiUrl}/check-email`, {
+            email,
+            excludeId
+        });
+    }
+
     public findById(id: number): Observable<UserDetailInfo> {
         return this.httpClient.get<UserDetailInfo>(`${this.apiUrl}/${id}`);
     }
 
-    public checkUsernameUnique(username: string): Observable<boolean> {
-        return this.httpClient.post<boolean>(`${this.apiUrl}/check-username`, { username });
+    public checkUserExists(id: number): Observable<boolean> {
+        return this.httpClient.get<boolean>(`${this.apiUrl}/${id}/exists`);
     }
 
-    public checkEmailUnique(email: string): Observable<boolean> {
-        return this.httpClient.post<boolean>(`${this.apiUrl}/check-email`, { email });
-    }
-
-    public create(formRawValue: UserFormRawValue): Observable<void> {
+    public create(formRawValue: UserCreationFormRawValue): Observable<void> {
         const payload: UserCreationRequest = {
             ...formRawValue,
             birthDate: DateUtil.toIsoDateString(formRawValue.birthDate),
@@ -79,4 +89,22 @@ export class UserService {
         return this.httpClient.post<void>(`${this.apiUrl}`, payload);
     }
 
+    public update(id: number, formRawValue: UserUpdateFormRawValue): Observable<void> {
+        const payload: UserUpdateRequest = {
+            ...formRawValue,
+            birthDate: DateUtil.toIsoDateString(formRawValue.birthDate),
+            hiringDate: DateUtil.toIsoDateString(formRawValue.hiringDate),
+            terminationDate: DateUtil.toIsoDateString(formRawValue.terminationDate),
+        };
+
+        return this.httpClient.put<void>(`${this.apiUrl}/${id}`, payload);
+    }
+
+    public changePassword(id: number, formRawValue: UserChangePasswordFormRawValue): Observable<void> {
+        const payload: UserChangePasswordRequest = {
+            ...formRawValue,
+        };
+
+        return this.httpClient.put<void>(`${this.apiUrl}/${id}/password`, payload);
+    }
 }

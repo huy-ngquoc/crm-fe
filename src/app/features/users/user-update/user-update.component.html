@@ -1,0 +1,398 @@
+<h1 class="mt-4">Manage users</h1>
+<ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item">
+        <a routerLink="">Dashboard</a>
+    </li>
+    <li class="breadcrumb-item">
+        <a routerLink="/users">Users</a>
+    </li>
+    <li class="breadcrumb-item active">Update</li>
+</ol>
+
+@let userId = this.id();
+@let user = this.userDetailInfo();
+<div class="mt-sm-5 mt-1">
+    <div class="row">
+        <div class="col-xl-8 col-sm-10 col-12 mx-auto">
+            <div class="d-sm-flex justify-content-between align-items-center gap-5">
+                <h2>Update user</h2>
+                <loading-indicator [detectRouteTransitions]="true" />
+                @if (user != null) {
+                    <a class="btn btn-primary" [routerLink]="['/users', userId, 'change-password']">Change password</a>
+                }
+            </div>
+        </div>
+
+        <hr class="col-xl-8 col-sm-10 col-12 mx-auto mb-4" />
+
+        <div class="col-xl-8 col-sm-10 col-12 mx-auto">
+            @if (this.isLoadingUser()) {
+                <p class="alert alert-secondary">Loading...</p>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label" for="inputIdLoading">ID:</label>
+                        <input id="inputIdLoading" class="form-control" type="text" [value]="idStr()" readonly="true" />
+                    </div>
+                </div>
+                <div class="d-flex gap-3 mb-3">
+                    <a class="btn btn-primary" routerLink="/users">Back</a>
+                </div>
+            } @else if (user != null) {
+                <form [formGroup]="updateForm" (ngSubmit)="onUpdateFormSubmit()">
+                    <div class="row g3 mb-3">
+                        <div class="col-md-4 col-12">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>ID</mat-label>
+                                <input matInput [value]="user?.id" readonly="true" />
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-3 col-12">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>Salutation</mat-label>
+                                <mat-select [formControl]="updateForm.controls.salutation">
+                                    @for (s of salutationList; track s) {
+                                        <mat-option [value]="s">{{ s }}</mat-option>
+                                    }
+                                </mat-select>
+                                @if (updateForm.controls.salutation.hasError("required")) {
+                                    <mat-error>Saluation is required</mat-error>
+                                }
+                            </mat-form-field>
+                        </div>
+                        <div class="col-md-4 col-12">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>First name</mat-label>
+                                <input matInput [formControl]="updateForm.controls.firstName" />
+                                @if (updateForm.controls.firstName.hasError("required")) {
+                                    <mat-error>First name is required</mat-error>
+                                } @else if (updateForm.controls.firstName.hasError("minlength")) {
+                                    <mat-error>Min 2 characters</mat-error>
+                                } @else if (updateForm.controls.firstName.hasError("maxlength")) {
+                                    <mat-error>Max 30 characters</mat-error>
+                                }
+                            </mat-form-field>
+                        </div>
+                        <div class="col-md-5 col-12">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>Last name</mat-label>
+                                <input matInput [formControl]="updateForm.controls.lastName" />
+                                @if (updateForm.controls.lastName.hasError("required")) {
+                                    <mat-error>Last name is required</mat-error>
+                                } @else if (updateForm.controls.lastName.hasError("minlength")) {
+                                    <mat-error>Min 2 characters</mat-error>
+                                } @else if (updateForm.controls.lastName.hasError("maxlength")) {
+                                    <mat-error>Max 30 characters</mat-error>
+                                }
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4 col-12">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>Username (read-only)</mat-label>
+                                <input matInput [value]="user?.username ?? ''" readonly="true" />
+                            </mat-form-field>
+                        </div>
+                        <div class="col-md-8 col-12">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>Email</mat-label>
+                                <input matInput [formControl]="updateForm.controls.email" />
+                                @if (updateForm.controls.email.hasError("minlength")) {
+                                    <mat-error>Min 2 characters</mat-error>
+                                } @else if (updateForm.controls.email.hasError("maxlength")) {
+                                    <mat-error>Max 30 characters</mat-error>
+                                } @else if (updateForm.controls.email.hasError("email")) {
+                                    <mat-error>Must be a valid email</mat-error>
+                                } @else if (updateForm.controls.email.hasError("emailTaken")) {
+                                    <mat-error>Email is already taken</mat-error>
+                                }
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4 col-12">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>Phone number</mat-label>
+                                <input matInput [formControl]="updateForm.controls.phone" />
+                                @if (updateForm.controls.phone.hasError("minlength")) {
+                                    <mat-error>Min 2 characters</mat-error>
+                                } @else if (updateForm.controls.phone.hasError("maxlength")) {
+                                    <mat-error>Max 15 characters</mat-error>
+                                } @else if (updateForm.controls.phone.hasError("pattern")) {
+                                    <mat-error>Invalid phone number</mat-error>
+                                }
+                            </mat-form-field>
+                        </div>
+                        <div class="col-md-8 col-12">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>Address</mat-label>
+                                <input matInput [formControl]="updateForm.controls.address" />
+                                @if (updateForm.controls.address.hasError("minlength")) {
+                                    <mat-error>Min 2 characters</mat-error>
+                                } @else if (updateForm.controls.address.hasError("maxlength")) {
+                                    <mat-error>Max 200 characters</mat-error>
+                                } @else if (updateForm.controls.address.hasError("pattern")) {
+                                    <mat-error>Invalid address</mat-error>
+                                }
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6 col-12">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>Job title</mat-label>
+                                <input matInput [formControl]="updateForm.controls.jobTitle" />
+                                @if (updateForm.controls.jobTitle.hasError("minlength")) {
+                                    <mat-error>Min 2 characters</mat-error>
+                                } @else if (updateForm.controls.jobTitle.hasError("maxlength")) {
+                                    <mat-error>Max 40 characters</mat-error>
+                                } @else if (updateForm.controls.phone.hasError("pattern")) {
+                                    <mat-error>Invalid job title</mat-error>
+                                }
+                            </mat-form-field>
+                        </div>
+                        <div class="col-md-4 col-12">
+                            <div class="d-flex align-items-start gap-1">
+                                <mat-form-field appearance="outline" class="w-100">
+                                    <mat-label>Birth date</mat-label>
+                                    <input
+                                        matInput
+                                        [matDatepicker]="pickerBirth"
+                                        [formControl]="updateForm.controls.birthDate"
+                                        [min]="minDate"
+                                        [max]="today"
+                                    />
+                                    @if (updateForm.controls.birthDate.value) {
+                                        <button
+                                            type="button"
+                                            mat-icon-button
+                                            matIconSuffix
+                                            (click)="
+                                                updateForm.controls.birthDate.setValue(null);
+                                                updateForm.controls.birthDate.markAsDirty()
+                                            "
+                                        >
+                                            <mat-icon>close</mat-icon>
+                                        </button>
+                                    }
+                                    <mat-datepicker-toggle matIconSuffix [for]="pickerBirth"></mat-datepicker-toggle>
+                                    <mat-datepicker #pickerBirth></mat-datepicker>
+                                    @if (updateForm.controls.birthDate.hasError("matDatepickerParse")) {
+                                        <mat-error>Invalid date format</mat-error>
+                                    } @else if (updateForm.controls.birthDate.hasError("matDatepickerMax")) {
+                                        <mat-error>Date cannot be in the future</mat-error>
+                                    } @else if (updateForm.controls.birthDate.hasError("matDatepickerMin")) {
+                                        <mat-error>Date cannot be too far in the past from present</mat-error>
+                                    }
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-12">
+                            <mat-checkbox color="primary" [formControl]="updateForm.controls.isActive">
+                                Active
+                            </mat-checkbox>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4 col-12">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>Role</mat-label>
+                                <mat-select
+                                    [formControl]="updateForm.controls.roleId"
+                                    appScrollNearEnd
+                                    (nearEnd)="roleOptionsService.loadNextRoles()"
+                                >
+                                    @if (platformService.isBrowser()) {
+                                        <mat-option [value]="user.roleId">
+                                            {{ user.roleCode }}
+                                        </mat-option>
+                                        @for (r of roleOptionsService.roleList(); track r.id) {
+                                            @if (r.id !== user.roleId) {
+                                                <mat-option [value]="r.id">{{ r.code }}</mat-option>
+                                            }
+                                        }
+                                    }
+                                </mat-select>
+                                @if (updateForm.controls.roleId.hasError("required")) {
+                                    <mat-error>Role is required</mat-error>
+                                }
+                            </mat-form-field>
+                        </div>
+                        <div class="col-md-6 col-12">
+                            <div class="d-flex align-items-start gap-1">
+                                <mat-form-field appearance="outline" class="w-100 flex-grow-1">
+                                    <mat-label>Managed by</mat-label>
+                                    <mat-select
+                                        [formControl]="updateForm.controls.managedById"
+                                        appScrollNearEnd
+                                        (nearEnd)="userManagerOptionsService.loadNextUsers()"
+                                    >
+                                        @if (platformService.isBrowser()) {
+                                            <mat-option [value]="null">None</mat-option>
+                                            @if (user.managedById != null) {
+                                                <mat-option [value]="user.managedById">
+                                                    {{ user.managedByFullName }}
+                                                </mat-option>
+                                            }
+                                            @for (m of userManagerOptionsService.userList(); track m.id) {
+                                                @if (m.id !== user.managedById) {
+                                                    <mat-option [value]="m.id">{{ m.fullName }}</mat-option>
+                                                }
+                                            }
+                                        }
+                                    </mat-select>
+                                    @if (updateForm.controls.managedById.value) {
+                                        <button
+                                            type="button"
+                                            mat-icon-button
+                                            matIconSuffix
+                                            (click)="
+                                                updateForm.controls.managedById.setValue(null);
+                                                updateForm.controls.managedById.markAsDirty()
+                                            "
+                                        >
+                                            <mat-icon>close</mat-icon>
+                                        </button>
+                                    }
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-12">
+                            <mat-checkbox color="primary" [formControl]="updateForm.controls.isManager">
+                                Manager
+                            </mat-checkbox>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4 col-12">
+                            <div class="d-flex align-items-start gap-1">
+                                <mat-form-field appearance="outline" class="w-100">
+                                    <mat-label>Hiring date</mat-label>
+                                    <input
+                                        matInput
+                                        [matDatepicker]="pickerHiring"
+                                        [formControl]="updateForm.controls.hiringDate"
+                                        [min]="minDate"
+                                        [max]="today"
+                                    />
+                                    @if (updateForm.controls.hiringDate.value) {
+                                        <button
+                                            type="button"
+                                            mat-icon-button
+                                            matIconSuffix
+                                            (click)="
+                                                updateForm.controls.hiringDate.setValue(null);
+                                                updateForm.controls.hiringDate.markAsDirty()
+                                            "
+                                        >
+                                            <mat-icon>close</mat-icon>
+                                        </button>
+                                    }
+                                    <mat-datepicker-toggle matIconSuffix [for]="pickerHiring"></mat-datepicker-toggle>
+                                    <mat-datepicker #pickerHiring></mat-datepicker>
+                                    @if (updateForm.controls.hiringDate.hasError("matDatepickerParse")) {
+                                        <mat-error>Invalid date format</mat-error>
+                                    } @else if (updateForm.controls.hiringDate.hasError("matDatepickerMax")) {
+                                        <mat-error>Date cannot be in the future</mat-error>
+                                    } @else if (updateForm.controls.hiringDate.hasError("matDatepickerMin")) {
+                                        <mat-error>Date cannot be too far in the past from present</mat-error>
+                                    }
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-12">
+                            <div class="d-flex align-items-start gap-1">
+                                <mat-form-field appearance="outline" class="w-100">
+                                    <mat-label>Termination date</mat-label>
+                                    <input
+                                        matInput
+                                        [matDatepicker]="pickerTermination"
+                                        [formControl]="updateForm.controls.terminationDate"
+                                        [min]="minDate"
+                                        [max]="today"
+                                    />
+                                    @if (updateForm.controls.terminationDate.value) {
+                                        <button
+                                            type="button"
+                                            mat-icon-button
+                                            matIconSuffix
+                                            (click)="
+                                                updateForm.controls.terminationDate.setValue(null);
+                                                updateForm.controls.terminationDate.markAsDirty()
+                                            "
+                                        >
+                                            <mat-icon>close</mat-icon>
+                                        </button>
+                                    }
+                                    <mat-datepicker-toggle
+                                        matIconSuffix
+                                        [for]="pickerTermination"
+                                    ></mat-datepicker-toggle>
+                                    <mat-datepicker #pickerTermination></mat-datepicker>
+                                    @if (updateForm.controls.terminationDate.hasError("matDatepickerParse")) {
+                                        <mat-error>Invalid date format</mat-error>
+                                    } @else if (updateForm.controls.terminationDate.hasError("matDatepickerMax")) {
+                                        <mat-error>Date cannot be in the future</mat-error>
+                                    } @else if (updateForm.controls.terminationDate.hasError("matDatepickerMin")) {
+                                        <mat-error>Date cannot be too far in the past from present</mat-error>
+                                    }
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 d-grid gap-3 d-sm-flex flex-wrap">
+                            <a class="btn btn-secondary" routerLink="/users">Back</a>
+
+                            <button
+                                class="btn btn-warning me-sm-auto"
+                                type="button"
+                                (click)="this.onUpdateFormReset()"
+                                [disabled]="isLoadingUser()"
+                            >
+                                Reset
+                            </button>
+
+                            <button
+                                class="btn btn-success"
+                                type="submit"
+                                [disabled]="!updateForm.valid || updateForm.pristine"
+                            >
+                                @if (updateForm.pending) {
+                                    <span>Checking...</span>
+                                } @else {
+                                    <span>Save</span>
+                                }
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            } @else {
+                <p class="alert alert-danger">User not existed!</p>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label" for="inputIdNotFound">ID:</label>
+                        <input
+                            id="inputIdNotFound"
+                            class="form-control"
+                            type="text"
+                            [value]="idStr()"
+                            readonly="true"
+                        />
+                    </div>
+                </div>
+                <div class="d-flex gap-3 mb-3">
+                    <a class="btn btn-primary" routerLink="/users">Back</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

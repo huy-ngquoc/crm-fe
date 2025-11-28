@@ -18,7 +18,7 @@ import { MatIconModule } from "@angular/material/icon";
 import { ScrollNearEndDirective } from "../../../core/directives/scroll-near-end.directive";
 import { PlatformService } from "../../../core/services/platform.service";
 import { ErrorStateMatcher } from "@angular/material/core";
-import { UserValidators } from "../shared/user.validators";
+import { UserValidators } from "../data/user.validators";
 
 class ConfirmPasswordStateMatcher implements ErrorStateMatcher {
     public isErrorState(control: FormControl | null, _form: FormGroupDirective | NgForm | null): boolean {
@@ -150,19 +150,20 @@ export class UserCreationComponent {
     }
 
     protected onCreationFormSubmit() {
-        if (this.creationForm.valid) {
-            this.userService.create(this.creationForm.getRawValue()).subscribe({
-                next: _res => {
-                    this.snackBar.open("User created successfully!", "Close", { duration: 3000 });
-                    this.router.navigate(["/users"]);
-                },
-                error: err => {
-                    console.error(err);
-                    this.snackBar.open("Error creating user. Please try again.", "Close", { duration: 5000, panelClass: "error-snackbar" });
-                },
-            });
-        } else {
+        if (!this.creationForm.valid) {
             this.creationForm.markAllAsTouched();
+            return;
         }
+
+        this.userService.create(this.creationForm.getRawValue()).subscribe({
+            next: _res => {
+                this.snackBar.open("User created successfully!", "Close", { duration: 3000 });
+                this.router.navigate(["/users"]);
+            },
+            error: err => {
+                console.error(err);
+                this.snackBar.open("Error creating user. Please try again.", "Close", { duration: 5000, panelClass: "error-snackbar" });
+            },
+        });
     }
 }

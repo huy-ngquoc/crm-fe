@@ -2,7 +2,7 @@ export class StringUtil {
     private constructor() {
     }
 
-    public static hasText(str: string | null | undefined): boolean {
+    public static hasText(str: string | null | undefined): str is string {
         return (str != null) && /\S/.test(str);
     }
 
