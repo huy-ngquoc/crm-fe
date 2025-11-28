@@ -16,6 +16,7 @@ export const routes: Routes = [
             {
                 path: "users",
                 canActivate: [PermissionGuard],
+                canActivateChild: [PermissionGuard],
                 data: {
                     permission: Permission.USERS_MANAGEMENT,
                 },

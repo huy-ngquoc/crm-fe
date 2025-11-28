@@ -51,7 +51,7 @@ import { PlatformService } from "../../../core/services/platform.service";
         RoleOptionsService,
     ],
 })
-export class UserListComponent implements OnInit {
+export class UserListComponent {
     private readonly userService = inject(UserService);
 
     protected readonly platformService = inject(PlatformService);
@@ -62,8 +62,8 @@ export class UserListComponent implements OnInit {
     protected readonly pageSizeOptions = defaultPageSizeOptions;
 
     protected readonly filterForm = new FormGroup({
-        q: new FormControl(""),
-        roleIds: new FormControl<number[]>([]),
+        q: new FormControl<string | null>(null),
+        roleIds: new FormControl<number[] | null>(null),
         createdFrom: new FormControl<Date | null>(null),
         createdTo: new FormControl<Date | null>(null),
         updatedFrom: new FormControl<Date | null>(null),
@@ -127,10 +127,6 @@ export class UserListComponent implements OnInit {
     protected readonly totalElements = computed(() => this.apiResult()?.page.totalElements ?? 0);
     protected readonly pageIndex = computed(() => this.apiResult()?.page.number ?? 0);
     protected readonly pageSize = computed(() => this.apiResult()?.page.size ?? defaultPageSize);
-
-    public ngOnInit(): void {
-        //      this.roleOptionsService.loadNextRoles();
-    }
 
     protected onPageChange(event: PageEvent) {
         this.pageEvent$.next(event);

@@ -12,90 +12,98 @@
 <div class="mt-sm-5 mt-1">
     <div class="row">
         <div class="col-xl-8 col-sm-10 col-12 mx-auto">
-            <div class="d-sm-flex justify-content-between">
+            <div class="d-sm-flex justify-content-between align-items-center gap-5">
                 <h2>User detail</h2>
                 <loading-indicator [detectRouteTransitions]="true" />
             </div>
+            <hr />
         </div>
     </div>
 
-    <hr class="col-xl-8 col-sm-10 col-12 mx-auto mb-4" />
-
-    <div class="col-xl-8 col-sm-10 col-12 mx-auto">
-        @let u = user();
-        @if (isLoading()) {
-            <p class="alert alert-secondary">Loading...</p>
-            <div class="row g-3 mb-3">
-                <div class="col-md-6 col-12">
-                    <label class="form-label" for="inputIdLoading">ID:</label>
-                    <input id="inputIdLoading" class="form-control" type="text" [value]="idStr()" readonly="true" />
+    <div class="row">
+        <div class="col-xl-8 col-sm-10 col-12 mx-auto">
+            @let u = user();
+            @if (isLoading()) {
+                <p class="alert alert-secondary">Loading...</p>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label" for="inputIdLoading">ID:</label>
+                        <input id="inputIdLoading" class="form-control" type="text" [value]="idStr()" readonly="true" />
+                    </div>
                 </div>
-            </div>
-            <div class="d-flex gap-3 mb-3">
-                <a class="btn btn-primary" routerLink="/users">Back</a>
-            </div>
-        } @else if (u != null) {
-            @let userId = id();
-            <div class="card mb-3 col-12 col-md-10 col-xxl-8">
-                <div class="card-header">User information</div>
-                <ol class="list-group list-group-flush">
-                    <li class="list-group-item">ID: {{ userId }}</li>
-                    <li class="list-group-item">First name: {{ u.firstName | textOr: "-" }}</li>
-                    <li class="list-group-item">Last name: {{ u.lastName | textOr: "-" }}</li>
-                    <li class="list-group-item">Username: {{ u.username | textOr: "-" }}</li>
-                    <li class="list-group-item">Email: {{ u.email | textOr: "-" }}</li>
-                    <li class="list-group-item">Address: {{ u.address | textOr: "-" }}</li>
-                    <li class="list-group-item">Phone number: {{ u.phone | textOr: "-" }}</li>
-                    <li class="list-group-item">Birth date: {{ u.birthDate | textOr: "-" }}</li>
-                    <li class="list-group-item">Salutation: {{ u.salutation | textOr: "-" }}</li>
-                    <li class="list-group-item">Role code: {{ u.roleCode | textOr: "-" }}</li>
-                    <li class="list-group-item">Job title: {{ u.jobTitle | textOr: "-" }}</li>
-                    <li class="list-group-item">
-                        Active:
-                        @if (u.isActive) {
-                            <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
-                        } @else {
-                            <mat-icon class="text-muted">cancel</mat-icon>
-                        }
-                    </li>
-                    <li class="list-group-item">Managed by: {{ u.managedByFullName | textOr: "-" }}</li>
-                    <li class="list-group-item">
-                        Manager:
-                        @if (u.isManager) {
-                            <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
-                        } @else {
-                            <mat-icon class="text-muted">cancel</mat-icon>
-                        }
-                    </li>
-                    <li class="list-group-item">
-                        Hiring date: {{ u.hiringDate | safeDate: "dd/MM/yyyy" | textOr: "-" }}
-                    </li>
-                    <li class="list-group-item">
-                        Termination date: {{ u.terminationDate | safeDate: "dd/MM/yyyy" | textOr: "-" }}
-                    </li>
-                    <li class="list-group-item">
-                        Created at: {{ u.createdAt | safeDate: "dd/MM/yyyy HH:mm:ss" | textOr: "-" }}
-                    </li>
-                    <li class="list-group-item">
-                        Updated at: {{ u.updatedAt | safeDate: "dd/MM/yyyy HH:mm:ss" | textOr: "-" }}
-                    </li>
-                </ol>
-            </div>
-            <div class="d-flex gap-3 mb-3">
-                <a class="btn btn-secondary" routerLink="/users">Back</a>
-                <a class="btn btn-warning" [routerLink]="['/users', userId, 'update']">Update</a>
-            </div>
-        } @else {
-            <p class="alert alert-danger">User not existed!</p>
-            <div class="row g-3 mb-3">
-                <div class="col-md-6 col-12">
-                    <label class="form-label" for="inputIdNotFound">ID:</label>
-                    <input id="inputIdNotFound" class="form-control" type="text" [value]="idStr()" readonly="true" />
+                <div class="d-flex gap-3 mb-3">
+                    <a class="btn btn-primary" routerLink="/users">Back</a>
                 </div>
-            </div>
-            <div class="d-flex gap-3 mb-3">
-                <a class="btn btn-primary" routerLink="/users">Back</a>
-            </div>
-        }
+            } @else if (u != null) {
+                @let userId = id();
+                <div class="card mb-3 col-12 col-md-10 col-xxl-8">
+                    <div class="card-header">User information</div>
+                    <ol class="list-group list-group-flush">
+                        <li class="list-group-item">ID: {{ userId }}</li>
+                        <li class="list-group-item">First name: {{ u.firstName | textOr: "-" }}</li>
+                        <li class="list-group-item">Last name: {{ u.lastName | textOr: "-" }}</li>
+                        <li class="list-group-item">Username: {{ u.username | textOr: "-" }}</li>
+                        <li class="list-group-item">Email: {{ u.email | textOr: "-" }}</li>
+                        <li class="list-group-item">Address: {{ u.address | textOr: "-" }}</li>
+                        <li class="list-group-item">Phone number: {{ u.phone | textOr: "-" }}</li>
+                        <li class="list-group-item">Birth date: {{ u.birthDate | textOr: "-" }}</li>
+                        <li class="list-group-item">Salutation: {{ u.salutation | textOr: "-" }}</li>
+                        <li class="list-group-item">Role code: {{ u.roleCode | textOr: "-" }}</li>
+                        <li class="list-group-item">Job title: {{ u.jobTitle | textOr: "-" }}</li>
+                        <li class="list-group-item">
+                            Active:
+                            @if (u.isActive) {
+                                <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
+                            } @else {
+                                <mat-icon class="text-muted">cancel</mat-icon>
+                            }
+                        </li>
+                        <li class="list-group-item">Managed by: {{ u.managedByFullName | textOr: "-" }}</li>
+                        <li class="list-group-item">
+                            Manager:
+                            @if (u.isManager) {
+                                <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
+                            } @else {
+                                <mat-icon class="text-muted">cancel</mat-icon>
+                            }
+                        </li>
+                        <li class="list-group-item">
+                            Hiring date: {{ u.hiringDate | safeDate: "dd/MM/yyyy" | textOr: "-" }}
+                        </li>
+                        <li class="list-group-item">
+                            Termination date: {{ u.terminationDate | safeDate: "dd/MM/yyyy" | textOr: "-" }}
+                        </li>
+                        <li class="list-group-item">
+                            Created at: {{ u.createdAt | safeDate: "dd/MM/yyyy HH:mm:ss" | textOr: "-" }}
+                        </li>
+                        <li class="list-group-item">
+                            Updated at: {{ u.updatedAt | safeDate: "dd/MM/yyyy HH:mm:ss" | textOr: "-" }}
+                        </li>
+                    </ol>
+                </div>
+                <div class="d-flex gap-3 mb-3">
+                    <a class="btn btn-secondary" routerLink="/users">Back</a>
+                    <a class="btn btn-warning" [routerLink]="['/users', userId, 'update']">Update</a>
+                    <a class="btn btn-primary" [routerLink]="['/users', userId, 'change-password']">Change password</a>
+                </div>
+            } @else {
+                <p class="alert alert-danger">User not existed!</p>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label" for="inputIdNotFound">ID:</label>
+                        <input
+                            id="inputIdNotFound"
+                            class="form-control"
+                            type="text"
+                            [value]="idStr()"
+                            readonly="true"
+                        />
+                    </div>
+                </div>
+                <div class="d-flex gap-3 mb-3">
+                    <a class="btn btn-primary" routerLink="/users">Back</a>
+                </div>
+            }
+        </div>
     </div>
 </div>

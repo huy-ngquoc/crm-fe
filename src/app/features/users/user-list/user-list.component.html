@@ -9,14 +9,15 @@
 <div class="mt-sm-5 mt-1">
     <div class="row">
         <div class="col-12 mx-auto">
-            <div class="d-md-flex justify-content-between align-items-center gap-5">
+            <div class="d-sm-flex justify-content-between align-items-center gap-5">
                 <h2>Users table</h2>
                 <loading-indicator [detectRouteTransitions]="true" />
                 <a class="btn btn-primary" routerLink="/users/create">Create a new user</a>
             </div>
+            <hr />
         </div>
     </div>
-    <hr />
+
     <form [formGroup]="filterForm" (keyup.enter)="onEnterSearch()">
         <div class="row">
             <div class="col-md-7 col-12">
@@ -151,6 +152,7 @@
             </div>
         </div>
     </form>
+
     <div class="row">
         <div class="col-12 mx-auto">
             <table mat-table [dataSource]="dataSource()" matSort (matSortChange)="onSortChange($event)">
