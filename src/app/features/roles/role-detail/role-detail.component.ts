@@ -4,7 +4,7 @@ import { RoleService } from "../data/role.service";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { catchError, of, shareReplay, switchMap } from "rxjs";
 import { CommonModule } from "@angular/common";
-import { RouterLink, RouterLinkActive } from "@angular/router";
+import { RouterLink } from "@angular/router";
 import { LoadingIndicator } from "../../../core/layouts/components/loading-indicator/loading-indicator.component";
 import { TextOrPipe } from "../../../shared/pipes/text-or.pipe";
 import { Permission } from "../../../core/enums/permission.enum";
@@ -34,6 +34,7 @@ export class RoleDetailComponent {
         if (!Number.isSafeInteger(num)) {
             return null;
         }
+
         return num;
     });
 

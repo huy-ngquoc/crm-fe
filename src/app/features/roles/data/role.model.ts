@@ -28,3 +28,32 @@ export type RoleDetailInfo = {
     code: string,
     permissions: Set<Permission>;
 };
+
+export type RoleCreationRequest = {
+    code: string,
+    permissions: Permission[];
+};
+
+export type RoleCreationFormRawValue = {
+    code: string,
+    usersManagement: boolean;
+    rolesManagement: boolean;
+    contactsManagement: boolean;
+    salesManagement: boolean;
+    systemConfiguration: boolean;
+};
+
+export type RoleUpdateRequest = {
+    code: string,
+    permissions: Permission[];
+};
+
+export type RoleUpdateFormRawValue = {
+    code: string,
+    usersManagement: boolean;
+    rolesManagement: boolean;
+    contactsManagement: boolean;
+    salesManagement: boolean;
+    systemConfiguration: boolean;
+};
+

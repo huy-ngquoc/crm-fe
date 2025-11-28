@@ -61,8 +61,21 @@ export const routes: Routes = [
                         loadComponent: () => import("./features/roles/role-list/role-list.component").then(m => m.RoleListComponent),
                     },
                     {
+                        path: "create",
+                        loadComponent: () => import("./features/roles/role-creation/role-creation.component").then(m => m.UserCreationComponent),
+                    },
+                    {
                         path: ":idStr",
-                        loadComponent: () => import("./features/roles/role-detail/role-detail.component").then(m => m.RoleDetailComponent),
+                        children: [
+                            {
+                                path: "",
+                                loadComponent: () => import("./features/roles/role-detail/role-detail.component").then(m => m.RoleDetailComponent),
+                            },
+                            {
+                                path: "update",
+                                loadComponent: () => import("./features/roles/role-update/role-update.component").then(m => m.RoleUpdateComponent),
+                            },
+                        ],
                     },
                 ],
             },

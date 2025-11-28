@@ -1,13 +1,22 @@
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../../environments/environment";
-import { RoleDetailInfo, RoleListFilterCriteria, RolePagedModel, RoleSimplePagedModel } from "./role.model";
+import { RoleCreationFormRawValue, RoleCreationRequest, RoleDetailInfo, RoleListFilterCriteria, RolePagedModel, RoleSimplePagedModel, RoleUpdateFormRawValue, RoleUpdateRequest } from "./role.model";
 import { map, Observable } from "rxjs";
+import { Permission } from "../../../core/enums/permission.enum";
 
 @Injectable({ providedIn: "root" })
 export class RoleService {
     private readonly httpClient = inject(HttpClient);
     private readonly apiUrl = `${environment.apiBaseUrl}/roles`;
+
+    public readonly permissionMap = {
+        usersManagement: Permission.USERS_MANAGEMENT,
+        rolesManagement: Permission.ROLES_MANAGEMENT,
+        contactsManagement: Permission.CONTACTS_MANAGEMENT,
+        salesManagement: Permission.SALES_MANAGEMENT,
+        systemConfiguration: Permission.SYSTEM_CONFIGURATION,
+    } as const;
 
     public findAll(criteria: RoleListFilterCriteria): Observable<RolePagedModel> {
         let params = new HttpParams();
@@ -74,5 +83,46 @@ export class RoleService {
                 };
             }),
         );
+    }
+
+    public checkCodeUnique(code: string, excludeId?: number | null): Observable<boolean> {
+        return this.httpClient.post<boolean>(`${this.apiUrl}/check-code`, {
+            code,
+            excludeId,
+        });
+    }
+
+    public create(formRawValue: RoleCreationFormRawValue): Observable<void> {
+        let permissions: Permission[] = [];
+
+        for (const key of Object.keys(this.permissionMap)) {
+            if (formRawValue[key as keyof typeof formRawValue]) {
+                permissions = [...permissions, this.permissionMap[key as keyof typeof this.permissionMap]];
+            }
+        }
+
+        const payload: RoleCreationRequest = {
+            code: formRawValue.code,
+            permissions,
+        };
+
+        return this.httpClient.post<void>(this.apiUrl, payload);
+    }
+
+    public update(id: number, formRawValue: RoleUpdateFormRawValue): Observable<void> {
+        let permissions: Permission[] = [];
+
+        for (const key of Object.keys(this.permissionMap)) {
+            if (formRawValue[key as keyof typeof formRawValue]) {
+                permissions = [...permissions, this.permissionMap[key as keyof typeof this.permissionMap]];
+            }
+        }
+
+        const payload: RoleUpdateRequest = {
+            code: formRawValue.code,
+            permissions,
+        };
+
+        return this.httpClient.put<void>(`${this.apiUrl}/${id}`, payload);
     }
 }

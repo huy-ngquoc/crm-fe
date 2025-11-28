@@ -1,0 +1,152 @@
+<h1 class="mt-4">Manage users</h1>
+<ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item">
+        <a routerLink="">Dashboard</a>
+    </li>
+    <li class="breadcrumb-item">
+        <a routerLink="/roles">Roles</a>
+    </li>
+    <li class="breadcrumb-item active">Update</li>
+</ol>
+
+@let roleId = this.id();
+@let role = this.roleDetailInfo();
+<div class="mt-sm-5 mt-1">
+    <div class="row">
+        <div class="col-xl-8 col-sm-10 col-12 mx-auto">
+            <div class="d-sm-flex justify-content-between align-items-center gap-5">
+                <h2>Update role</h2>
+                <loading-indicator [detectRouteTransitions]="true" />
+            </div>
+            <hr />
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-8 col-sm-10 col-12 mx-auto">
+            @if (this.isLoadingRole()) {
+                <p class="alert alert-secondary">Loading...</p>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label" for="inputIdLoading">ID:</label>
+                        <input id="inputIdLoading" class="form-control" type="text" [value]="idStr()" readonly="true" />
+                    </div>
+                </div>
+                <div class="d-flex gap-3 mb-3">
+                    <a class="btn btn-primary" routerLink="/roles">Back</a>
+                </div>
+            } @else if (role != null) {
+                <form [formGroup]="updateForm" (ngSubmit)="onUpdateFormSubmit()">
+                    <div class="row g3 mb-3">
+                        <div class="col-md-4 col-12">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>ID</mat-label>
+                                <input matInput [value]="roleId" readonly="true" />
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6 col-12">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>Code</mat-label>
+                                <input matInput [formControl]="updateForm.controls.code" />
+                                @if (updateForm.controls.code.hasError("required")) {
+                                    <mat-error>Code is required</mat-error>
+                                } @else if (updateForm.controls.code.hasError("maxlength")) {
+                                    <mat-error>Max 20 characters</mat-error>
+                                } @else if (updateForm.controls.code.hasError("codeTaken")) {
+                                    <mat-error>Code is already taken</mat-error>
+                                }
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-12">
+                            <mat-checkbox color="primary" [formControl]="updateForm.controls.usersManagement">
+                                Users management
+                            </mat-checkbox>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-12">
+                            <mat-checkbox color="primary" [formControl]="updateForm.controls.rolesManagement">
+                                Roles management
+                            </mat-checkbox>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-12">
+                            <mat-checkbox color="primary" [formControl]="updateForm.controls.contactsManagement">
+                                Contacts management
+                            </mat-checkbox>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-12">
+                            <mat-checkbox color="primary" [formControl]="updateForm.controls.salesManagement">
+                                Sales management
+                            </mat-checkbox>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-12">
+                            <mat-checkbox color="primary" [formControl]="updateForm.controls.systemConfiguration">
+                                System configuration
+                            </mat-checkbox>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 d-grid gap-3 d-sm-flex flex-wrap">
+                            <a class="btn btn-secondary" routerLink="/roles">Back</a>
+
+                            <button
+                                class="btn btn-warning me-sm-auto"
+                                type="button"
+                                (click)="onUpdateFormReset()"
+                                [disabled]="isLoadingRole()"
+                            >
+                                Reset
+                            </button>
+
+                            <button
+                                class="btn btn-success"
+                                type="submit"
+                                [disabled]="!updateForm.valid || updateForm.pristine"
+                            >
+                                @if (updateForm.pending) {
+                                    <span>Checking...</span>
+                                } @else {
+                                    <span>Save</span>
+                                }
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            } @else {
+                <p class="alert alert-danger">Role not existed!</p>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label" for="inputIdNotFound">ID:</label>
+                        <input
+                            id="inputIdNotFound"
+                            class="form-control"
+                            type="text"
+                            [value]="idStr()"
+                            readonly="true"
+                        />
+                    </div>
+                </div>
+                <div class="d-flex gap-3 mb-3">
+                    <a class="btn btn-primary" routerLink="/roles">Back</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
