@@ -10,7 +10,7 @@ export class UserValidators {
     public static usernameUnique(
         userService: UserService,
         initialValue?: string | null | (() => string | null | undefined),
-        excludeId?: number | null | (() => number | null | undefined)
+        excludeId?: number | null | (() => number | null | undefined),
     ): AsyncValidatorFn {
         return (control: AbstractControl): Observable<ValidationErrors | null> => {
             const username = control.value;

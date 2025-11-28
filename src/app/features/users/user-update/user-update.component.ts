@@ -60,6 +60,7 @@ export class UserUpdateComponent {
         if (!Number.isSafeInteger(num)) {
             return null;
         }
+
         return num;
     });
 
@@ -83,6 +84,7 @@ export class UserUpdateComponent {
         tap(() => this._isLoadingUser.set(true)),
         switchMap(currentId => {
             if (currentId == null) {
+                this._isLoadingUser.set(false);
                 return of(null);
             }
 
@@ -110,7 +112,7 @@ export class UserUpdateComponent {
             asyncValidators: [UserValidators.emailUnique(
                 this.userService,
                 () => this.userDetailInfo()?.email,
-                () => this.userDetailInfo()?.id)],
+                this.id)],
         }),
         address: new FormControl<string | null>(null, {
             validators: [Validators.pattern(/\S/), Validators.minLength(2), Validators.maxLength(200)],
@@ -156,6 +158,7 @@ export class UserUpdateComponent {
             };
 
             this.updateForm.reset(formRawData);
+            this.updateForm.markAsPristine();
         });
     }
 
@@ -167,14 +170,14 @@ export class UserUpdateComponent {
             return;
         }
 
-        const formRawData: UserUpdateFormRawValue = {
+        const formRawValue: UserUpdateFormRawValue = {
             ...user,
             birthDate: DateUtil.fromIsoDateString(user.birthDate),
             hiringDate: DateUtil.fromIsoDateString(user.hiringDate),
             terminationDate: DateUtil.fromIsoDateString(user.terminationDate),
         };
 
-        this.updateForm.reset(formRawData);
+        this.updateForm.reset(formRawValue);
     }
 
     protected onUpdateFormSubmit() {

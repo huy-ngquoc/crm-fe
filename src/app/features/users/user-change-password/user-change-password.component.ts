@@ -67,6 +67,7 @@ export class UserChangePasswordComponent {
         if (!Number.isSafeInteger(num)) {
             return null;
         }
+
         return num;
     });
 
@@ -81,6 +82,7 @@ export class UserChangePasswordComponent {
         tap(() => this._isLoadingUser.set(true)),
         switchMap(currentId => {
             if (currentId == null) {
+                this._isLoadingUser.set(false);
                 return of(false);
             }
 

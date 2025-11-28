@@ -33,6 +33,7 @@ export class UserDetailComponent {
         if (!Number.isSafeInteger(num)) {
             return null;
         }
+
         return num;
     });
 

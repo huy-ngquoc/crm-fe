@@ -33,7 +33,6 @@ export type UserBasicInfo = {
 };
 
 export type UserDetailInfo = {
-    id: number;
     firstName: string;
     lastName: string;
     username: string;
