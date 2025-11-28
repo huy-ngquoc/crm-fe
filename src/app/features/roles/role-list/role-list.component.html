@@ -3,9 +3,7 @@
     <li class="breadcrumb-item">
         <a routerLink="">Dashboard</a>
     </li>
-    <li class="breadcrumb-item active">
-        Roles
-    </li>
+    <li class="breadcrumb-item active">Roles</li>
 </ol>
 
 <div class="mt-sm-5 mt-1">
@@ -21,26 +19,24 @@
     <hr />
     <div class="row">
         <div class="col-12 mx-auto">
-
             <table mat-table [dataSource]="dataSource()" matSort (matSortChange)="onSortChange($event)">
-
                 <ng-container matColumnDef="id">
                     <th mat-header-cell *matHeaderCellDef mat-sort-header>No.</th>
-                    <td mat-cell *matCellDef="let role">{{role.id}}</td>
+                    <td mat-cell *matCellDef="let role">{{ role.id }}</td>
                 </ng-container>
 
                 <ng-container matColumnDef="code">
                     <th mat-header-cell *matHeaderCellDef mat-sort-header>Role code</th>
-                    <td mat-cell *matCellDef="let role">{{role.code}}</td>
+                    <td mat-cell *matCellDef="let role">{{ role.code }}</td>
                 </ng-container>
 
                 <ng-container matColumnDef="usersManagement">
                     <th mat-header-cell *matHeaderCellDef>Users management</th>
                     <td mat-cell *matCellDef="let role">
-                        @if (role.permissions.has(Permission.USERS_MANAGEMENT)){
-                        <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
-                        }@else {
-                        <mat-icon class="text-muted">cancel</mat-icon>
+                        @if (role.permissions.has(Permission.USERS_MANAGEMENT)) {
+                            <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
+                        } @else {
+                            <mat-icon class="text-muted">cancel</mat-icon>
                         }
                     </td>
                 </ng-container>
@@ -48,34 +44,32 @@
                 <ng-container matColumnDef="rolesManagement">
                     <th mat-header-cell *matHeaderCellDef>Roles management</th>
                     <td mat-cell *matCellDef="let role">
-                        @if (role.permissions.has(Permission.ROLES_MANAGEMENT)){
-                        <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
-                        }@else {
-                        <mat-icon class="text-muted">cancel</mat-icon>
+                        @if (role.permissions.has(Permission.ROLES_MANAGEMENT)) {
+                            <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
+                        } @else {
+                            <mat-icon class="text-muted">cancel</mat-icon>
                         }
                     </td>
                 </ng-container>
-
 
                 <ng-container matColumnDef="contactsManagement">
                     <th mat-header-cell *matHeaderCellDef>Contacts management</th>
                     <td mat-cell *matCellDef="let role">
-                        @if (role.permissions.has(Permission.CONTACTS_MANAGEMENT)){
-                        <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
-                        }@else {
-                        <mat-icon class="text-muted">cancel</mat-icon>
+                        @if (role.permissions.has(Permission.CONTACTS_MANAGEMENT)) {
+                            <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
+                        } @else {
+                            <mat-icon class="text-muted">cancel</mat-icon>
                         }
                     </td>
                 </ng-container>
 
-
                 <ng-container matColumnDef="salesManagement">
                     <th mat-header-cell *matHeaderCellDef>Sales management</th>
                     <td mat-cell *matCellDef="let role">
-                        @if (role.permissions.has(Permission.SALES_MANAGEMENT)){
-                        <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
-                        }@else {
-                        <mat-icon class="text-muted">cancel</mat-icon>
+                        @if (role.permissions.has(Permission.SALES_MANAGEMENT)) {
+                            <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
+                        } @else {
+                            <mat-icon class="text-muted">cancel</mat-icon>
                         }
                     </td>
                 </ng-container>
@@ -83,10 +77,10 @@
                 <ng-container matColumnDef="systemConfiguration">
                     <th mat-header-cell *matHeaderCellDef>System configuration</th>
                     <td mat-cell *matCellDef="let role">
-                        @if (role.permissions.has(Permission.SYSTEM_CONFIGURATION)){
-                        <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
-                        }@else {
-                        <mat-icon class="text-muted">cancel</mat-icon>
+                        @if (role.permissions.has(Permission.SYSTEM_CONFIGURATION)) {
+                            <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
+                        } @else {
+                            <mat-icon class="text-muted">cancel</mat-icon>
                         }
                     </td>
                 </ng-container>
@@ -94,12 +88,22 @@
                 <ng-container matColumnDef="actions">
                     <th mat-header-cell *matHeaderCellDef>Actions</th>
                     <td mat-cell *matCellDef="let role">
-                        <button type="button" mat-icon-button color="primary" [routerLink]="[role.id]"
-                            matTooltip="View detail">
+                        <button
+                            type="button"
+                            mat-icon-button
+                            color="primary"
+                            [routerLink]="['/roles', role.id]"
+                            matTooltip="View detail"
+                        >
                             <mat-icon>info</mat-icon>
                         </button>
-                        <button type="button" mat-icon-button color="primary" [routerLink]="['update', role.id]"
-                            matTooltip="Update info">
+                        <button
+                            type="button"
+                            mat-icon-button
+                            color="primary"
+                            [routerLink]="['/roles', role.id, 'update']"
+                            matTooltip="Update info"
+                        >
                             <mat-icon>edit</mat-icon>
                         </button>
                         <button mat-icon-button color="danger" matTooltip="Delete">
@@ -109,18 +113,22 @@
                 </ng-container>
 
                 <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
 
                 <tr class="mat-row" *matNoDataRow>
-                    <td class="mat-cell text-center p-3" [attr.colspan]="displayedColumns.length">
-                        No data found!
-                    </td>
+                    <td class="mat-cell text-center p-3" [attr.colspan]="displayedColumns.length">No data found!</td>
                 </tr>
             </table>
 
-            <mat-paginator [length]="totalElements()" [pageSizeOptions]="pageSizeOptions" (page)="onPageChange($event)"
-                [pageSize]="pageSize()" [pageIndex]="pageIndex()" showFirstLastButtons aria-label="Select page">
-            </mat-paginator>
+            <mat-paginator
+                [length]="totalElements()"
+                [pageSizeOptions]="pageSizeOptions"
+                (page)="onPageChange($event)"
+                [pageSize]="pageSize()"
+                [pageIndex]="pageIndex()"
+                showFirstLastButtons
+                aria-label="Select page"
+            ></mat-paginator>
         </div>
     </div>
 </div>

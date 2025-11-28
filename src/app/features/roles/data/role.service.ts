@@ -1,9 +1,8 @@
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../../environments/environment";
-import { RoleBasicInfo, RoleDetailInfo, RoleListFilterCriteria, RolePagedModel, RoleSimplePagedModel } from "./role.model";
-import { map, Observable, tap } from "rxjs";
-import { Permission } from "../../../core/enums/permission.enum";
+import { RoleDetailInfo, RoleListFilterCriteria, RolePagedModel, RoleSimplePagedModel } from "./role.model";
+import { map, Observable } from "rxjs";
 
 @Injectable({ providedIn: "root" })
 export class RoleService {

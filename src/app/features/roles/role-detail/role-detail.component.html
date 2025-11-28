@@ -6,9 +6,7 @@
     <li class="breadcrumb-item">
         <a routerLink="/roles">Roles</a>
     </li>
-    <li class="breadcrumb-item active">
-        Detail
-    </li>
+    <li class="breadcrumb-item active">Detail</li>
 </ol>
 
 <div class="mt-sm-5 mt-1">
@@ -24,83 +22,79 @@
     @let roleId = id();
     @let r = role();
     @if (isLoading()) {
-    <p class="alert alert-secondary">Loading...</p>
-    <div class="row g-3 mb-3">
-        <div class="col-md-6 col-12">
-            <label class="form-label" for="inputIdNotFound">ID:</label>
-            <input id="inputIdNotFound" class="form-control" type="text" [value]="id()" readonly="true" />
+        <p class="alert alert-secondary">Loading...</p>
+        <div class="row g-3 mb-3">
+            <div class="col-md-6 col-12">
+                <label class="form-label" for="inputIdNotFound">ID:</label>
+                <input id="inputIdNotFound" class="form-control" type="text" [value]="id()" readonly="true" />
+            </div>
         </div>
-    </div>
-    <div class="d-flex gap-3 mb-3">
-        <a class="btn btn-primary" routerLink="/roles">Back</a>
-    </div>
-    }
-    @else if ((roleId != null) && (r != null)) {
-    <div class="card mb-3" style="width: 60%;">
-        <div class="card-header">
-            Role information
+        <div class="d-flex gap-3 mb-3">
+            <a class="btn btn-primary" routerLink="/roles">Back</a>
         </div>
-        <ol class="list-group list-group-flush">
-            <li class="list-group-item">ID: {{ roleId }}</li>
-            <li class="list-group-item">Code: {{ r.code| textOr:"-" }}</li>
-            <li class="list-group-item">
-                Users management:
-                @if (r.permissions.has(Permission.USERS_MANAGEMENT)) {
-                <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
-                } @else {
-                <mat-icon class="text-muted">cancel</mat-icon>
-                }
-            </li>
-            <li class="list-group-item">
-                Roles management:
-                @if (r.permissions.has(Permission.ROLES_MANAGEMENT)) {
-                <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
-                } @else {
-                <mat-icon class="text-muted">cancel</mat-icon>
-                }
-            </li>
-            <li class="list-group-item">
-                Contacts management:
-                @if (r.permissions.has(Permission.CONTACTS_MANAGEMENT)) {
-                <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
-                } @else {
-                <mat-icon class="text-muted">cancel</mat-icon>
-                }
-            </li>
-            <li class="list-group-item">
-                Sales management:
-                @if (r.permissions.has(Permission.SALES_MANAGEMENT)) {
-                <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
-                } @else {
-                <mat-icon class="text-muted">cancel</mat-icon>
-                }
-            </li>
-            <li class="list-group-item">
-                System configuration:
-                @if (r.permissions.has(Permission.SYSTEM_CONFIGURATION)) {
-                <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
-                } @else {
-                <mat-icon class="text-muted">cancel</mat-icon>
-                }
-            </li>
-        </ol>
-    </div>
-    <div class="d-flex gap-3 mb-3">
-        <a class="btn btn-success" routerLink="/roles">Back</a>
-        <a class="btn btn-warning" [routerLink]="['/roles/update', roleId]">Update</a>
-        <a class="btn btn-danger" [routerLink]="['/roles/delete', roleId]">Delete</a>
-    </div>
-    }
-    @else {
-    <p class="alert alert-danger">Role not existed!</p>
-    <div class="row g-3 mb-3">
-        <div class="col-md-6 col-12">
-            <label class="form-label" for="inputIdNotFound">ID:</label>
-            <input id="inputIdNotFound" class="form-control" type="text" [value]="id()" readonly="true" />
+    } @else if (roleId != null && r != null) {
+        <div class="card mb-3" style="width: 60%">
+            <div class="card-header">Role information</div>
+            <ol class="list-group list-group-flush">
+                <li class="list-group-item">ID: {{ roleId }}</li>
+                <li class="list-group-item">Code: {{ r.code | textOr: "-" }}</li>
+                <li class="list-group-item">
+                    Users management:
+                    @if (r.permissions.has(Permission.USERS_MANAGEMENT)) {
+                        <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
+                    } @else {
+                        <mat-icon class="text-muted">cancel</mat-icon>
+                    }
+                </li>
+                <li class="list-group-item">
+                    Roles management:
+                    @if (r.permissions.has(Permission.ROLES_MANAGEMENT)) {
+                        <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
+                    } @else {
+                        <mat-icon class="text-muted">cancel</mat-icon>
+                    }
+                </li>
+                <li class="list-group-item">
+                    Contacts management:
+                    @if (r.permissions.has(Permission.CONTACTS_MANAGEMENT)) {
+                        <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
+                    } @else {
+                        <mat-icon class="text-muted">cancel</mat-icon>
+                    }
+                </li>
+                <li class="list-group-item">
+                    Sales management:
+                    @if (r.permissions.has(Permission.SALES_MANAGEMENT)) {
+                        <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
+                    } @else {
+                        <mat-icon class="text-muted">cancel</mat-icon>
+                    }
+                </li>
+                <li class="list-group-item">
+                    System configuration:
+                    @if (r.permissions.has(Permission.SYSTEM_CONFIGURATION)) {
+                        <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
+                    } @else {
+                        <mat-icon class="text-muted">cancel</mat-icon>
+                    }
+                </li>
+            </ol>
         </div>
-    </div>
-    <div class="d-flex gap-3 mb-3">
-        <a class="btn btn-primary" routerLink="/roles">Back</a>
-    </div>
+        <div class="d-flex gap-3 mb-3">
+            <a class="btn btn-success" routerLink="/roles">Back</a>
+            <a class="btn btn-warning" [routerLink]="['/roles', roleId, 'update']">Update</a>
+            <a class="btn btn-danger" [routerLink]="['/roles', roleId, 'delete']">Delete</a>
+        </div>
+    } @else {
+        <p class="alert alert-danger">Role not existed!</p>
+        <div class="row g-3 mb-3">
+            <div class="col-md-6 col-12">
+                <label class="form-label" for="inputIdNotFound">ID:</label>
+                <input id="inputIdNotFound" class="form-control" type="text" [value]="id()" readonly="true" />
+            </div>
+        </div>
+        <div class="d-flex gap-3 mb-3">
+            <a class="btn btn-primary" routerLink="/roles">Back</a>
+        </div>
     }
 </div>
