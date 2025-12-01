@@ -91,7 +91,6 @@
                         <button
                             type="button"
                             mat-icon-button
-                            color="primary"
                             [routerLink]="['/roles', role.id]"
                             matTooltip="View detail"
                         >
@@ -100,15 +99,25 @@
                         <button
                             type="button"
                             mat-icon-button
-                            color="primary"
                             [routerLink]="['/roles', role.id, 'update']"
                             matTooltip="Update info"
                         >
                             <mat-icon>edit</mat-icon>
                         </button>
-                        <button mat-icon-button color="danger" matTooltip="Delete">
-                            <mat-icon>delete</mat-icon>
-                        </button>
+                        @if (role.deletable) {
+                            <button mat-icon-button [routerLink]="['/roles', role.id, 'delete']" matTooltip="Delete">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        } @else {
+                            <button
+                                mat-icon-button
+                                matTooltip="Cannot delete this role as it's used by users"
+                                disabledInteractive="true"
+                                disabled="true"
+                            >
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        }
                     </td>
                 </ng-container>
 

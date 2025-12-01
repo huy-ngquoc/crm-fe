@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../../environments/environment";
 import { RoleCreationFormRawValue, RoleCreationRequest, RoleDetailInfo, RoleListFilterCriteria, RolePagedModel, RoleSimplePagedModel, RoleUpdateFormRawValue, RoleUpdateRequest } from "./role.model";
-import { map, Observable } from "rxjs";
+import { catchError, map, Observable, of } from "rxjs";
 import { Permission } from "../../../core/enums/permission.enum";
 
 @Injectable({ providedIn: "root" })
@@ -124,5 +124,13 @@ export class RoleService {
         };
 
         return this.httpClient.put<void>(`${this.apiUrl}/${id}`, payload);
+    }
+
+    public checkDeletable(id: number): Observable<boolean> {
+        return this.httpClient.get<boolean>(`${this.apiUrl}/${id}/is-deletable`);
+    }
+
+    public deleteById(id: number): Observable<void> {
+        return this.httpClient.delete<void>(`${this.apiUrl}/${id}`);
     }
 }

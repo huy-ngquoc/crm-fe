@@ -14,6 +14,7 @@ export type RoleBasicInfo = {
     id: number;
     code: string;
     permissions: Set<Permission>;
+    deletable: boolean;
 };
 
 export type RolePagedModel = PagedModel<RoleBasicInfo, "roles">;
@@ -27,6 +28,7 @@ export type RoleListFilterCriteria = {
 export type RoleDetailInfo = {
     code: string,
     permissions: Set<Permission>;
+    deletable: boolean;
 };
 
 export type RoleCreationRequest = {

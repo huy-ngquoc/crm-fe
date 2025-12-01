@@ -75,6 +75,10 @@ export const routes: Routes = [
                                 path: "update",
                                 loadComponent: () => import("./features/roles/role-update/role-update.component").then(m => m.RoleUpdateComponent),
                             },
+                            {
+                                path: "delete",
+                                loadComponent: () => import("./features/roles/role-deletion/role-deletion.component").then(m => m.RoleDeletionComponent),
+                            },
                         ],
                     },
                 ],

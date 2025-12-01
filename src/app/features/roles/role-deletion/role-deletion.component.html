@@ -1,0 +1,81 @@
+<h1 class="mt-4">Manage roles</h1>
+<ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item">
+        <a routerLink="">Dashboard</a>
+    </li>
+    <li class="breadcrumb-item">
+        <a routerLink="/roles">Roles</a>
+    </li>
+    <li class="breadcrumb-item active">Delete</li>
+</ol>
+
+<div class="mt-sm-5 mt-1">
+    <div class="row">
+        <div class="col-xl-8 col-sm-10 col-12 mx-auto">
+            <div class="d-sm-flex justify-content-between align-items-center gap-5">
+                <h2>Delete role</h2>
+                <loading-indicator [detectRouteTransitions]="true" />
+            </div>
+            <hr />
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-8 col-sm-10 col-12 mx-auto">
+            @let roleId = id();
+            @let isDeletable = isDeletable$();
+            @if (isLoading()) {
+                <p class="alert alert-secondary">Loading...</p>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label" for="inputId">ID:</label>
+                        <input id="inputId" class="form-control" type="text" [value]="idStr()" readonly="true" />
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 mb-3">
+                    <a class="btn btn-success" routerLink="/roles">Back</a>
+                </div>
+            } @else if (isDeletable == null) {
+                <p class="alert alert-danger">Role not existed!</p>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label" for="inputId">ID:</label>
+                        <input id="inputId" class="form-control" type="text" [value]="roleId" readonly="true" />
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 mb-3">
+                    <a class="btn btn-success" routerLink="/roles">Back</a>
+                </div>
+            } @else if (!isDeletable) {
+                <p class="alert alert-warning">
+                    Role cannot be deleted as it's in use. Assign other roles for users using this role and try again.
+                </p>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label" for="inputId">ID:</label>
+                        <input id="inputId" class="form-control" type="text" [value]="roleId" readonly="true" />
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 mb-3">
+                    <a class="btn btn-success" routerLink="/roles">Back</a>
+                </div>
+            } @else {
+                <p class="alert alert-primary">Are you sure you want to delete this role?</p>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label" for="inputId">ID:</label>
+                        <input id="inputId" class="form-control" type="text" [value]="roleId" readonly="true" />
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 mb-3">
+                    <a class="btn btn-success" routerLink="/roles">Back</a>
+                    <button type="button" class="btn btn-danger" (click)="onClickDeleteButton()">Confirm</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
