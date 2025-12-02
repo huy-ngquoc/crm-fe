@@ -1,20 +1,20 @@
 import { Injectable, inject, signal } from "@angular/core";
 import { finalize } from "rxjs";
 import { RoleService } from "./role.service";
-import { RoleBasicInfo, RoleListFilterCriteria } from "./role.model";
+import { RoleInfoForSelection, RoleSelectionFilterCriteria } from "./role.model";
 
 @Injectable()
 export class RoleOptionsService {
     private readonly roleService = inject(RoleService);
 
-    private readonly _roleList = signal<RoleBasicInfo[]>([]);
+    private readonly _roleList = signal<RoleInfoForSelection[]>([]);
     private readonly _isLoading = signal(false);
 
     public readonly roleList = this._roleList.asReadonly();
     public readonly isLoading = this._isLoading.asReadonly();
 
     private isLastPage = false;
-    private readonly filterCriteria: RoleListFilterCriteria = {
+    private readonly filterCriteria: RoleSelectionFilterCriteria = {
         pageIndex: 0,
         pageSize: 20,
     };
@@ -26,7 +26,7 @@ export class RoleOptionsService {
 
         this._isLoading.set(true);
 
-        this.roleService.findAll(this.filterCriteria)
+        this.roleService.findAllForSelection(this.filterCriteria)
             .pipe(
                 finalize(() => this._isLoading.set(false)),
             )

@@ -2,14 +2,6 @@ import { Permission } from "../../../core/enums/permission.enum";
 import { PagedModel } from "../../../shared/models/pagination.model";
 import { SortModel } from "../../../shared/models/sort.model";
 
-export type RoleSimpleInfo = {
-    id: number;
-    code: string;
-};
-
-export type RoleSimplePagedModel = PagedModel<RoleBasicInfo, "roles">;
-
-
 export type RoleBasicInfo = {
     id: number;
     code: string;
@@ -25,19 +17,32 @@ export type RoleListFilterCriteria = {
     sortModel?: SortModel | null;
 };
 
+export type RoleInfoForSelection = {
+    id: number;
+    code: string;
+};
+
+export type RoleSelectionPagedModel = PagedModel<RoleInfoForSelection, "roles">;
+
+export type RoleSelectionFilterCriteria = {
+    pageIndex?: number | null;
+    pageSize?: number | null;
+    sortModel?: SortModel | null;
+};
+
 export type RoleDetailInfo = {
-    code: string,
+    code: string;
     permissions: Set<Permission>;
     deletable: boolean;
 };
 
 export type RoleCreationRequest = {
-    code: string,
+    code: string;
     permissions: Permission[];
 };
 
 export type RoleCreationFormRawValue = {
-    code: string,
+    code: string;
     usersManagement: boolean;
     rolesManagement: boolean;
     contactsManagement: boolean;
@@ -46,12 +51,12 @@ export type RoleCreationFormRawValue = {
 };
 
 export type RoleUpdateRequest = {
-    code: string,
+    code: string;
     permissions: Permission[];
 };
 
 export type RoleUpdateFormRawValue = {
-    code: string,
+    code: string;
     usersManagement: boolean;
     rolesManagement: boolean;
     contactsManagement: boolean;

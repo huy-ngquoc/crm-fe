@@ -42,7 +42,6 @@ import { PlatformService } from "../../../core/services/platform.service";
         TextOrPipe,
         MatTooltipModule,
         MatSelectModule,
-        MatNativeDateModule,
         MatDatepickerModule,
         LoadingIndicator,
         ScrollNearEndDirective,

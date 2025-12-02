@@ -12,7 +12,7 @@ export const Salutation = {
 
 export type Salutation = (typeof Salutation)[keyof typeof Salutation];
 
-export const salutationList: readonly string[] = Object.values(Salutation);
+export const salutationList = Object.values(Salutation);
 
 export type UserSimpleInfo = {
     id: number;

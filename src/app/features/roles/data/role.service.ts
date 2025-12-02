@@ -1,8 +1,18 @@
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../../environments/environment";
-import { RoleCreationFormRawValue, RoleCreationRequest, RoleDetailInfo, RoleListFilterCriteria, RolePagedModel, RoleSimplePagedModel, RoleUpdateFormRawValue, RoleUpdateRequest } from "./role.model";
-import { catchError, map, Observable, of } from "rxjs";
+import {
+    RoleCreationFormRawValue,
+    RoleCreationRequest,
+    RoleDetailInfo,
+    RoleListFilterCriteria,
+    RolePagedModel,
+    RoleSelectionFilterCriteria,
+    RoleSelectionPagedModel,
+    RoleUpdateFormRawValue,
+    RoleUpdateRequest,
+} from "./role.model";
+import { map, Observable } from "rxjs";
 import { Permission } from "../../../core/enums/permission.enum";
 
 @Injectable({ providedIn: "root" })
@@ -56,12 +66,12 @@ export class RoleService {
         );
     }
 
-    public findAllSimple(criteria: RoleListFilterCriteria): Observable<RoleSimplePagedModel> {
+    public findAllForSelection(criteria: RoleSelectionFilterCriteria): Observable<RoleSelectionPagedModel> {
         let params = new HttpParams();
 
         if (criteria.pageIndex != null) {
             params = params.set("page", criteria.pageIndex);
-        }
+        } 4
 
         if (criteria.pageSize != null) {
             params = params.set("size", criteria.pageSize);
@@ -71,7 +81,7 @@ export class RoleService {
             params = params.set("sort", `${criteria.sortModel.name},${criteria.sortModel.asc ? "asc" : "desc"}`);
         }
 
-        return this.httpClient.get<RoleSimplePagedModel>(this.apiUrl, { params });
+        return this.httpClient.get<RoleSelectionPagedModel>(this.apiUrl, { params });
     }
 
     public findById(id: number): Observable<RoleDetailInfo> {

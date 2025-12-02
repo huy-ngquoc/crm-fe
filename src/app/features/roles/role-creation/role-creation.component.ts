@@ -35,7 +35,7 @@ import { RoleValidators } from "../data/role.validators";
         MatIconModule,
     ],
 })
-export class UserCreationComponent {
+export class RoleCreationComponent {
     protected readonly platformService = inject(PlatformService);
 
     private readonly roleService = inject(RoleService);
