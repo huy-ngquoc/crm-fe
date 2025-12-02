@@ -23,7 +23,7 @@ export const routes: Routes = [
                 data: {
                     permission: Permission.ROLES_MANAGEMENT,
                 },
-                loadChildren: () => import("./features/roles/roles.routes").then(m => m.ROLE_ROUTES)
+                loadChildren: () => import("./features/roles/roles.routes").then(m => m.ROLE_ROUTES),
             },
             {
                 path: "users",
@@ -32,8 +32,17 @@ export const routes: Routes = [
                 data: {
                     permission: Permission.USERS_MANAGEMENT,
                 },
-                loadChildren: () => import("./features/users/users.routes").then(m => m.USER_ROUTES)
+                loadChildren: () => import("./features/users/users.routes").then(m => m.USER_ROUTES),
             },
+            {
+                path: "contacts",
+                canActivate: [PermissionGuard],
+                canActivateChild: [PermissionGuard],
+                data: {
+                    permission: Permission.CONTACTS_MANAGEMENT,
+                },
+                loadChildren: () => import("./features/contacts/contacts.routes").then(m => m.CONTACT_ROUTES),
+            }
         ],
     },
     {

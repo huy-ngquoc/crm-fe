@@ -1,0 +1,86 @@
+<h1 class="mt-4">Manage contacts</h1>
+<ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item">
+        <a routerLink="">Dashboard</a>
+    </li>
+    <li class="breadcrumb-item">
+        <a routerLink="/contacts">Contacts</a>
+    </li>
+    <li class="breadcrumb-item active">Detail</li>
+</ol>
+
+<div class="mt-sm-5 mt-1">
+    <div class="row">
+        <div class="col-xl-8 col-sm-10 col-12 mx-auto">
+            <div class="d-sm-flex justify-content-between align-items-center gap-5">
+                <h2>Contact detail</h2>
+                <loading-indicator [detectRouteTransitions]="true" />
+            </div>
+            <hr />
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-8 col-sm-10 col-12 mx-auto">
+            @let c = contact();
+            @if (isLoading()) {
+                <p class="alert alert-secondary">Loading...</p>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label" for="inputIdLoading">ID:</label>
+                        <input id="inputIdLoading" class="form-control" type="text" [value]="idStr()" readonly="true" />
+                    </div>
+                </div>
+                <div class="d-flex gap-3 mb-3">
+                    <a class="btn btn-primary" routerLink="/users">Back</a>
+                </div>
+            } @else if (c != null) {
+                @let contactId = id();
+                <div class="card mb-3 col-12 col-md-10 col-xxl-8">
+                    <div class="card-header">User information</div>
+                    <ol class="list-group list-group-flush">
+                        <li class="list-group-item">ID: {{ contactId }}</li>
+                        <li class="list-group-item">Name: {{ c.name | textOr: "-" }}</li>
+                        <li class="list-group-item">Salutation: {{ c.salutation }}</li>
+                        <li class="list-group-item">Phone number: {{ c.phone | textOr: "-" }}</li>
+                        <li class="list-group-item">Email: {{ c.email | textOr: "-" }}</li>
+                        <li class="list-group-item">Organization: {{ c.organization | textOr: "-" }}</li>
+                        <li class="list-group-item">Birth date: {{ c.birthDate | textOr: "-" }}</li>
+                        <li class="list-group-item">Lead source: {{ c.leadSource }}</li>
+                        <li class="list-group-item">Assigned to: {{ c.assignedToFullName | textOr: "-" }}</li>
+                        <li class="list-group-item">Created by: {{ c.createdByFullName | textOr: "-" }}</li>
+                        <li class="list-group-item">Address: {{ c.address | textOr: "-" }}</li>
+                        <li class="list-group-item">Description: {{ c.description | textOr: "-" }}</li>
+                        <li class="list-group-item">
+                            Created at: {{ c.createdAt | safeDate: "dd/MM/yyyy HH:mm:ss" | textOr: "-" }}
+                        </li>
+                        <li class="list-group-item">
+                            Created at: {{ c.updatedAt | safeDate: "dd/MM/yyyy HH:mm:ss" | textOr: "-" }}
+                        </li>
+                    </ol>
+                </div>
+                <div class="d-flex gap-3 mb-3">
+                    <a class="btn btn-secondary" routerLink="/contacts">Back</a>
+                    <a class="btn btn-warning" [routerLink]="['/contacts', contactId, 'update']">Update</a>
+                </div>
+            } @else {
+                <p class="alert alert-danger">Contact not existed!</p>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label" for="inputIdNotFound">ID:</label>
+                        <input
+                            id="inputIdNotFound"
+                            class="form-control"
+                            type="text"
+                            [value]="idStr()"
+                            readonly="true"
+                        />
+                    </div>
+                </div>
+                <div class="d-flex gap-3 mb-3">
+                    <a class="btn btn-primary" routerLink="/contacts">Back</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

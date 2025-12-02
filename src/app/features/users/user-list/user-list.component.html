@@ -60,7 +60,7 @@
                             }
                         }
                     </mat-select>
-                    @if (filterForm.controls.roleIds.value) {
+                    @if (filterForm.controls.roleIds.value != null && filterForm.controls.roleIds.value.length > 0) {
                         <button
                             type="button"
                             matIconSuffix
@@ -209,7 +209,7 @@
                 <ng-container matColumnDef="actions">
                     <th mat-header-cell *matHeaderCellDef>Actions</th>
                     <td mat-cell *matCellDef="let user">
-                        <a mat-icon-button color="primary" [routerLink]="['/users', user.id]" matTooltip="View detail">
+                        <a mat-icon-button [routerLink]="['/users', user.id]" matTooltip="View detail">
                             <mat-icon>info</mat-icon>
                         </a>
                         <a mat-icon-button [routerLink]="['/users', user.id, 'update']" matTooltip="Update info">

@@ -81,7 +81,7 @@ export class RoleService {
             params = params.set("sort", `${criteria.sortModel.name},${criteria.sortModel.asc ? "asc" : "desc"}`);
         }
 
-        return this.httpClient.get<RoleSelectionPagedModel>(this.apiUrl, { params });
+        return this.httpClient.get<RoleSelectionPagedModel>(`${this.apiUrl}/selection`, { params });
     }
 
     public findById(id: number): Observable<RoleDetailInfo> {
