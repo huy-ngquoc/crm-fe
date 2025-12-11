@@ -9,6 +9,7 @@ import { Permission } from "../../../core/enums/permission.enum";
 export class UserOptionsService {
     public static readonly USER_PERMISSIONS_TOKEN = new InjectionToken<Permission[]>("USER_PERMISSIONS_TOKEN");
     public static readonly IS_MANAGER_TOKEN = new InjectionToken<boolean>("IS_MANAGER_TOKEN");
+    public static readonly IS_ASSIGNED_TO_CONTACT = new InjectionToken<boolean>("IS_ASSIGNED_TO_CONTACT");
 
     private readonly useService = inject(UserService);
 
@@ -26,9 +27,11 @@ export class UserOptionsService {
 
     public constructor(
         @Optional() @Inject(UserOptionsService.USER_PERMISSIONS_TOKEN) permissions?: Permission[] | null,
-        @Optional() @Inject(UserOptionsService.IS_MANAGER_TOKEN) isManager?: boolean | null) {
+        @Optional() @Inject(UserOptionsService.IS_MANAGER_TOKEN) isManager?: boolean | null,
+        @Optional() @Inject(UserOptionsService.IS_ASSIGNED_TO_CONTACT) isAssignedToContact?: boolean | null) {
         this.filterCriteria.permissions = permissions;
         this.filterCriteria.isManager = isManager;
+        this.filterCriteria.isAssignedToContact = isAssignedToContact;
     }
 
     public loadNextUsers() {

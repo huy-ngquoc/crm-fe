@@ -1,9 +1,10 @@
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../../environments/environment";
-import { ContactCreationFormRawValue, ContactCreationRequest, ContactDetailInfo, ContactListFilterCriteria, ContactPagedModel, ContactUpdateFormRawValue, ContactUpdateRequest } from "./contact.model";
+import { AssigneeFilterCriteria, ContactCreationFormRawValue, ContactCreationRequest, ContactDetailInfo, ContactListFilterCriteria, ContactPagedModel, ContactUpdateFormRawValue, ContactUpdateRequest } from "./contact.model";
 import { Observable } from "rxjs";
 import { DateUtil } from "../../../shared/utils/date.util";
+import { UserSelectionPagedModel } from "../../users/data/user.model";
 
 @Injectable({ providedIn: "root" })
 export class ContactService {
@@ -29,6 +30,7 @@ export class ContactService {
         const filters: Record<string, FilterValue> = {
             q: criteria.q,
             leadSources: (criteria.leadSources != null) ? Array.from(criteria.leadSources) : criteria.leadSources,
+            assignedToIds: criteria.assignedToIds,
             createdFrom: DateUtil.toIsoDateString(criteria.createdFrom),
             createdTo: DateUtil.toIsoDateString(criteria.createdTo),
             updatedFrom: DateUtil.toIsoDateString(criteria.updatedFrom),
@@ -54,6 +56,24 @@ export class ContactService {
 
     public findById(id: number): Observable<ContactDetailInfo> {
         return this.httpClient.get<ContactDetailInfo>(`${this.apiUrl}/${id}`);
+    }
+
+    public findAllAssigneesForSelection(criteria: AssigneeFilterCriteria): Observable<UserSelectionPagedModel> {
+        let params = new HttpParams();
+
+        if (criteria.pageIndex != null) {
+            params = params.set("page", criteria.pageIndex);
+        }
+
+        if (criteria.pageSize != null) {
+            params = params.set("size", criteria.pageSize);
+        }
+
+        if (criteria.sortModel != null) {
+            params = params.set("sort", `${criteria.sortModel.name},${criteria.sortModel.asc ? "asc" : "desc"}`);
+        }
+
+        return this.httpClient.get<UserSelectionPagedModel>(`${this.apiUrl}/assignees`, { params });
     }
 
     public create(formRawValue: ContactCreationFormRawValue): Observable<void> {

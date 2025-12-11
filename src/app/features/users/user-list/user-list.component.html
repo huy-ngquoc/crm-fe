@@ -23,7 +23,7 @@
             <div class="col-md-7 col-12">
                 <mat-form-field appearance="outline" class="w-100">
                     <mat-label>Search...</mat-label>
-                    <input matInput formControlName="q" placeholder="Keyword" />
+                    <input matInput [formControl]="filterForm.controls.q" placeholder="Keyword" />
                     @if (filterForm.controls.q.value) {
                         <button
                             type="button"
@@ -44,7 +44,7 @@
                 <mat-form-field appearance="outline" class="w-100">
                     <mat-label>Roles</mat-label>
                     <mat-select
-                        formControlName="roleIds"
+                        [formControl]="filterForm.controls.roleIds"
                         multiple
                         appScrollNearEnd
                         (nearEnd)="roleOptionsService.loadNextRoles()"
@@ -78,7 +78,11 @@
             <div class="col-md-3 col-12">
                 <mat-form-field appearance="outline" class="w-100">
                     <mat-label>Created from</mat-label>
-                    <input matInput [matDatepicker]="pickerCreatedFrom" formControlName="createdFrom" />
+                    <input
+                        matInput
+                        [matDatepicker]="pickerCreatedFrom"
+                        [formControl]="filterForm.controls.createdFrom"
+                    />
                     @if (filterForm.controls.createdFrom.value) {
                         <button
                             type="button"
@@ -97,7 +101,7 @@
             <div class="col-md-3 col-12">
                 <mat-form-field appearance="outline" class="w-100">
                     <mat-label>Created to</mat-label>
-                    <input matInput [matDatepicker]="pickerCreatedTo" formControlName="createdTo" />
+                    <input matInput [matDatepicker]="pickerCreatedTo" [formControl]="filterForm.controls.createdTo" />
                     @if (filterForm.controls.createdTo.value) {
                         <button
                             type="button"
@@ -116,7 +120,11 @@
             <div class="col-md-3 col-12">
                 <mat-form-field appearance="outline" class="w-100">
                     <mat-label>Updated from</mat-label>
-                    <input matInput [matDatepicker]="pickerUpdatedFrom" formControlName="updatedFrom" />
+                    <input
+                        matInput
+                        [matDatepicker]="pickerUpdatedFrom"
+                        [formControl]="filterForm.controls.updatedFrom"
+                    />
                     @if (filterForm.controls.updatedFrom.value) {
                         <button
                             type="button"
@@ -135,7 +143,7 @@
             <div class="col-md-3 col-12">
                 <mat-form-field appearance="outline" class="w-100">
                     <mat-label>Updated to</mat-label>
-                    <input matInput [matDatepicker]="pickerUpdatedTo" formControlName="updatedTo" />
+                    <input matInput [matDatepicker]="pickerUpdatedTo" [formControl]="filterForm.controls.updatedTo" />
                     @if (filterForm.controls.updatedTo.value) {
                         <button
                             type="button"

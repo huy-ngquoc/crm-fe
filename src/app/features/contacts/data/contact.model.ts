@@ -115,3 +115,9 @@ export type ContactUpdateFormRawValue = {
     address: string | null;
     description: string | null;
 };
+
+export type AssigneeFilterCriteria = {
+    pageIndex?: number | null;
+    pageSize?: number | null;
+    sortModel?: SortModel | null;
+}

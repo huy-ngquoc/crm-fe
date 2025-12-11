@@ -73,7 +73,8 @@ export class UserService {
 
         type FilterValue = string | number | boolean | (string | number)[] | null | undefined;
         const filters: Record<string, FilterValue> = {
-            permissions: criteria.permissions
+            permissions: criteria.permissions,
+            isAssignedToContact: criteria.isAssignedToContact,
         };
 
         for (const [key, value] of Object.entries(filters)) {

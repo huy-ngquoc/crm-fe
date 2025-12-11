@@ -15,12 +15,13 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatIconModule } from "@angular/material/icon";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatTableModule } from "@angular/material/table";
-import { TextOrPipe } from "../../../shared/pipes/text-or.pipe";
 import { RouterLink } from "@angular/router";
 import { MatSelectModule } from "@angular/material/select";
 import { MatInputModule } from "@angular/material/input";
 import { MatTooltipModule } from "@angular/material/tooltip";
 import { MatButtonModule } from "@angular/material/button";
+import { ScrollNearEndDirective } from "../../../core/directives/scroll-near-end.directive";
+import { UserOptionsService } from "../../users/data/user-options.service";
 
 @Component({
     standalone: true,
@@ -41,12 +42,18 @@ import { MatButtonModule } from "@angular/material/button";
         MatSelectModule,
         MatDatepickerModule,
         LoadingIndicator,
+        ScrollNearEndDirective,
     ],
+    providers: [
+        UserOptionsService,
+        { provide: UserOptionsService.IS_ASSIGNED_TO_CONTACT, useValue: true }
+    ]
 })
 export class ContactListComponent {
     private readonly contactService = inject(ContactService);
 
     protected readonly platformService = inject(PlatformService);
+    protected readonly assigneeOptionsService = inject(UserOptionsService);
 
     protected readonly displayedColumns: readonly string[] = [
         "id", "name", "salutation", "leadSource", "assignedToFullName", "createdAt", "updatedAt", "actions"];

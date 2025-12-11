@@ -74,6 +74,7 @@ export type UserSelectionFilterCriteria = {
     pageSize?: number | null;
     isManager?: boolean | null;
     permissions?: Permission[] | null;
+    isAssignedToContact?: boolean | null;
     sortModel?: SortModel | null;
 };
 
