@@ -1,24 +1,35 @@
-import { inject, Injectable, signal } from "@angular/core";
+import { Inject, inject, Injectable, Optional, signal } from "@angular/core";
+import { InjectionToken } from '@angular/core';
 import { UserService } from "./user.service";
-import { UserListFilterCriteria, UserSimpleInfo } from "./user.model";
+import { UserSelectionFilterCriteria, UserInfoForSelection as UserInfoForSelection } from "./user.model";
 import { finalize } from "rxjs";
+import { Permission } from "../../../core/enums/permission.enum";
 
 @Injectable()
-export class UserManagerOptionsService {
+export class UserOptionsService {
+    public static readonly USER_PERMISSIONS_TOKEN = new InjectionToken<Permission[]>("USER_PERMISSIONS_TOKEN");
+    public static readonly IS_MANAGER_TOKEN = new InjectionToken<boolean>("IS_MANAGER_TOKEN");
+
     private readonly useService = inject(UserService);
 
-    private readonly _userList = signal<UserSimpleInfo[]>([]);
+    private readonly _userList = signal<UserInfoForSelection[]>([]);
     private readonly _isLoading = signal(false);
 
     public readonly userList = this._userList.asReadonly();
     public readonly isLoading = this._isLoading.asReadonly();
 
     private isLastPage = false;
-    private readonly filterCriteria: UserListFilterCriteria = {
+    private readonly filterCriteria: UserSelectionFilterCriteria = {
         pageIndex: 0,
         pageSize: 20,
-        isManager: true,
     };
+
+    public constructor(
+        @Optional() @Inject(UserOptionsService.USER_PERMISSIONS_TOKEN) permissions?: Permission[] | null,
+        @Optional() @Inject(UserOptionsService.IS_MANAGER_TOKEN) isManager?: boolean | null) {
+        this.filterCriteria.permissions = permissions;
+        this.filterCriteria.isManager = isManager;
+    }
 
     public loadNextUsers() {
         if (this._isLoading() || this.isLastPage) {
@@ -27,7 +38,7 @@ export class UserManagerOptionsService {
 
         this._isLoading.set(true);
 
-        this.useService.findAll(this.filterCriteria)
+        this.useService.findAllForSelecton(this.filterCriteria)
             .pipe(
                 finalize(() => this._isLoading.set(false)),
             )

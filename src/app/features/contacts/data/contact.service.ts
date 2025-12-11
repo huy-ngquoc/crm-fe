@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../../environments/environment";
-import { ContactDetailInfo, ContactListFilterCriteria, ContactPagedModel } from "./contact.model";
+import { ContactCreationFormRawValue, ContactCreationRequest, ContactDetailInfo, ContactListFilterCriteria, ContactPagedModel, ContactUpdateFormRawValue, ContactUpdateRequest } from "./contact.model";
 import { Observable } from "rxjs";
 import { DateUtil } from "../../../shared/utils/date.util";
 
@@ -54,5 +54,28 @@ export class ContactService {
 
     public findById(id: number): Observable<ContactDetailInfo> {
         return this.httpClient.get<ContactDetailInfo>(`${this.apiUrl}/${id}`);
+    }
+
+    public create(formRawValue: ContactCreationFormRawValue): Observable<void> {
+        if (formRawValue.assignedToId == null) {
+            throw new Error("Assigned User is required");
+        }
+
+        const payload: ContactCreationRequest = {
+            ...formRawValue,
+            assignedToId: formRawValue.assignedToId,
+            birthDate: DateUtil.toIsoDateString(formRawValue.birthDate),
+        }
+
+        return this.httpClient.post<void>(`${this.apiUrl}`, payload);
+    }
+
+    public update(id: number, formRawValue: ContactUpdateFormRawValue): Observable<void> {
+        const payload: ContactUpdateRequest = {
+            ...formRawValue,
+            birthDate: DateUtil.toIsoDateString(formRawValue.birthDate),
+        }
+
+        return this.httpClient.put<void>(`${this.apiUrl}`, payload);
     }
 }

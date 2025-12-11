@@ -85,7 +85,7 @@ export type ContactCreationFormRawValue = {
     organization: string | null;
     birthDate: Date | null;
     leadSource: LeadSource;
-    assignedToId: number;
+    assignedToId: number | null;
     address: string | null;
     description: string | null;
 };
@@ -103,7 +103,7 @@ export type ContactUpdateRequest = {
     description: string | null;
 };
 
-export type CreationUpdateFormRawValue = {
+export type ContactUpdateFormRawValue = {
     name: string;
     salutation: Salutation;
     phone: string;

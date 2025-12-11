@@ -6,17 +6,18 @@ import { HTTP_INTERCEPTORS, provideHttpClient, withFetch, withInterceptorsFromDi
 import { AuthInterceptor } from "./core/interceptors/auth.interceptor";
 import { LoadingInterceptor } from "./core/interceptors/loading.interceptor";
 import { MAT_DATE_LOCALE, MAT_DATE_FORMATS } from "@angular/material/core";
-import { MAT_MOMENT_DATE_ADAPTER_OPTIONS, MatMomentDateModule } from "@angular/material-moment-adapter";
+import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
+import { enGB } from "date-fns/locale";
 
 export const APP_DATE_FORMATS = {
     parse: {
-        dateInput: "DD/MM/YYYY",
+        dateInput: "dd/MM/yyyy",
     },
     display: {
-        dateInput: "DD/MM/YYYY",
-        monthYearLabel: "MM/YYYY",
-        dateA11yLabel: "DD/MM/YYYY",
-        monthYearA11yLabel: "MM/YYYY",
+        dateInput: "dd/MM/yyyy",
+        monthYearLabel: "MM/yyyy",
+        dateA11yLabel: "dd/MM/yyyy",
+        monthYearA11yLabel: "MM/yyyy",
     },
 };
 
@@ -29,9 +30,8 @@ export const appConfig: ApplicationConfig = {
         provideHttpClient(withInterceptorsFromDi(), withFetch()),
         { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
         { provide: HTTP_INTERCEPTORS, useClass: LoadingInterceptor, multi: true },
-        importProvidersFrom(MatMomentDateModule),
-        { provide: MAT_DATE_LOCALE, useValue: "en-GB" },
+        provideDateFnsAdapter(),
+        { provide: MAT_DATE_LOCALE, useValue: enGB },
         { provide: MAT_DATE_FORMATS, useValue: APP_DATE_FORMATS },
-        { provide: MAT_MOMENT_DATE_ADAPTER_OPTIONS, useValue: { useUtc: false } },
     ],
 };

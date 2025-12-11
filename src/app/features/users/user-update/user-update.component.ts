@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from "@angular/core";
 import { PlatformService } from "../../../core/services/platform.service";
 import { RoleOptionsService } from "../../roles/data/role-options.service";
-import { UserManagerOptionsService } from "../data/user-manager-options.service";
 import { UserService } from "../data/user.service";
 import { MatSnackBar, MatSnackBarModule } from "@angular/material/snack-bar";
 import { Router, RouterLink } from "@angular/router";
@@ -22,6 +21,7 @@ import { UserValidators } from "../data/user.validators";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { switchMap, of, catchError, shareReplay, tap, finalize } from "rxjs";
 import { DateUtil } from "../../../shared/utils/date.util";
+import { UserOptionsService } from "../data/user-options.service";
 
 @Component({
     standalone: true,
@@ -45,7 +45,8 @@ import { DateUtil } from "../../../shared/utils/date.util";
     ],
     providers: [
         RoleOptionsService,
-        UserManagerOptionsService,
+        UserOptionsService,
+        { provide: UserOptionsService.IS_MANAGER_TOKEN, useValue: true }
     ],
 })
 export class UserUpdateComponent {
@@ -66,7 +67,7 @@ export class UserUpdateComponent {
 
     protected readonly platformService = inject(PlatformService);
     protected readonly roleOptionsService = inject(RoleOptionsService);
-    protected readonly userManagerOptionsService = inject(UserManagerOptionsService);
+    protected readonly userOptionsService = inject(UserOptionsService);
 
     private readonly userService = inject(UserService);
     private readonly snackBar = inject(MatSnackBar);

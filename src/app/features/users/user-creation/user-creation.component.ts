@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit } from "@angular/core";
+import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { UserService } from "../data/user.service";
-import { AbstractControl, AsyncValidatorFn, FormControl, FormGroup, FormGroupDirective, NgForm, ReactiveFormsModule, ValidationErrors, Validators } from "@angular/forms";
+import { AbstractControl, FormControl, FormGroup, FormGroupDirective, NgForm, ReactiveFormsModule, ValidationErrors, Validators } from "@angular/forms";
 import { Salutation, salutationList } from "../data/user.model";
 import { CommonModule } from "@angular/common";
 import { LoadingIndicator } from "../../../core/layouts/components/loading-indicator/loading-indicator.component";
@@ -13,12 +13,12 @@ import { MatSnackBar, MatSnackBarModule } from "@angular/material/snack-bar";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatCheckboxModule } from "@angular/material/checkbox";
 import { RoleOptionsService } from "../../roles/data/role-options.service";
-import { UserManagerOptionsService } from "../data/user-manager-options.service";
 import { MatIconModule } from "@angular/material/icon";
 import { ScrollNearEndDirective } from "../../../core/directives/scroll-near-end.directive";
 import { PlatformService } from "../../../core/services/platform.service";
 import { ErrorStateMatcher } from "@angular/material/core";
 import { UserValidators } from "../data/user.validators";
+import { UserOptionsService } from "../data/user-options.service";
 
 class ConfirmPasswordStateMatcher implements ErrorStateMatcher {
     public isErrorState(control: FormControl | null, _form: FormGroupDirective | NgForm | null): boolean {
@@ -64,7 +64,8 @@ class ConfirmPasswordStateMatcher implements ErrorStateMatcher {
     ],
     providers: [
         RoleOptionsService,
-        UserManagerOptionsService,
+        UserOptionsService,
+        { provide: UserOptionsService.IS_MANAGER_TOKEN, useValue: true }
     ],
 })
 export class UserCreationComponent {
@@ -72,7 +73,7 @@ export class UserCreationComponent {
 
     protected readonly platformService = inject(PlatformService);
     protected readonly roleOptionsService = inject(RoleOptionsService);
-    protected readonly userManagerOptionsService = inject(UserManagerOptionsService);
+    protected readonly userOptionsService = inject(UserOptionsService);
 
     private readonly userService = inject(UserService);
     private readonly snackBar = inject(MatSnackBar);

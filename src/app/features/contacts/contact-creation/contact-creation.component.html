@@ -1,0 +1,225 @@
+<h1 class="mt-4">Manage contacts</h1>
+<ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item">
+        <a routerLink="">Dashboard</a>
+    </li>
+    <li class="breadcrumb-item">
+        <a routerLink="/contacts">Contacts</a>
+    </li>
+    <li class="breadcrumb-item active">Create</li>
+</ol>
+
+<div class="mt-sm-5 mt-1">
+    <div class="row">
+        <div class="col-xl-8 col-sm-10 col-12 mx-auto">
+            <div class="d-sm-flex justify-content-between align-items-center gap-5">
+                <h2>Create a new contact</h2>
+                <loading-indicator [detectRouteTransitions]="true" />
+            </div>
+            <hr />
+        </div>
+    </div>
+
+    <div class="row">
+        <form class="col-xl-8 col-sm-10 col-12 mx-auto" [formGroup]="creationForm" (ngSubmit)="onCreationFormSubmit()">
+            <div class="row g-3 mb-3">
+                <div class="col-md-3 col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Salutation</mat-label>
+                        <mat-select [formControl]="creationForm.controls.salutation">
+                            @for (s of salutationList; track s) {
+                                <mat-option [value]="s">{{ s }}</mat-option>
+                            }
+                        </mat-select>
+                        @if (creationForm.controls.salutation.hasError("required")) {
+                            <mat-error>Saluation is required</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+                <div class="col-md-9 col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Name</mat-label>
+                        <input matInput [formControl]="creationForm.controls.name" />
+                        @if (creationForm.controls.name.hasError("required")) {
+                            <mat-error>First name is required</mat-error>
+                        } @else if (creationForm.controls.name.hasError("minlength")) {
+                            <mat-error>Min 2 characters</mat-error>
+                        } @else if (creationForm.controls.name.hasError("maxlength")) {
+                            <mat-error>Max 30 characters</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-4 col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Phone number</mat-label>
+                        <input matInput [formControl]="creationForm.controls.phone" />
+                        @if (creationForm.controls.phone.hasError("minlength")) {
+                            <mat-error>Min 5 characters</mat-error>
+                        } @else if (creationForm.controls.phone.hasError("maxlength")) {
+                            <mat-error>Max 15 characters</mat-error>
+                        } @else if (creationForm.controls.phone.hasError("pattern")) {
+                            <mat-error>Invalid phone number</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+                <div class="col-md-8 col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Email</mat-label>
+                        <input matInput [formControl]="creationForm.controls.email" />
+                        @if (creationForm.controls.email.hasError("minlength")) {
+                            <mat-error>Min 2 characters</mat-error>
+                        } @else if (creationForm.controls.email.hasError("maxlength")) {
+                            <mat-error>Max 100 characters</mat-error>
+                        } @else if (creationForm.controls.email.hasError("email")) {
+                            <mat-error>Must be a valid email</mat-error>
+                        } @else if (creationForm.controls.email.hasError("emailTaken")) {
+                            <mat-error>Email is already taken</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-4 col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Organization</mat-label>
+                        <input matInput [formControl]="creationForm.controls.organization" />
+                        @if (creationForm.controls.organization.hasError("minlength")) {
+                            <mat-error>Min 2 characters</mat-error>
+                        } @else if (creationForm.controls.organization.hasError("maxlength")) {
+                            <mat-error>Max 100 characters</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+                <div class="col-md-8 col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Address</mat-label>
+                        <input matInput [formControl]="creationForm.controls.address" />
+                        @if (creationForm.controls.address.hasError("minlength")) {
+                            <mat-error>Min 2 characters</mat-error>
+                        } @else if (creationForm.controls.address.hasError("maxlength")) {
+                            <mat-error>Max 200 characters</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-4 col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Birth date</mat-label>
+                        <input
+                            matInput
+                            [matDatepicker]="pickerBirth"
+                            [formControl]="creationForm.controls.birthDate"
+                            [min]="minDate"
+                            [max]="today"
+                        />
+                        @if (creationForm.controls.birthDate.value) {
+                            <button
+                                type="button"
+                                matIconSuffix
+                                mat-icon-button
+                                (click)="
+                                    creationForm.controls.birthDate.setValue(null);
+                                    creationForm.controls.birthDate.markAsDirty()
+                                "
+                            >
+                                <mat-icon>close</mat-icon>
+                            </button>
+                        }
+                        <mat-datepicker-toggle matIconSuffix [for]="pickerBirth"></mat-datepicker-toggle>
+                        <mat-datepicker #pickerBirth></mat-datepicker>
+                        @if (creationForm.controls.birthDate.hasError("matDatepickerParse")) {
+                            <mat-error>Invalid date format</mat-error>
+                        } @else if (creationForm.controls.birthDate.hasError("matDatepickerMax")) {
+                            <mat-error>Date cannot be in the future</mat-error>
+                        } @else if (creationForm.controls.birthDate.hasError("matDatepickerMin")) {
+                            <mat-error>Date cannot be too far in the past from present</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+                <div class="col-md-4 col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Lead source</mat-label>
+                        <mat-select [formControl]="creationForm.controls.leadSource">
+                            @for (l of leadSourceList; track l) {
+                                <mat-option [value]="l">{{ l }}</mat-option>
+                            }
+                        </mat-select>
+                        @if (creationForm.controls.leadSource.hasError("required")) {
+                            <mat-error>Saluation is required</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+                <div class="col-md-4 col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Managed by</mat-label>
+                        <mat-select
+                            [formControl]="creationForm.controls.assignedToId"
+                            appScrollNearEnd
+                            (nearEnd)="userOptionsService.loadNextUsers()"
+                        >
+                            @if (platformService.isBrowser()) {
+                                @let userList = userOptionsService.userList();
+                                @if (userList.length <= 0) {
+                                    <mat-option [value]="null" disabled="true">None</mat-option>
+                                } @else {
+                                    @for (m of userOptionsService.userList(); track m.id) {
+                                        <mat-option [value]="m.id">{{ m.name }}</mat-option>
+                                    }
+                                }
+                            }
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Description</mat-label>
+                        <textarea
+                            matInput
+                            [formControl]="creationForm.controls.description"
+                            cdkTextareaAutosize
+                            #autosize="cdkTextareaAutosize"
+                            cdkAutosizeMinRows="3"
+                            cdkAutosizeMaxRows="20"
+                        ></textarea>
+                        @if (creationForm.controls.description.hasError("minlength")) {
+                            <mat-error>Min 10 characters</mat-error>
+                        } @else if (creationForm.controls.description.hasError("maxlength")) {
+                            <mat-error>Max 10.000 characters</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-12 d-grid gap-3 d-sm-flex flex-wrap">
+                    <a class="btn btn-secondary" routerLink="/contacts">Back</a>
+
+                    <button class="btn btn-warning me-sm-auto" type="button" (click)="creationForm.reset()">
+                        Reset
+                    </button>
+
+                    <button
+                        class="btn btn-success"
+                        type="submit"
+                        [disabled]="!creationForm.valid || creationForm.pristine"
+                    >
+                        @if (creationForm.pending) {
+                            <span>Checking...</span>
+                        } @else {
+                            <span>Save</span>
+                        }
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

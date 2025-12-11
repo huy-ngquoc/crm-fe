@@ -1,3 +1,4 @@
+import { Permission } from "../../../core/enums/permission.enum";
 import { PagedModel } from "../../../shared/models/pagination.model";
 import { SortModel } from "../../../shared/models/sort.model";
 
@@ -14,9 +15,9 @@ export type Salutation = (typeof Salutation)[keyof typeof Salutation];
 
 export const salutationList = Object.values(Salutation);
 
-export type UserSimpleInfo = {
+export type UserInfoForSelection = {
     id: number;
-    fullName: string;
+    name: string;
 };
 
 export type UserBasicInfo = {
@@ -60,7 +61,6 @@ export type UserListFilterCriteria = {
     pageIndex?: number | null;
     pageSize?: number | null;
     q?: string | null;
-    isManager?: boolean | null;
     roleIds?: number[] | null;
     createdFrom?: Date | null;
     createdTo?: Date | null;
@@ -68,6 +68,16 @@ export type UserListFilterCriteria = {
     updatedTo?: Date | null;
     sortModel?: SortModel | null;
 };
+
+export type UserSelectionFilterCriteria = {
+    pageIndex?: number | null;
+    pageSize?: number | null;
+    isManager?: boolean | null;
+    permissions?: Permission[] | null;
+    sortModel?: SortModel | null;
+};
+
+export type UserSelectionPagedModel = PagedModel<UserInfoForSelection, "users">;
 
 export type UserCreationRequest = {
     firstName: string;

@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../../environments/environment";
 import { Observable } from "rxjs";
-import { UserCreationRequest, UserDetailInfo, UserCreationFormRawValue, UserListFilterCriteria, UserPagedModel, UserUpdateFormRawValue, UserUpdateRequest, UserChangePasswordFormRawValue, UserChangePasswordRequest } from "./user.model";
+import { UserCreationRequest, UserDetailInfo, UserCreationFormRawValue, UserListFilterCriteria, UserPagedModel, UserUpdateFormRawValue, UserUpdateRequest, UserChangePasswordFormRawValue, UserChangePasswordRequest, UserSelectionFilterCriteria, UserSelectionPagedModel } from "./user.model";
 import { DateUtil } from "../../../shared/utils/date.util";
 
 @Injectable({ providedIn: "root" })
@@ -19,10 +19,6 @@ export class UserService {
 
         if (criteria.pageSize != null) {
             params = params.set("size", criteria.pageSize);
-        }
-
-        if (criteria.isManager != null) {
-            params = params.set("isManager", criteria.isManager);
         }
 
         if (criteria.sortModel != null) {
@@ -54,6 +50,47 @@ export class UserService {
         }
 
         return this.httpClient.get<UserPagedModel>(this.apiUrl, { params });
+    }
+
+    public findAllForSelecton(criteria: UserSelectionFilterCriteria): Observable<UserSelectionPagedModel> {
+        let params = new HttpParams();
+
+        if (criteria.pageIndex != null) {
+            params = params.set("page", criteria.pageIndex);
+        }
+
+        if (criteria.pageSize != null) {
+            params = params.set("size", criteria.pageSize);
+        }
+
+        if (criteria.isManager != null) {
+            params = params.set("isManager", criteria.isManager);
+        }
+
+        if (criteria.sortModel != null) {
+            params = params.set("sort", `${criteria.sortModel.name},${criteria.sortModel.asc ? "asc" : "desc"}`);
+        }
+
+        type FilterValue = string | number | boolean | (string | number)[] | null | undefined;
+        const filters: Record<string, FilterValue> = {
+            permissions: criteria.permissions
+        };
+
+        for (const [key, value] of Object.entries(filters)) {
+            if ((value == null) || (value === "")) {
+                continue;
+            }
+
+            if (Array.isArray(value)) {
+                for (const item of value) {
+                    params = params.append(key, item);
+                }
+            } else {
+                params = params.set(key, value);
+            }
+        }
+
+        return this.httpClient.get<UserSelectionPagedModel>(`${this.apiUrl}/selection`, { params });
     }
 
     public checkUsernameUnique(username: string, excludeId?: number | null): Observable<boolean> {

@@ -245,42 +245,40 @@
                     </mat-form-field>
                 </div>
                 <div class="col-md-6 col-12">
-                    <div class="d-flex align-items-start gap-1">
-                        <mat-form-field appearance="outline" class="w-100 flex-grow-1">
-                            <mat-label>Managed by</mat-label>
-                            <mat-select
-                                [formControl]="creationForm.controls.managedById"
-                                appScrollNearEnd
-                                (nearEnd)="userManagerOptionsService.loadNextUsers()"
-                            >
-                                @if (platformService.isBrowser()) {
-                                    @let userList = userManagerOptionsService.userList();
-                                    @if (userList.length <= 0) {
-                                        <mat-option [value]="null" disabled="true">None</mat-option>
-                                    } @else {
-                                        <mat-option [value]="null">None</mat-option>
-                                        @for (m of userManagerOptionsService.userList(); track m.id) {
-                                            <mat-option [value]="m.id">{{ m.fullName }}</mat-option>
-                                        }
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Managed by</mat-label>
+                        <mat-select
+                            [formControl]="creationForm.controls.managedById"
+                            appScrollNearEnd
+                            (nearEnd)="userOptionsService.loadNextUsers()"
+                        >
+                            @if (platformService.isBrowser()) {
+                                @let userList = userOptionsService.userList();
+                                @if (userList.length <= 0) {
+                                    <mat-option [value]="null" disabled="true">None</mat-option>
+                                } @else {
+                                    <mat-option [value]="null">None</mat-option>
+                                    @for (m of userOptionsService.userList(); track m.id) {
+                                        <mat-option [value]="m.id">{{ m.name }}</mat-option>
                                     }
                                 }
-                            </mat-select>
-                            @if (creationForm.controls.managedById.value) {
-                                <button
-                                    type="button"
-                                    mat-icon-button
-                                    matIconSuffix
-                                    (click)="
-                                        $event.stopPropagation();
-                                        creationForm.controls.managedById.setValue(null);
-                                        creationForm.controls.managedById.markAsDirty()
-                                    "
-                                >
-                                    <mat-icon>close</mat-icon>
-                                </button>
                             }
-                        </mat-form-field>
-                    </div>
+                        </mat-select>
+                        @if (creationForm.controls.managedById.value) {
+                            <button
+                                type="button"
+                                mat-icon-button
+                                matIconSuffix
+                                (click)="
+                                    $event.stopPropagation();
+                                    creationForm.controls.managedById.setValue(null);
+                                    creationForm.controls.managedById.markAsDirty()
+                                "
+                            >
+                                <mat-icon>close</mat-icon>
+                            </button>
+                        }
+                    </mat-form-field>
                 </div>
                 <div class="col-md-2 col-12">
                     <mat-checkbox color="primary" [formControl]="creationForm.controls.isManager">Manager</mat-checkbox>
