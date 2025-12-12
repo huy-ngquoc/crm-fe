@@ -75,6 +75,7 @@ export class UserService {
         const filters: Record<string, FilterValue> = {
             permissions: criteria.permissions,
             isAssignedToContact: criteria.isAssignedToContact,
+            isAssignedToSaleOrder: criteria.isAssignedToSaleOrder,
         };
 
         for (const [key, value] of Object.entries(filters)) {

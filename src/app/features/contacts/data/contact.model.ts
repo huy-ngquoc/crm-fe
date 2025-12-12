@@ -18,7 +18,7 @@ export const LeadSource = {
 
 export type LeadSource = (typeof LeadSource)[keyof typeof LeadSource];
 
-export const leadSourceList = Object.values(LeadSource);
+export const leadSourceList = Object.values<LeadSource>(LeadSource);
 
 export type ContactBasicInfo = {
     id: number;

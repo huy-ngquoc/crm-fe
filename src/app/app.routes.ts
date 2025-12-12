@@ -42,6 +42,15 @@ export const routes: Routes = [
                     permission: Permission.CONTACTS_MANAGEMENT,
                 },
                 loadChildren: () => import("./features/contacts/contacts.routes").then(m => m.CONTACT_ROUTES),
+            },
+            {
+                path: "sale-orders",
+                canActivate: [PermissionGuard],
+                canActivateChild: [PermissionGuard],
+                data: {
+                    permission: Permission.SALES_MANAGEMENT,
+                },
+                loadChildren: () => import("./features/sale-orders/sale-orders.routes").then(m => m.SALE_ORDERS_ROUTES),
             }
         ],
     },

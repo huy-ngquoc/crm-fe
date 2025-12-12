@@ -13,7 +13,7 @@ export const Salutation = {
 
 export type Salutation = (typeof Salutation)[keyof typeof Salutation];
 
-export const salutationList = Object.values(Salutation);
+export const salutationList = Object.values<Salutation>(Salutation);
 
 export type UserInfoForSelection = {
     id: number;
@@ -75,6 +75,7 @@ export type UserSelectionFilterCriteria = {
     isManager?: boolean | null;
     permissions?: Permission[] | null;
     isAssignedToContact?: boolean | null;
+    isAssignedToSaleOrder?: boolean | null;
     sortModel?: SortModel | null;
 };
 
