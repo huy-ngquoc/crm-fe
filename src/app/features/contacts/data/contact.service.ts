@@ -12,6 +12,7 @@ import {
 } from "./contact.model";
 import { Observable } from "rxjs";
 import { DateUtil } from "../../../shared/utils/date.util";
+import { buildListParams, FilterValue } from "../../../shared/utils/http.util";
 
 @Injectable({ providedIn: "root" })
 export class ContactService {
@@ -19,21 +20,6 @@ export class ContactService {
     private readonly apiUrl = `${environment.apiBaseUrl}/contacts`;
 
     public findAll(criteria: ContactListFilterCriteria): Observable<ContactPagedModel> {
-        let params = new HttpParams();
-
-        if (criteria.pageIndex != null) {
-            params = params.set("page", criteria.pageIndex);
-        }
-
-        if (criteria.pageSize != null) {
-            params = params.set("size", criteria.pageSize);
-        }
-
-        if (criteria.sortModel != null) {
-            params = params.set("sort", `${criteria.sortModel.name},${criteria.sortModel.asc ? "asc" : "desc"}`);
-        }
-
-        type FilterValue = string | number | boolean | (string | number)[] | null | undefined;
         const filters: Record<string, FilterValue> = {
             q: criteria.q,
             leadSources: (criteria.leadSources != null) ? Array.from(criteria.leadSources) : criteria.leadSources,
@@ -44,20 +30,7 @@ export class ContactService {
             updatedTo: DateUtil.toIsoDateString(criteria.updatedTo),
         };
 
-        for (const [key, value] of Object.entries(filters)) {
-            if ((value == null) || (value === "")) {
-                continue;
-            }
-
-            if (Array.isArray(value)) {
-                for (const item of value) {
-                    params = params.append(key, item);
-                }
-            } else {
-                params = params.set(key, value);
-            }
-        }
-
+        const params = buildListParams(criteria, filters);
         return this.httpClient.get<ContactPagedModel>(this.apiUrl, { params });
     }
 
