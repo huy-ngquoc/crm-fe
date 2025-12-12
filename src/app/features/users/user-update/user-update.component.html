@@ -38,7 +38,24 @@
                 <div class="d-flex gap-3 mb-3">
                     <a class="btn btn-primary" routerLink="/users">Back</a>
                 </div>
-            } @else if (user != null) {
+            } @else if (user == null) {
+                <p class="alert alert-danger">User not existed!</p>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label" for="inputIdNotFound">ID:</label>
+                        <input
+                            id="inputIdNotFound"
+                            class="form-control"
+                            type="text"
+                            [value]="idStr()"
+                            readonly="true"
+                        />
+                    </div>
+                </div>
+                <div class="d-flex gap-3 mb-3">
+                    <a class="btn btn-primary" routerLink="/users">Back</a>
+                </div>
+            } @else {
                 <form [formGroup]="updateForm" (ngSubmit)="onUpdateFormSubmit()">
                     <div class="row g3 mb-3">
                         <div class="col-md-4 col-12">
@@ -48,6 +65,7 @@
                             </mat-form-field>
                         </div>
                     </div>
+
                     <div class="row g-3 mb-3">
                         <div class="col-md-3 col-12">
                             <mat-form-field appearance="outline" class="w-100">
@@ -174,6 +192,7 @@
                                             mat-icon-button
                                             matIconSuffix
                                             (click)="
+                                                $event.stopPropagation();
                                                 updateForm.controls.birthDate.setValue(null);
                                                 updateForm.controls.birthDate.markAsDirty()
                                             "
@@ -290,6 +309,7 @@
                                             mat-icon-button
                                             matIconSuffix
                                             (click)="
+                                                $event.stopPropagation();
                                                 updateForm.controls.hiringDate.setValue(null);
                                                 updateForm.controls.hiringDate.markAsDirty()
                                             "
@@ -326,6 +346,7 @@
                                             mat-icon-button
                                             matIconSuffix
                                             (click)="
+                                                $event.stopPropagation();
                                                 updateForm.controls.terminationDate.setValue(null);
                                                 updateForm.controls.terminationDate.markAsDirty()
                                             "
@@ -377,23 +398,6 @@
                         </div>
                     </div>
                 </form>
-            } @else {
-                <p class="alert alert-danger">User not existed!</p>
-                <div class="row g-3 mb-3">
-                    <div class="col-md-6 col-12">
-                        <label class="form-label" for="inputIdNotFound">ID:</label>
-                        <input
-                            id="inputIdNotFound"
-                            class="form-control"
-                            type="text"
-                            [value]="idStr()"
-                            readonly="true"
-                        />
-                    </div>
-                </div>
-                <div class="d-flex gap-3 mb-3">
-                    <a class="btn btn-primary" routerLink="/users">Back</a>
-                </div>
             }
         </div>
     </div>

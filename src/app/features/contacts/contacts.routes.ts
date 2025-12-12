@@ -11,6 +11,15 @@ export const CONTACT_ROUTES: Routes = [
     },
     {
         path: ":idStr",
-        loadComponent: () => import("./contact-detail/contact-detail.component").then(m => m.ContactDetailComponent),
+        children: [
+            {
+                path: "",
+                loadComponent: () => import("./contact-detail/contact-detail.component").then(m => m.ContactDetailComponent),
+            },
+            {
+                path: "update",
+                loadComponent: () => import("./contact-update/contact-update.component").then(m => m.ContactUpdateComponent),
+            },
+        ]
     }
 ]

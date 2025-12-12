@@ -29,7 +29,7 @@
                             type="button"
                             matIconSuffix
                             mat-icon-button
-                            (click)="filterForm.controls.q.setValue(null)"
+                            (click)="$event.stopPropagation(); filterForm.controls.q.setValue(null)"
                         >
                             <mat-icon>close</mat-icon>
                         </button>
@@ -56,7 +56,7 @@
                             type="button"
                             matIconSuffix
                             mat-icon-button
-                            (click)="filterForm.controls.leadSources.setValue(null)"
+                            (click)="$event.stopPropagation(); filterForm.controls.leadSources.setValue(null)"
                         >
                             <mat-icon>close</mat-icon>
                         </button>
@@ -92,7 +92,7 @@
                             type="button"
                             matIconSuffix
                             mat-icon-button
-                            (click)="filterForm.controls.assignedToIds.setValue(null)"
+                            (click)="$event.stopPropagation(); filterForm.controls.assignedToIds.setValue(null)"
                         >
                             <mat-icon>close</mat-icon>
                         </button>
@@ -115,7 +115,7 @@
                             type="button"
                             matIconSuffix
                             mat-icon-button
-                            (click)="filterForm.controls.createdFrom.setValue(null); $event.stopPropagation()"
+                            (click)="$event.stopPropagation(); filterForm.controls.createdFrom.setValue(null)"
                         >
                             <mat-icon>close</mat-icon>
                         </button>
@@ -134,7 +134,7 @@
                             type="button"
                             matIconSuffix
                             mat-icon-button
-                            (click)="filterForm.controls.createdTo.setValue(null); $event.stopPropagation()"
+                            (click)="$event.stopPropagation(); filterForm.controls.createdTo.setValue(null)"
                         >
                             <mat-icon>close</mat-icon>
                         </button>
@@ -157,7 +157,7 @@
                             type="button"
                             matIconSuffix
                             mat-icon-button
-                            (click)="filterForm.controls.updatedFrom.setValue(null); $event.stopPropagation()"
+                            (click)="$event.stopPropagation(); filterForm.controls.updatedFrom.setValue(null)"
                         >
                             <mat-icon>close</mat-icon>
                         </button>
@@ -176,7 +176,7 @@
                             type="button"
                             matIconSuffix
                             mat-icon-button
-                            (click)="filterForm.controls.updatedTo.setValue(null); $event.stopPropagation()"
+                            (click)="$event.stopPropagation(); filterForm.controls.updatedTo.setValue(null)"
                         >
                             <mat-icon>close</mat-icon>
                         </button>

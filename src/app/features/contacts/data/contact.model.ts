@@ -111,13 +111,7 @@ export type ContactUpdateFormRawValue = {
     organization: string | null;
     birthDate: Date | null;
     leadSource: LeadSource;
-    assignedToId: number;
+    assignedToId: number | null;
     address: string | null;
     description: string | null;
 };
-
-export type AssigneeFilterCriteria = {
-    pageIndex?: number | null;
-    pageSize?: number | null;
-    sortModel?: SortModel | null;
-}

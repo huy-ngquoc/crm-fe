@@ -1,10 +1,17 @@
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../../environments/environment";
-import { AssigneeFilterCriteria, ContactCreationFormRawValue, ContactCreationRequest, ContactDetailInfo, ContactListFilterCriteria, ContactPagedModel, ContactUpdateFormRawValue, ContactUpdateRequest } from "./contact.model";
+import {
+    ContactCreationFormRawValue,
+    ContactCreationRequest,
+    ContactDetailInfo,
+    ContactListFilterCriteria,
+    ContactPagedModel,
+    ContactUpdateFormRawValue,
+    ContactUpdateRequest
+} from "./contact.model";
 import { Observable } from "rxjs";
 import { DateUtil } from "../../../shared/utils/date.util";
-import { UserSelectionPagedModel } from "../../users/data/user.model";
 
 @Injectable({ providedIn: "root" })
 export class ContactService {
@@ -58,24 +65,6 @@ export class ContactService {
         return this.httpClient.get<ContactDetailInfo>(`${this.apiUrl}/${id}`);
     }
 
-    public findAllAssigneesForSelection(criteria: AssigneeFilterCriteria): Observable<UserSelectionPagedModel> {
-        let params = new HttpParams();
-
-        if (criteria.pageIndex != null) {
-            params = params.set("page", criteria.pageIndex);
-        }
-
-        if (criteria.pageSize != null) {
-            params = params.set("size", criteria.pageSize);
-        }
-
-        if (criteria.sortModel != null) {
-            params = params.set("sort", `${criteria.sortModel.name},${criteria.sortModel.asc ? "asc" : "desc"}`);
-        }
-
-        return this.httpClient.get<UserSelectionPagedModel>(`${this.apiUrl}/assignees`, { params });
-    }
-
     public create(formRawValue: ContactCreationFormRawValue): Observable<void> {
         if (formRawValue.assignedToId == null) {
             throw new Error("Assigned User is required");
@@ -87,15 +76,20 @@ export class ContactService {
             birthDate: DateUtil.toIsoDateString(formRawValue.birthDate),
         }
 
-        return this.httpClient.post<void>(`${this.apiUrl}`, payload);
+        return this.httpClient.post<void>(this.apiUrl, payload);
     }
 
     public update(id: number, formRawValue: ContactUpdateFormRawValue): Observable<void> {
+        if (formRawValue.assignedToId == null) {
+            throw new Error("Assigned User is required");
+        }
+
         const payload: ContactUpdateRequest = {
             ...formRawValue,
+            assignedToId: formRawValue.assignedToId,
             birthDate: DateUtil.toIsoDateString(formRawValue.birthDate),
         }
 
-        return this.httpClient.put<void>(`${this.apiUrl}`, payload);
+        return this.httpClient.put<void>(`${this.apiUrl}/${id}`, payload);
     }
 }

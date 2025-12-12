@@ -61,7 +61,7 @@ export class ContactCreationComponent {
             validators: [Validators.required, Validators.minLength(2), Validators.maxLength(100)],
             nonNullable: true,
         }),
-        salutation: new FormControl(Salutation.NONE, {
+        salutation: new FormControl<Salutation>(Salutation.NONE, {
             validators: [Validators.required],
             nonNullable: true,
         }),
@@ -76,7 +76,7 @@ export class ContactCreationComponent {
             validators: [Validators.minLength(2), Validators.maxLength(100)],
         }),
         birthDate: new FormControl<Date | null>(null),
-        leadSource: new FormControl(LeadSource.OTHER, {
+        leadSource: new FormControl<LeadSource>(LeadSource.OTHER, {
             validators: [Validators.required],
             nonNullable: true,
         }),

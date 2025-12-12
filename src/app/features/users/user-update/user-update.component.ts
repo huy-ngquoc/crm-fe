@@ -179,6 +179,7 @@ export class UserUpdateComponent {
         };
 
         this.updateForm.reset(formRawValue);
+        this.updateForm.markAsPristine();
     }
 
     protected onUpdateFormSubmit() {

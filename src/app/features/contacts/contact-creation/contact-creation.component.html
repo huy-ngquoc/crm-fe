@@ -168,7 +168,7 @@
                                 @if (userList.length <= 0) {
                                     <mat-option [value]="null" disabled="true">None</mat-option>
                                 } @else {
-                                    @for (m of userOptionsService.userList(); track m.id) {
+                                    @for (m of userList; track m.id) {
                                         <mat-option [value]="m.id">{{ m.name }}</mat-option>
                                     }
                                 }
