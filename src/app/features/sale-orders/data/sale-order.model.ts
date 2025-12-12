@@ -13,14 +13,14 @@ export type Status = (typeof Status)[keyof typeof Status];
 export const statusList = Object.values<Status>(Status);
 
 export type SaleOrderBasicInfo = {
-    id: number,
-    subject: string,
-    contactName: string,
-    status: Status,
-    total: number,
-    assignedToFullName: string,
-    createdAt: string,
-    updatedAt: string,
+    id: number;
+    subject: string;
+    contactName: string;
+    status: Status;
+    total: number;
+    assignedToFullName: string;
+    createdAt: string;
+    updatedAt: string;
 };
 
 export type SaleOrderPagedModel = PagedModel<SaleOrderBasicInfo, "saleOrders">;
@@ -37,3 +37,19 @@ export type SaleOrderListFilterCriteria = {
     updatedTo?: Date | null;
     sortModel?: SortModel | null;
 };
+
+export type SaleOrderDetailinfo = {
+    id: number;
+    subject: string;
+    contactId: number;
+    contactName: string;
+    status: Status;
+    total: number;
+    assignedToId: number | null;
+    assignedToFullName: string | null;
+    createdById: number;
+    createdByFullName: string;
+    description: string;
+    createdAt: string;
+    updatedAt: string;
+}

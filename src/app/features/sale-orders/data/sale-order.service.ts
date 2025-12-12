@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../../environments/environment";
 import { Observable } from "rxjs";
-import { SaleOrderListFilterCriteria, SaleOrderPagedModel } from "./sale-order.model";
+import { SaleOrderDetailinfo, SaleOrderListFilterCriteria, SaleOrderPagedModel } from "./sale-order.model";
 import { DateUtil } from "../../../shared/utils/date.util";
 import { buildListParams, FilterValue } from "../../../shared/utils/http.util";
 
@@ -24,5 +24,9 @@ export class SaleOrderService {
 
         const params = buildListParams(criteria, filters);
         return this.httpClient.get<SaleOrderPagedModel>(this.apiUrl, { params });
+    }
+
+    public findById(id: number): Observable<SaleOrderDetailinfo> {
+        return this.httpClient.get<SaleOrderDetailinfo>(`${this.apiUrl}/${id}`);
     }
 }
