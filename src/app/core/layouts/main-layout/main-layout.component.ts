@@ -7,7 +7,7 @@ import { MainFooterComponent } from "./main-footer/main-footer.component";
 @Component({
     selector: "app-main-layout",
     imports: [RouterOutlet, MainHeaderComponent, MainSidebarComponent, MainFooterComponent],
-    templateUrl: "./main-layout.component.html",
+    templateUrl: "main-layout.component.html",
 })
 export class MainLayoutComponent {
 }

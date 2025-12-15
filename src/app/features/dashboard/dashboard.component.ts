@@ -7,7 +7,7 @@ import { PlatformService } from "../../core/services/platform.service";
 
 @Component({
     standalone: true,
-    templateUrl: "./dashboard.component.html",
+    templateUrl: "dashboard.component.html",
     imports: [CommonModule, BaseChartDirective],
     providers: [provideCharts(withDefaultRegisterables())],
 })

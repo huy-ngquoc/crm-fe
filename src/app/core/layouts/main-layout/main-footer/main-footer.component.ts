@@ -4,7 +4,7 @@ import { Component } from "@angular/core";
     standalone: true,
     selector: "app-main-footer",
     imports: [],
-    templateUrl: "./main-footer.component.html",
+    templateUrl: "main-footer.component.html",
 })
 export class MainFooterComponent {
 }

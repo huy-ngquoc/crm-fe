@@ -1,17 +1,22 @@
 import { AfterViewInit, Component, inject, Renderer2 } from "@angular/core";
 import { PlatformService } from "../../../services/platform.service";
+import { AuthService } from "../../../services/auth.service";
+import { TextOrPipe } from "../../../../shared/pipes/text-or.pipe";
 
 @Component({
     standalone: true,
     selector: "app-main-header",
-    imports: [],
-    templateUrl: "./main-header.component.html",
+    imports: [TextOrPipe],
+    templateUrl: "main-header.component.html",
 })
 export class MainHeaderComponent implements AfterViewInit {
     private readonly platformService = inject(PlatformService);
     private readonly renderer = inject(Renderer2);
 
-    ngAfterViewInit(): void {
+    private readonly authService = inject(AuthService);
+    protected readonly fullName = this.authService.getFullName();
+
+    public ngAfterViewInit(): void {
         if (!this.platformService.isBrowser()) {
             return;
         }
@@ -22,7 +27,7 @@ export class MainHeaderComponent implements AfterViewInit {
         }
     }
 
-    onToggleSidebar(event: Event): void {
+    protected onToggleSidebar(event: Event): void {
         event.preventDefault();
 
         const has = document.body.classList.contains("sb-sidenav-toggled");

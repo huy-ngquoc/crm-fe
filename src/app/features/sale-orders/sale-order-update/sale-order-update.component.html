@@ -173,7 +173,9 @@
                                     cdkAutosizeMinRows="3"
                                     cdkAutosizeMaxRows="20"
                                 ></textarea>
-                                @if (updateForm.controls.description.hasError("minlength")) {
+                                @if (updateForm.controls.description.hasError("required")) {
+                                    <mat-error>Description is required</mat-error>
+                                } @else if (updateForm.controls.description.hasError("minlength")) {
                                     <mat-error>Min 10 characters</mat-error>
                                 } @else if (updateForm.controls.description.hasError("maxlength")) {
                                     <mat-error>Max 1.000 characters</mat-error>

@@ -20,6 +20,8 @@ export interface RefreshTokenRequestDto {
 export interface AuthTokenResponseDto {
     accessToken: string;
     refreshToken: string;
+    username: string;
+    fullName: string;
 }
 
 type JwtPayload = {
@@ -33,6 +35,8 @@ type JwtPayload = {
 export class AuthService {
     private static readonly ACCESS_KEY = "accessToken";
     private static readonly REFRESH_KEY = "refreshToken";
+    private static readonly USERNAME_KEY = "username";
+    private static readonly FULLNAME_KEY = "fullName";
 
     private readonly httpClient = inject(HttpClient);
     private readonly platformService = inject(PlatformService);
@@ -43,6 +47,8 @@ export class AuthService {
                 tap((responseDto: AuthTokenResponseDto) => {
                     localStorage.setItem(AuthService.ACCESS_KEY, responseDto.accessToken);
                     localStorage.setItem(AuthService.REFRESH_KEY, responseDto.refreshToken);
+                    localStorage.setItem(AuthService.USERNAME_KEY, responseDto.username);
+                    localStorage.setItem(AuthService.FULLNAME_KEY, responseDto.fullName);
                 }),
                 shareReplay(),
             );
@@ -73,6 +79,8 @@ export class AuthService {
                 tap((responseDto: AuthTokenResponseDto) => {
                     localStorage.setItem(AuthService.ACCESS_KEY, responseDto.accessToken);
                     localStorage.setItem(AuthService.REFRESH_KEY, responseDto.refreshToken);
+                    localStorage.setItem(AuthService.USERNAME_KEY, responseDto.username);
+                    localStorage.setItem(AuthService.FULLNAME_KEY, responseDto.fullName);
                 }),
                 shareReplay(
                     {
@@ -126,10 +134,6 @@ export class AuthService {
         return payload.permissions === requiredPermission;
     }
 
-    public getUsername(): string | undefined {
-        return this.getPayload()?.sub;
-    }
-
     public getAccessToken(): string | null {
         if (this.platformService.isBrowser()) {
             return localStorage.getItem(AuthService.ACCESS_KEY);
@@ -146,10 +150,29 @@ export class AuthService {
         return null;
     }
 
+    public getUsername(): string | null {
+        if (this.platformService.isBrowser()) {
+            return localStorage.getItem(AuthService.USERNAME_KEY);
+        }
+
+        return null;
+    }
+
+
+    public getFullName(): string | null {
+        if (this.platformService.isBrowser()) {
+            return localStorage.getItem(AuthService.FULLNAME_KEY);
+        }
+
+        return null;
+    }
+
     private clearTokens(): void {
         if (this.platformService.isBrowser()) {
             localStorage.removeItem(AuthService.ACCESS_KEY);
             localStorage.removeItem(AuthService.REFRESH_KEY);
+            localStorage.removeItem(AuthService.USERNAME_KEY);
+            localStorage.removeItem(AuthService.FULLNAME_KEY);
         }
     }
 }

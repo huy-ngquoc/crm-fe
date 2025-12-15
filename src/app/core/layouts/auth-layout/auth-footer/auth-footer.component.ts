@@ -4,7 +4,7 @@ import { Component } from "@angular/core";
     standalone: true,
     selector: "app-auth-footer",
     imports: [],
-    templateUrl: "./auth-footer.component.html",
+    templateUrl: "auth-footer.component.html",
 })
 export class AuthFooterComponent {
 }

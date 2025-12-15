@@ -5,7 +5,7 @@ import { ActivatedRoute, Router } from "@angular/router";
 
 @Component({
     standalone: true,
-    templateUrl: "./login.component.html",
+    templateUrl: "login.component.html",
     imports: [FormsModule, ReactiveFormsModule],
 })
 export class LoginComponent {

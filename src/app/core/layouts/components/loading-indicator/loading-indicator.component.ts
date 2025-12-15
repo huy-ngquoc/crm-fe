@@ -7,7 +7,7 @@ import { RouteConfigLoadEnd, RouteConfigLoadStart, Router } from "@angular/route
 @Component({
     standalone: true,
     selector: "loading-indicator",
-    templateUrl: "./loading-indicator.component.html",
+    templateUrl: "loading-indicator.component.html",
     imports: [
         MatProgressSpinnerModule,
         NgTemplateOutlet,
