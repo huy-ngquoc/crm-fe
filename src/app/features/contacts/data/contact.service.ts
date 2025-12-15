@@ -7,6 +7,8 @@ import {
     ContactDetailInfo,
     ContactListFilterCriteria,
     ContactPagedModel,
+    ContactSelectionFilterCriteria,
+    ContactSelectionPagedModel,
     ContactUpdateFormRawValue,
     ContactUpdateRequest
 } from "./contact.model";
@@ -32,6 +34,14 @@ export class ContactService {
 
         const params = buildListParams(criteria, filters);
         return this.httpClient.get<ContactPagedModel>(this.apiUrl, { params });
+    }
+
+    public findAllForSelecton(criteria: ContactSelectionFilterCriteria): Observable<ContactSelectionPagedModel> {
+        const filters: Record<string, FilterValue> = {
+        };
+
+        const params = buildListParams(criteria, filters);
+        return this.httpClient.get<ContactSelectionPagedModel>(`${this.apiUrl}/selection`, { params });
     }
 
     public findById(id: number): Observable<ContactDetailInfo> {

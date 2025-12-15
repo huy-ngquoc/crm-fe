@@ -2,11 +2,6 @@ import { PagedModel } from "../../../shared/models/pagination.model";
 import { SortModel } from "../../../shared/models/sort.model";
 import { Salutation } from "../../users/data/user.model";
 
-export type ContactSimpleInfo = {
-    id: number;
-    fullName: string;
-};
-
 export const LeadSource = {
     EXISTING_CUSTOMER: "EXISTING_CUSTOMER",
     PARTNER: "PARTNER",
@@ -19,6 +14,26 @@ export const LeadSource = {
 export type LeadSource = (typeof LeadSource)[keyof typeof LeadSource];
 
 export const leadSourceList = Object.values<LeadSource>(LeadSource);
+
+export type ContactInfoForSelection = {
+    id: number;
+    name: string;
+};
+
+export type ContactSelectionPagedModel = PagedModel<ContactInfoForSelection, "contacts">;
+
+export type ContactSelectionFilterCriteria = {
+    pageIndex?: number | null;
+    pageSize?: number | null;
+    q?: string | null;
+    leadSources?: LeadSource[] | null;
+    assignedToIds?: number[] | null;
+    createdFrom?: Date | null;
+    createdTo?: Date | null;
+    updatedFrom?: Date | null;
+    updatedTo?: Date | null;
+    sortModel?: SortModel | null;
+};
 
 export type ContactBasicInfo = {
     id: number;

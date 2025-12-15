@@ -1,7 +1,7 @@
 import { Inject, inject, Injectable, Optional, signal } from "@angular/core";
 import { InjectionToken } from '@angular/core';
 import { UserService } from "./user.service";
-import { UserSelectionFilterCriteria, UserInfoForSelection as UserInfoForSelection } from "./user.model";
+import { UserSelectionFilterCriteria, UserInfoForSelection } from "./user.model";
 import { finalize } from "rxjs";
 import { Permission } from "../../../core/enums/permission.enum";
 
@@ -64,7 +64,7 @@ export class UserOptionsService {
                     this._userList.update(current => [...current, ...newUsers]);
                 },
                 error: err => {
-                    console.error("Error loading roles:", err);
+                    console.error("Error loading users:", err);
                 },
             });
     }
