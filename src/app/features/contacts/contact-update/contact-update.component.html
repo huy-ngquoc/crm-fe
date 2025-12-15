@@ -210,9 +210,9 @@
                                                 {{ contact.assignedToFullName }}
                                             </mat-option>
                                         }
-                                        @for (m of userOptionsService.userList(); track m.id) {
-                                            @if (m.id !== contact.assignedToId) {
-                                                <mat-option [value]="m.id">{{ m.name }}</mat-option>
+                                        @for (u of userOptionsService.userList(); track u.id) {
+                                            @if (u.id !== contact.assignedToId) {
+                                                <mat-option [value]="u.id">{{ u.name }}</mat-option>
                                             }
                                         }
                                     }

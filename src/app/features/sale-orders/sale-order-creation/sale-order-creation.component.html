@@ -1,0 +1,163 @@
+<h1 class="mt-4">Manage sale orders</h1>
+<ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item">
+        <a routerLink="">Dashboard</a>
+    </li>
+    <li class="breadcrumb-item">
+        <a routerLink="/sale-orders">Sale orders</a>
+    </li>
+    <li class="breadcrumb-item active">Create</li>
+</ol>
+
+<div class="mt-sm-5 mt-1">
+    <div class="row">
+        <div class="col-xl-8 col-sm-10 col-12 mx-auto">
+            <div class="d-sm-flex justify-content-between align-items-center gap-5">
+                <h2>Create a new sale order</h2>
+                <loading-indicator [detectRouteTransitions]="true" />
+            </div>
+            <hr />
+        </div>
+    </div>
+
+    <div class="row">
+        <form class="col-xl-8 col-sm-10 col-12 mx-auto" [formGroup]="creationForm" (ngSubmit)="onCreationFormSubmit()">
+            <div class="row g-3 mb-3">
+                <div class="col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Subject</mat-label>
+                        <input matInput [formControl]="creationForm.controls.subject" />
+                        @if (creationForm.controls.subject.hasError("required")) {
+                            <mat-error>Subject is required</mat-error>
+                        } @else if (creationForm.controls.subject.hasError("minlength")) {
+                            <mat-error>Min 2 characters</mat-error>
+                        } @else if (creationForm.controls.subject.hasError("maxlength")) {
+                            <mat-error>Max 100 characters</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6 col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Contact</mat-label>
+                        <mat-select
+                            [formControl]="creationForm.controls.contactId"
+                            appScrollNearEnd
+                            (nearEnd)="this.contactOptionsService.loadNextContacts()"
+                        >
+                            @if (this.platformService.isBrowser()) {
+                                @let contactList = this.contactOptionsService.contactList();
+                                @if (contactList.length <= 0) {
+                                    <mat-option [value]="null" disabled="true">None</mat-option>
+                                } @else {
+                                    @for (c of contactList; track c.id) {
+                                        <mat-option [value]="c.id">{{ c.name }}</mat-option>
+                                    }
+                                }
+                            }
+                        </mat-select>
+                        @if (creationForm.controls.contactId.hasError("required")) {
+                            <mat-error>Contact is required</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+                <div class="col-md-6 col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Total</mat-label>
+                        <input matInput [formControl]="creationForm.controls.total" />
+                        @if (creationForm.controls.total.hasError("required")) {
+                            <mat-error>Total is required</mat-error>
+                        } @else if (creationForm.controls.total.hasError("min")) {
+                            <mat-error>Min total is 0</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6 col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Assinged to</mat-label>
+                        <mat-select
+                            [formControl]="creationForm.controls.assignedToId"
+                            appScrollNearEnd
+                            (nearEnd)="this.assigneeOptionsService.loadNextUsers()"
+                        >
+                            @if (this.platformService.isBrowser()) {
+                                @let userList = this.assigneeOptionsService.userList();
+                                @if (userList.length <= 0) {
+                                    <mat-option [value]="null" disabled="true">None</mat-option>
+                                } @else {
+                                    @for (u of userList; track u.id) {
+                                        <mat-option [value]="u.id">{{ u.name }}</mat-option>
+                                    }
+                                }
+                            }
+                        </mat-select>
+                        @if (creationForm.controls.contactId.hasError("required")) {
+                            <mat-error>Assigned user is required</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+                <div class="col-md-6 col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Status</mat-label>
+                        <mat-select [formControl]="creationForm.controls.status">
+                            @for (s of this.statusList; track s) {
+                                <mat-option [value]="s">{{ s }}</mat-option>
+                            }
+                        </mat-select>
+                        @if (creationForm.controls.status.hasError("required")) {
+                            <mat-error>Status is required</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Description</mat-label>
+                        <textarea
+                            matInput
+                            [formControl]="creationForm.controls.description"
+                            cdkTextareaAutosize
+                            #autosize="cdkTextareaAutosize"
+                            cdkAutosizeMinRows="3"
+                            cdkAutosizeMaxRows="20"
+                        ></textarea>
+                        @if (creationForm.controls.description.hasError("minlength")) {
+                            <mat-error>Min 10 characters</mat-error>
+                        } @else if (creationForm.controls.description.hasError("maxlength")) {
+                            <mat-error>Max 1.000 characters</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-12 d-grid gap-3 d-sm-flex flex-wrap">
+                    <a class="btn btn-secondary" routerLink="/sale-orders">Back</a>
+
+                    <button class="btn btn-warning me-sm-auto" type="button" (click)="creationForm.reset()">
+                        Reset
+                    </button>
+
+                    <button
+                        class="btn btn-success"
+                        type="submit"
+                        [disabled]="!creationForm.valid || creationForm.pristine"
+                    >
+                        @if (creationForm.pending) {
+                            <span>Checking...</span>
+                        } @else {
+                            <span>Save</span>
+                        }
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

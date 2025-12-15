@@ -1,0 +1,210 @@
+<h1 class="mt-4">Manage sale orders</h1>
+<ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item">
+        <a routerLink="">Dashboard</a>
+    </li>
+    <li class="breadcrumb-item">
+        <a routerLink="/sale-orders">Sale orders</a>
+    </li>
+    <li class="breadcrumb-item active">Create</li>
+</ol>
+
+@let saleOrderId = this.id();
+@let saleOrder = this.saleOrderDetailInfo();
+<div class="mt-sm-5 mt-1">
+    <div class="row">
+        <div class="col-xl-8 col-sm-10 col-12 mx-auto">
+            <div class="d-sm-flex justify-content-between align-items-center gap-5">
+                <h2>Update sale order</h2>
+                <loading-indicator [detectRouteTransitions]="true" />
+            </div>
+            <hr />
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-8 col-sm-10 col-12 mx-auto">
+            @if (this.isLoadingSaleOrder()) {
+                <p class="alert alert-secondary">Loading...</p>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label" for="inputIdLoading">ID:</label>
+                        <input id="inputIdLoading" class="form-control" type="text" [value]="idStr()" readonly="true" />
+                    </div>
+                </div>
+                <div class="d-flex gap-3 mb-3">
+                    <a class="btn btn-primary" routerLink="/sale-orders">Back</a>
+                </div>
+            } @else if (saleOrder == null) {
+                <p class="alert alert-danger">Sale order not existed!</p>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label" for="inputIdNotFound">ID:</label>
+                        <input
+                            id="inputIdNotFound"
+                            class="form-control"
+                            type="text"
+                            [value]="idStr()"
+                            readonly="true"
+                        />
+                    </div>
+                </div>
+                <div class="d-flex gap-3 mb-3">
+                    <a class="btn btn-primary" routerLink="/sale-orders">Back</a>
+                </div>
+            } @else {
+                <form [formGroup]="updateForm" (ngSubmit)="this.onUpdateFormSubmit()">
+                    <div class="row g3 mb-3">
+                        <div class="col-md-4 col-12">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>ID</mat-label>
+                                <input matInput [value]="saleOrderId" readonly="true" />
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-12">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>Subject</mat-label>
+                                <input matInput [formControl]="updateForm.controls.subject" />
+                                @if (updateForm.controls.subject.hasError("required")) {
+                                    <mat-error>Subject is required</mat-error>
+                                } @else if (updateForm.controls.subject.hasError("minlength")) {
+                                    <mat-error>Min 2 characters</mat-error>
+                                } @else if (updateForm.controls.subject.hasError("maxlength")) {
+                                    <mat-error>Max 100 characters</mat-error>
+                                }
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6 col-12">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>Contact</mat-label>
+                                <mat-select
+                                    [formControl]="updateForm.controls.contactId"
+                                    appScrollNearEnd
+                                    (nearEnd)="this.contactOptionsService.loadNextContacts()"
+                                >
+                                    @if (this.platformService.isBrowser()) {
+                                        @if (saleOrder.contactId != null) {
+                                            <mat-option [value]="saleOrder.contactId">
+                                                {{ saleOrder.contactName }}
+                                            </mat-option>
+                                        }
+                                        @for (c of this.contactOptionsService.contactList(); track c.id) {
+                                            @if (c.id !== saleOrder.contactId) {
+                                                <mat-option [value]="c.id">{{ c.name }}</mat-option>
+                                            }
+                                        }
+                                    }
+                                </mat-select>
+                                @if (updateForm.controls.contactId.hasError("required")) {
+                                    <mat-error>Contact is required</mat-error>
+                                }
+                            </mat-form-field>
+                        </div>
+                        <div class="col-md-6 col-12">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>Total</mat-label>
+                                <input matInput [formControl]="updateForm.controls.total" />
+                                @if (updateForm.controls.total.hasError("required")) {
+                                    <mat-error>Total is required</mat-error>
+                                } @else if (updateForm.controls.total.hasError("min")) {
+                                    <mat-error>Min total is 0</mat-error>
+                                }
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6 col-12">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>Assinged to</mat-label>
+                                <mat-select
+                                    [formControl]="updateForm.controls.assignedToId"
+                                    appScrollNearEnd
+                                    (nearEnd)="this.assigneeOptionsService.loadNextUsers()"
+                                >
+                                    @if (this.platformService.isBrowser()) {
+                                        @if (saleOrder.assignedToId != null) {
+                                            <mat-option [value]="saleOrder.assignedToId">
+                                                {{ saleOrder.assignedToFullName }}
+                                            </mat-option>
+                                        }
+                                        @for (u of assigneeOptionsService.userList(); track u.id) {
+                                            @if (u.id !== saleOrder.assignedToId) {
+                                                <mat-option [value]="u.id">{{ u.name }}</mat-option>
+                                            }
+                                        }
+                                    }
+                                </mat-select>
+                                @if (updateForm.controls.contactId.hasError("required")) {
+                                    <mat-error>Assigned user is required</mat-error>
+                                }
+                            </mat-form-field>
+                        </div>
+                        <div class="col-md-6 col-12">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>Status</mat-label>
+                                <mat-select [formControl]="updateForm.controls.status">
+                                    @for (s of this.statusList; track s) {
+                                        <mat-option [value]="s">{{ s }}</mat-option>
+                                    }
+                                </mat-select>
+                                @if (updateForm.controls.status.hasError("required")) {
+                                    <mat-error>Status is required</mat-error>
+                                }
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-12">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>Description</mat-label>
+                                <textarea
+                                    matInput
+                                    [formControl]="updateForm.controls.description"
+                                    cdkTextareaAutosize
+                                    #autosize="cdkTextareaAutosize"
+                                    cdkAutosizeMinRows="3"
+                                    cdkAutosizeMaxRows="20"
+                                ></textarea>
+                                @if (updateForm.controls.description.hasError("minlength")) {
+                                    <mat-error>Min 10 characters</mat-error>
+                                } @else if (updateForm.controls.description.hasError("maxlength")) {
+                                    <mat-error>Max 1.000 characters</mat-error>
+                                }
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 d-grid gap-3 d-sm-flex flex-wrap">
+                            <a class="btn btn-secondary" routerLink="/sale-orders">Back</a>
+
+                            <button class="btn btn-warning me-sm-auto" type="button" (click)="this.onUpdateFormReset()">
+                                Reset
+                            </button>
+
+                            <button
+                                class="btn btn-success"
+                                type="submit"
+                                [disabled]="!updateForm.valid || updateForm.pristine"
+                            >
+                                @if (updateForm.pending) {
+                                    <span>Checking...</span>
+                                } @else {
+                                    <span>Save</span>
+                                }
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+</div>

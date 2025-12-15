@@ -53,3 +53,39 @@ export type SaleOrderDetailinfo = {
     createdAt: string;
     updatedAt: string;
 }
+
+export type SaleOrderCreationFormRawValue = {
+    subject: string;
+    contactId: number | null;
+    status: Status;
+    total: number;
+    assignedToId: number | null;
+    description: string;
+};
+
+export type SaleOrderCreationRequest = {
+    subject: string;
+    contactId: number;
+    status: Status;
+    total: number;
+    assignedToId: number;
+    description: string;
+};
+
+export type SaleOrderUpdateFormRawValue = {
+    subject: string;
+    contactId: number | null;
+    status: Status;
+    total: number;
+    assignedToId: number | null;
+    description: string;
+};
+
+export type SaleOrderUpdateRequest = {
+    subject: string;
+    contactId: number;
+    status: Status;
+    total: number;
+    assignedToId: number;
+    description: string;
+};

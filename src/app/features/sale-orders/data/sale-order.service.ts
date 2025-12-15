@@ -1,8 +1,8 @@
-import { HttpClient, HttpParams } from "@angular/common/http";
+import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../../environments/environment";
 import { Observable } from "rxjs";
-import { SaleOrderDetailinfo, SaleOrderListFilterCriteria, SaleOrderPagedModel } from "./sale-order.model";
+import { SaleOrderCreationFormRawValue, SaleOrderCreationRequest, SaleOrderDetailinfo, SaleOrderListFilterCriteria, SaleOrderPagedModel, SaleOrderUpdateFormRawValue, SaleOrderUpdateRequest } from "./sale-order.model";
 import { DateUtil } from "../../../shared/utils/date.util";
 import { buildListParams, FilterValue } from "../../../shared/utils/http.util";
 
@@ -28,5 +28,41 @@ export class SaleOrderService {
 
     public findById(id: number): Observable<SaleOrderDetailinfo> {
         return this.httpClient.get<SaleOrderDetailinfo>(`${this.apiUrl}/${id}`);
+    }
+
+    public create(formRawValue: SaleOrderCreationFormRawValue): Observable<void> {
+        if (formRawValue.contactId == null) {
+            throw new Error("Contact is required");
+        }
+
+        if (formRawValue.assignedToId == null) {
+            throw new Error("Assigned User is required");
+        }
+
+        const payload: SaleOrderCreationRequest = {
+            ...formRawValue,
+            contactId: formRawValue.contactId,
+            assignedToId: formRawValue.assignedToId
+        }
+
+        return this.httpClient.post<void>(this.apiUrl, payload);
+    }
+
+    public update(id: number, formRawValue: SaleOrderUpdateFormRawValue): Observable<void> {
+        if (formRawValue.contactId == null) {
+            throw new Error("Contact is required");
+        }
+
+        if (formRawValue.assignedToId == null) {
+            throw new Error("Assigned User is required");
+        }
+
+        const payload: SaleOrderUpdateRequest = {
+            ...formRawValue,
+            contactId: formRawValue.contactId,
+            assignedToId: formRawValue.assignedToId
+        }
+
+        return this.httpClient.put<void>(`${this.apiUrl}/${id}`, payload);
     }
 }

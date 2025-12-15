@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from "@angular/core";
+import {
+    ChangeDetectionStrategy,
+    Component,
+    computed,
+    effect,
+    inject,
+    input,
+    signal
+} from "@angular/core";
 import { PlatformService } from "../../../core/services/platform.service";
 import { UserOptionsService } from "../../users/data/user-options.service";
 import { ContactService } from "../data/contact.service";
@@ -8,7 +16,14 @@ import { Salutation, salutationList } from "../../users/data/user.model";
 import { ContactUpdateFormRawValue, LeadSource, leadSourceList } from "../data/contact.model";
 import { FormGroup, FormControl, Validators, ReactiveFormsModule } from "@angular/forms";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
-import { tap, switchMap, of, catchError, finalize, shareReplay } from "rxjs";
+import {
+    tap,
+    switchMap,
+    of,
+    catchError,
+    finalize,
+    shareReplay
+} from "rxjs";
 import { LoadingService } from "../../../core/services/loading.service";
 import { DateUtil } from "../../../shared/utils/date.util";
 import { CommonModule } from "@angular/common";
@@ -63,7 +78,6 @@ export class ContactUpdateComponent {
 
     protected readonly platformService = inject(PlatformService);
     protected readonly userOptionsService = inject(UserOptionsService);
-    protected readonly contactService = inject(ContactService);
 
     private readonly snackBar = inject(MatSnackBar);
     private readonly router = inject(Router);
@@ -74,6 +88,7 @@ export class ContactUpdateComponent {
     protected readonly salutationList = salutationList;
     protected readonly leadSourceList = leadSourceList;
 
+    private readonly contactService = inject(ContactService);
     private readonly _isLoadingContact = signal<boolean>(false);
     protected readonly isLoadingContact = this._isLoadingContact.asReadonly();
 
@@ -160,7 +175,7 @@ export class ContactUpdateComponent {
         const formRawData: ContactUpdateFormRawValue = {
             ...contact,
             birthDate: DateUtil.fromIsoDateString(contact.birthDate),
-        }
+        };
 
         this.updateForm.reset(formRawData);
         this.updateForm.markAsPristine();
