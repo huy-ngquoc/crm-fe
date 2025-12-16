@@ -4,19 +4,19 @@ import { DataTable } from "simple-datatables";
 import { CommonModule } from "@angular/common";
 import { provideCharts, withDefaultRegisterables, BaseChartDirective } from "ng2-charts";
 import { PlatformService } from "../../core/services/platform.service";
+import { MatTableDataSource } from "@angular/material/table";
+import { MatPaginator } from "@angular/material/paginator";
+import { MatTableModule } from '@angular/material/table';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
     standalone: true,
     templateUrl: "dashboard.component.html",
-    imports: [CommonModule, BaseChartDirective],
+    imports: [CommonModule, BaseChartDirective, MatTableModule, MatPaginatorModule, MatCardModule,],
     providers: [provideCharts(withDefaultRegisterables())],
 })
-export class DashboardComponent implements AfterViewInit, OnDestroy {
-    private dataTable: DataTable | null = null;
-
-    @ViewChild("datatablesSimple")
-    protected tableRef: ElementRef<HTMLTableElement> | null = null;
-
+export class DashboardComponent {
     protected readonly platformService = inject(PlatformService);
 
     protected readonly lineChartData: ChartConfiguration<"line">["data"] = {
@@ -73,7 +73,6 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
         ],
     };
 
-
     protected readonly barChartOptions: ChartConfiguration<"bar">["options"] = {
         responsive: true,
         maintainAspectRatio: false,
@@ -94,16 +93,27 @@ export class DashboardComponent implements AfterViewInit, OnDestroy {
         },
     };
 
-    public ngAfterViewInit(): void {
-        queueMicrotask(() => {
-            const table = this.tableRef?.nativeElement;
-            if (table?.tHead != null) {
-                this.dataTable = new DataTable(table);
-            }
-        });
+    ELEMENT_DATA = [
+        { id: 1, task: 'Fix login bug', status: 'High', date: '2023-10-01' },
+        { id: 2, task: 'Update logo', status: 'Low', date: '2023-10-02' },
+        { id: 3, task: 'Server maintenance', status: 'Critical', date: '2023-10-03' },
+        { id: 4, task: 'Review PR #40', status: 'Medium', date: '2023-10-04' },
+        { id: 5, task: 'Team meeting', status: 'Low', date: '2023-10-05' },
+        { id: 6, task: 'Deploy v2.0', status: 'Critical', date: '2023-10-06' },
+        // ... thêm dữ liệu nếu cần
+    ];
+    displayedColumns: string[] = ['task', 'status', 'date'];
+    dataSource1 = new MatTableDataSource(this.ELEMENT_DATA);
+    dataSource2 = new MatTableDataSource(this.ELEMENT_DATA);
+    @ViewChild("paginatorTasks1") private set matPaginator2(mp: MatPaginator) {
+        this.dataSource1.paginator = mp;
     }
 
-    public ngOnDestroy(): void {
-        this.dataTable?.destroy();
+    @ViewChild("paginatorTasks2") private set matPaginator1(mp: MatPaginator) {
+        this.dataSource2.paginator = mp;
     }
+
+    public ngAfterViewInit(): void {
+    }
+
 }

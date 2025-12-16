@@ -35,7 +35,8 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
 import { MatSelectModule } from "@angular/material/select";
-import { Permission } from "../../../core/enums/permission.enum";
+import { AuthService } from "../../../core/services/auth.service";
+import { contactUserPermissionsFactory } from "../data/contact-permissions.factory";
 
 @Component({
     standalone: true,
@@ -57,7 +58,11 @@ import { Permission } from "../../../core/enums/permission.enum";
         MatDatepickerModule,
     ], providers: [
         UserOptionsService,
-        { provide: UserOptionsService.USER_PERMISSIONS_TOKEN, useValue: [Permission.CONTACTS_MANAGEMENT] }
+        {
+            provide: UserOptionsService.USER_PERMISSIONS_TOKEN,
+            useFactory: contactUserPermissionsFactory,
+            deps: [AuthService],
+        }
     ],
 })
 export class ContactUpdateComponent {

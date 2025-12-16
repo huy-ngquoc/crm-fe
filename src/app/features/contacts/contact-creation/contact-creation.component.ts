@@ -16,8 +16,9 @@ import { ScrollNearEndDirective } from "../../../core/directives/scroll-near-end
 import { MatSelectModule } from "@angular/material/select";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { UserOptionsService } from "../../users/data/user-options.service";
-import { Permission } from "../../../core/enums/permission.enum";
 import { ContactService } from "../data/contact.service";
+import { contactUserPermissionsFactory } from "../data/contact-permissions.factory";
+import { AuthService } from "../../../core/services/auth.service";
 
 @Component({
     standalone: true,
@@ -39,7 +40,11 @@ import { ContactService } from "../data/contact.service";
         MatDatepickerModule,
     ], providers: [
         UserOptionsService,
-        { provide: UserOptionsService.USER_PERMISSIONS_TOKEN, useValue: [Permission.CONTACTS_MANAGEMENT] }
+        {
+            provide: UserOptionsService.USER_PERMISSIONS_TOKEN,
+            useFactory: contactUserPermissionsFactory,
+            deps: [AuthService],
+        }
     ],
 })
 export class ContactCreationComponent {
