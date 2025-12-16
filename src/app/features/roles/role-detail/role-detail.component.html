@@ -72,8 +72,24 @@
                             }
                         </li>
                         <li class="list-group-item">
+                            Contacts execution:
+                            @if (r.permissions.has(Permission.CONTACTS_EXECUTION)) {
+                                <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
+                            } @else {
+                                <mat-icon class="text-muted">cancel</mat-icon>
+                            }
+                        </li>
+                        <li class="list-group-item">
                             Sales management:
                             @if (r.permissions.has(Permission.SALES_MANAGEMENT)) {
+                                <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
+                            } @else {
+                                <mat-icon class="text-muted">cancel</mat-icon>
+                            }
+                        </li>
+                        <li class="list-group-item">
+                            Sales execution:
+                            @if (r.permissions.has(Permission.SALES_EXECUTION)) {
                                 <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
                             } @else {
                                 <mat-icon class="text-muted">cancel</mat-icon>

@@ -127,11 +127,30 @@ export class AuthService {
             return false;
         }
 
-        if (Array.isArray(payload.permissions)) {
-            return payload.permissions.includes(requiredPermission);
+        const userPermissions = payload.permissions;
+        if (Array.isArray(userPermissions)) {
+            return userPermissions.includes(requiredPermission);
         }
 
-        return payload.permissions === requiredPermission;
+        return userPermissions === requiredPermission;
+    }
+
+    public hasAnyPermissions(requiredPermissions: Permission[]): boolean {
+        const payload = this.getPayload();
+        if (payload == null) {
+            return false;
+        }
+
+        const userPermissions = payload.permissions;
+        if (Array.isArray(userPermissions)) {
+            return requiredPermissions.some(reqPerm => userPermissions.includes(reqPerm));
+        }
+
+        if (userPermissions != null) {
+            return requiredPermissions.includes(userPermissions);
+        }
+
+        return false;
     }
 
     public getAccessToken(): string | null {

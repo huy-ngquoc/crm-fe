@@ -57,7 +57,13 @@ export class RoleCreationComponent {
         contactsManagement: new FormControl(false, {
             nonNullable: true,
         }),
+        contactsExecution: new FormControl(false, {
+            nonNullable: true,
+        }),
         salesManagement: new FormControl(false, {
+            nonNullable: true,
+        }),
+        salesExecution: new FormControl(false, {
             nonNullable: true,
         }),
         systemConfiguration: new FormControl(false, {

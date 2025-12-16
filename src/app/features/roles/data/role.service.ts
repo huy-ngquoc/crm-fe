@@ -14,6 +14,7 @@ import {
 } from "./role.model";
 import { map, Observable } from "rxjs";
 import { Permission } from "../../../core/enums/permission.enum";
+import { buildListParams, FilterValue } from "../../../shared/utils/http.util";
 
 @Injectable({ providedIn: "root" })
 export class RoleService {
@@ -24,25 +25,17 @@ export class RoleService {
         usersManagement: Permission.USERS_MANAGEMENT,
         rolesManagement: Permission.ROLES_MANAGEMENT,
         contactsManagement: Permission.CONTACTS_MANAGEMENT,
+        contactsExecution: Permission.CONTACTS_EXECUTION,
         salesManagement: Permission.SALES_MANAGEMENT,
+        salesExecution: Permission.SALES_EXECUTION,
         systemConfiguration: Permission.SYSTEM_CONFIGURATION,
     } as const;
 
     public findAll(criteria: RoleListFilterCriteria): Observable<RolePagedModel> {
-        let params = new HttpParams();
+        const filters: Record<string, FilterValue> = {
+        };
 
-        if (criteria.pageIndex != null) {
-            params = params.set("page", criteria.pageIndex);
-        }
-
-        if (criteria.pageSize != null) {
-            params = params.set("size", criteria.pageSize);
-        }
-
-        if (criteria.sortModel != null) {
-            params = params.set("sort", `${criteria.sortModel.name},${criteria.sortModel.asc ? "asc" : "desc"}`);
-        }
-
+        const params = buildListParams(criteria, filters);
         return this.httpClient.get<RolePagedModel>(this.apiUrl, { params }).pipe(
             map(pagedModel => {
                 const rawRoles = pagedModel._embedded?.roles;
@@ -67,20 +60,10 @@ export class RoleService {
     }
 
     public findAllForSelection(criteria: RoleSelectionFilterCriteria): Observable<RoleSelectionPagedModel> {
-        let params = new HttpParams();
+        const filters: Record<string, FilterValue> = {
+        };
 
-        if (criteria.pageIndex != null) {
-            params = params.set("page", criteria.pageIndex);
-        } 4
-
-        if (criteria.pageSize != null) {
-            params = params.set("size", criteria.pageSize);
-        }
-
-        if (criteria.sortModel != null) {
-            params = params.set("sort", `${criteria.sortModel.name},${criteria.sortModel.asc ? "asc" : "desc"}`);
-        }
-
+        const params = buildListParams(criteria, filters);
         return this.httpClient.get<RoleSelectionPagedModel>(`${this.apiUrl}/selection`, { params });
     }
 

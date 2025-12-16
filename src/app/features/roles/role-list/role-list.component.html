@@ -63,10 +63,32 @@
                     </td>
                 </ng-container>
 
+                <ng-container matColumnDef="contactsExecution">
+                    <th mat-header-cell *matHeaderCellDef>Contacts execution</th>
+                    <td mat-cell *matCellDef="let role">
+                        @if (role.permissions.has(Permission.CONTACTS_EXECUTION)) {
+                            <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
+                        } @else {
+                            <mat-icon class="text-muted">cancel</mat-icon>
+                        }
+                    </td>
+                </ng-container>
+
                 <ng-container matColumnDef="salesManagement">
                     <th mat-header-cell *matHeaderCellDef>Sales management</th>
                     <td mat-cell *matCellDef="let role">
                         @if (role.permissions.has(Permission.SALES_MANAGEMENT)) {
+                            <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
+                        } @else {
+                            <mat-icon class="text-muted">cancel</mat-icon>
+                        }
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="salesExecution">
+                    <th mat-header-cell *matHeaderCellDef>Sales execution</th>
+                    <td mat-cell *matCellDef="let role">
+                        @if (role.permissions.has(Permission.SALES_EXECUTION)) {
                             <mat-icon class="text-success font-weight-bold">check_circle</mat-icon>
                         } @else {
                             <mat-icon class="text-muted">cancel</mat-icon>

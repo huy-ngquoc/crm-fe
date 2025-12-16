@@ -43,7 +43,7 @@ export class RoleListComponent {
     protected readonly Permission = Permission;
 
     protected readonly displayedColumns: readonly string[] = [
-        "id", "code", "usersManagement", "rolesManagement", "contactsManagement", "salesManagement", "systemConfiguration", "actions"];
+        "id", "code", "usersManagement", "rolesManagement", "contactsManagement", "contactsExecution", "salesManagement", "salesExecution", "systemConfiguration", "actions"];
     protected readonly pageSizeOptions = defaultPageSizeOptions;
 
     private readonly pageEvent$ = new Subject<PageEvent>();

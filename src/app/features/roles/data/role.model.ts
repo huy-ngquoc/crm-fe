@@ -46,7 +46,9 @@ export type RoleCreationFormRawValue = {
     usersManagement: boolean;
     rolesManagement: boolean;
     contactsManagement: boolean;
+    contactsExecution: boolean;
     salesManagement: boolean;
+    salesExecution: boolean;
     systemConfiguration: boolean;
 };
 
@@ -60,7 +62,9 @@ export type RoleUpdateFormRawValue = {
     usersManagement: boolean;
     rolesManagement: boolean;
     contactsManagement: boolean;
+    contactsExecution: boolean;
     salesManagement: boolean;
+    salesExecution: boolean;
     systemConfiguration: boolean;
 };
 

@@ -2,7 +2,7 @@ import { Routes } from "@angular/router";
 import { MainLayoutComponent } from "./core/layouts/main-layout/main-layout.component";
 import { AuthLayoutComponent } from "./core/layouts/auth-layout/auth-layout.component";
 import { AuthGuard } from "./core/guards/auth.guard";
-import { PermissionGuard } from "./core/guards/permission.guard";
+import { PermissionsGuard } from "./core/guards/permissions.guard";
 import { Permission } from "./core/enums/permission.enum";
 
 export const routes: Routes = [
@@ -18,37 +18,37 @@ export const routes: Routes = [
             },
             {
                 path: "roles",
-                canActivate: [PermissionGuard],
-                canActivateChild: [PermissionGuard],
+                canActivate: [PermissionsGuard],
+                canActivateChild: [PermissionsGuard],
                 data: {
-                    permission: Permission.ROLES_MANAGEMENT,
+                    permissions: Permission.ROLES_MANAGEMENT,
                 },
                 loadChildren: () => import("./features/roles/roles.routes").then(m => m.ROLE_ROUTES),
             },
             {
                 path: "users",
-                canActivate: [PermissionGuard],
-                canActivateChild: [PermissionGuard],
+                canActivate: [PermissionsGuard],
+                canActivateChild: [PermissionsGuard],
                 data: {
-                    permission: Permission.USERS_MANAGEMENT,
+                    permissions: Permission.USERS_MANAGEMENT,
                 },
                 loadChildren: () => import("./features/users/users.routes").then(m => m.USER_ROUTES),
             },
             {
                 path: "contacts",
-                canActivate: [PermissionGuard],
-                canActivateChild: [PermissionGuard],
+                canActivate: [PermissionsGuard],
+                canActivateChild: [PermissionsGuard],
                 data: {
-                    permission: Permission.CONTACTS_MANAGEMENT,
+                    permissions: [Permission.CONTACTS_MANAGEMENT, Permission.CONTACTS_EXECUTION],
                 },
                 loadChildren: () => import("./features/contacts/contacts.routes").then(m => m.CONTACT_ROUTES),
             },
             {
                 path: "sale-orders",
-                canActivate: [PermissionGuard],
-                canActivateChild: [PermissionGuard],
+                canActivate: [PermissionsGuard],
+                canActivateChild: [PermissionsGuard],
                 data: {
-                    permission: Permission.SALES_MANAGEMENT,
+                    permissions: [Permission.SALES_MANAGEMENT, Permission.SALES_EXECUTION],
                 },
                 loadChildren: () => import("./features/sale-orders/sale-orders.routes").then(m => m.SALE_ORDERS_ROUTES),
             }

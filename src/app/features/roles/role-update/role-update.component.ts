@@ -97,7 +97,13 @@ export class RoleUpdateComponent {
         contactsManagement: new FormControl(false, {
             nonNullable: true,
         }),
+        contactsExecution: new FormControl(false, {
+            nonNullable: true,
+        }),
         salesManagement: new FormControl(false, {
+            nonNullable: true,
+        }),
+        salesExecution: new FormControl(false, {
             nonNullable: true,
         }),
         systemConfiguration: new FormControl(false, {
@@ -124,7 +130,9 @@ export class RoleUpdateComponent {
             usersManagement: role.permissions.has(Permission.USERS_MANAGEMENT),
             rolesManagement: role.permissions.has(Permission.ROLES_MANAGEMENT),
             contactsManagement: role.permissions.has(Permission.CONTACTS_MANAGEMENT),
+            contactsExecution: role.permissions.has(Permission.CONTACTS_EXECUTION),
             salesManagement: role.permissions.has(Permission.SALES_MANAGEMENT),
+            salesExecution: role.permissions.has(Permission.SALES_EXECUTION),
             systemConfiguration: role.permissions.has(Permission.SYSTEM_CONFIGURATION),
         };
 
