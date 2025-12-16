@@ -17,6 +17,8 @@ import { MatSelectModule } from "@angular/material/select";
 import { Router, RouterLink } from "@angular/router";
 import { ScrollNearEndDirective } from "../../../core/directives/scroll-near-end.directive";
 import { LoadingIndicator } from "../../../core/layouts/components/loading-indicator/loading-indicator.component";
+import { saleOrderUserPermissionsFactory } from "../data/sale-order-permissions.factory";
+import { AuthService } from "../../../core/services/auth.service";
 
 @Component({
     standalone: true,
@@ -39,7 +41,11 @@ import { LoadingIndicator } from "../../../core/layouts/components/loading-indic
     ],
     providers: [
         UserOptionsService,
-        { provide: UserOptionsService.USER_PERMISSIONS_TOKEN, useValue: Permission.SALES_MANAGEMENT },
+        {
+            provide: UserOptionsService.USER_PERMISSIONS_TOKEN,
+            useFactory: saleOrderUserPermissionsFactory,
+            deps: [AuthService],
+        },
         ContactOptionsService,
     ]
 })
