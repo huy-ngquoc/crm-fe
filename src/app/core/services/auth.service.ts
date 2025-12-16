@@ -1,5 +1,5 @@
 import { inject, Injectable } from "@angular/core";
-import { HttpClient, HttpContext } from "@angular/common/http";
+import { HttpClient, HttpContext, HttpStatusCode } from "@angular/common/http";
 import { catchError, shareReplay, tap } from "rxjs/operators";
 import { environment } from "../../../environments/environment";
 import { Observable, throwError } from "rxjs";
@@ -89,7 +89,10 @@ export class AuthService {
                     },
                 ),
                 catchError(err => {
-                    this.clearTokens();
+                    if (err.status !== HttpStatusCode.Unauthorized) {
+                        this.clearTokens();
+                    }
+
                     return throwError(() => err);
                 }),
             );

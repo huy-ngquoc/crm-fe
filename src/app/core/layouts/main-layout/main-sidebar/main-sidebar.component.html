@@ -10,33 +10,43 @@
                     Dashboard
                 </a>
 
-                <a class="nav-link" routerLink="/users" routerLinkActive="active">
-                    <div class="sb-nav-link-icon">
-                        <i class="fas fa-tachometer-alt"></i>
-                    </div>
-                    Users
-                </a>
+                @if (this.authService.hasPermission(Permission.USERS_MANAGEMENT)) {
+                    <a class="nav-link" routerLink="/users" routerLinkActive="active">
+                        <div class="sb-nav-link-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        Users
+                    </a>
+                }
 
-                <a class="nav-link" routerLink="/contacts" routerLinkActive="active">
-                    <div class="sb-nav-link-icon">
-                        <i class="fas fa-tachometer-alt"></i>
-                    </div>
-                    Contacts
-                </a>
+                @if (
+                    this.authService.hasAnyPermissions([Permission.CONTACTS_MANAGEMENT, Permission.CONTACTS_EXECUTION])
+                ) {
+                    <a class="nav-link" routerLink="/contacts" routerLinkActive="active">
+                        <div class="sb-nav-link-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        Contacts
+                    </a>
+                }
 
-                <a class="nav-link" routerLink="/sale-orders" routerLinkActive="active">
-                    <div class="sb-nav-link-icon">
-                        <i class="fas fa-tachometer-alt"></i>
-                    </div>
-                    Sale orders
-                </a>
+                @if (this.authService.hasAnyPermissions([Permission.SALES_MANAGEMENT, Permission.SALES_EXECUTION])) {
+                    <a class="nav-link" routerLink="/sale-orders" routerLinkActive="active">
+                        <div class="sb-nav-link-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        Sale orders
+                    </a>
+                }
 
-                <a class="nav-link" routerLink="/roles" routerLinkActive="active">
-                    <div class="sb-nav-link-icon">
-                        <i class="fas fa-tachometer-alt"></i>
-                    </div>
-                    Roles
-                </a>
+                @if (this.authService.hasPermission(Permission.ROLES_MANAGEMENT)) {
+                    <a class="nav-link" routerLink="/roles" routerLinkActive="active">
+                        <div class="sb-nav-link-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        Roles
+                    </a>
+                }
             </div>
         </div>
         <div class="sb-sidenav-footer">
