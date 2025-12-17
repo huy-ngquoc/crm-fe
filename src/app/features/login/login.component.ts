@@ -15,7 +15,9 @@ export class LoginComponent {
 
     protected readonly form: FormGroup;
 
-    public constructor(formBuilder: FormBuilder) {
+    public constructor() {
+        const formBuilder = inject(FormBuilder);
+
         this.form = formBuilder.group({
             username: ["", Validators.required],
             password: ["", Validators.required],

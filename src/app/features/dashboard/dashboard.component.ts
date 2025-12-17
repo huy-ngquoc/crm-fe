@@ -1,19 +1,32 @@
-import { Component, AfterViewInit, ElementRef, ViewChild, OnDestroy, inject } from "@angular/core";
+import { ChangeDetectionStrategy, Component, ViewChild, inject, viewChild } from "@angular/core";
 import { ChartConfiguration } from "chart.js";
-import { DataTable } from "simple-datatables";
 import { CommonModule } from "@angular/common";
 import { provideCharts, withDefaultRegisterables, BaseChartDirective } from "ng2-charts";
 import { PlatformService } from "../../core/services/platform.service";
 import { MatTableDataSource } from "@angular/material/table";
-import { MatPaginator } from "@angular/material/paginator";
+import { MatPaginator, PageEvent } from "@angular/material/paginator";
 import { MatTableModule } from '@angular/material/table';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatCardModule } from '@angular/material/card';
+import { ContactService } from "../contacts/data/contact.service";
+import { SaleOrderService } from "../sale-orders/data/sale-order.service";
+import { catchError, map, of, shareReplay, startWith, Subject, switchMap } from "rxjs";
+import { defaultPageSize } from "../../shared/models/pagination.model";
+import { SortModel } from "../../shared/models/sort.model";
+import { NewContactsWidgetComponent } from "./components/new-contacts-widget/new-contacts-widget.component";
 
 @Component({
     standalone: true,
     templateUrl: "dashboard.component.html",
-    imports: [CommonModule, BaseChartDirective, MatTableModule, MatPaginatorModule, MatCardModule,],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        CommonModule,
+        BaseChartDirective,
+        MatTableModule,
+        MatPaginatorModule,
+        MatCardModule,
+        NewContactsWidgetComponent,
+    ],
     providers: [provideCharts(withDefaultRegisterables())],
 })
 export class DashboardComponent {
@@ -116,4 +129,48 @@ export class DashboardComponent {
     public ngAfterViewInit(): void {
     }
 
+    // -------//-------- //
+    private readonly contactService = inject(ContactService);
+    private readonly saleOrderService = inject(SaleOrderService);
+
+    private readonly pageEvent$ = new Subject<PageEvent>();
+    protected readonly paginator = viewChild(MatPaginator);
+    private readonly contactsResource$ = this.pageEvent$.pipe(
+        map(pageEvent => ({ resetPage: false, pageEvent }))
+    ).pipe(
+        startWith({ resetPage: true, pageEvent: null }),
+        switchMap(event => {
+            const currentPaginator = this.paginator();
+            let pageIndex = 0;
+            let pageSize = defaultPageSize;
+
+            if ((!event.resetPage) && (event.pageEvent != null)) {
+                pageIndex = event.pageEvent.pageIndex;
+                pageSize = event.pageEvent.pageSize;
+            } else if (currentPaginator != null) {
+                currentPaginator.pageIndex = 0;
+                pageSize = currentPaginator.pageSize;
+            } else {
+                // Do nothing.
+            }
+
+            const sortModel: SortModel = {
+                name: "createdBy",
+                asc: true,
+            }
+
+            return this.contactService.findAll({
+                pageIndex,
+                pageSize,
+                sortModel,
+            }).pipe(
+                catchError(() => of(null)),
+            );
+        }),
+        shareReplay(1),
+    );
+
+    protected onPageChange(event: PageEvent) {
+        this.pageEvent$.next(event);
+    }
 }

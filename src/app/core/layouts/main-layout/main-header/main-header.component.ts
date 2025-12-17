@@ -10,7 +10,7 @@ import { TextOrPipe } from "../../../../shared/pipes/text-or.pipe";
     templateUrl: "main-header.component.html",
 })
 export class MainHeaderComponent implements AfterViewInit {
-    private readonly platformService = inject(PlatformService);
+    protected readonly platformService = inject(PlatformService);
     private readonly renderer = inject(Renderer2);
 
     private readonly authService = inject(AuthService);

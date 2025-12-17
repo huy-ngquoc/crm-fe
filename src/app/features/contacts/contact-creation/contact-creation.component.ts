@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { PlatformService } from "../../../core/services/platform.service";
-import { UserService } from "../../users/data/user.service";
 import { MatSnackBar, MatSnackBarModule } from "@angular/material/snack-bar";
 import { Router, RouterLink } from "@angular/router";
 import { Salutation, salutationList } from "../../users/data/user.model";
@@ -104,7 +103,7 @@ export class ContactCreationComponent {
         }
 
         this.contactService.create(this.creationForm.getRawValue()).subscribe({
-            next: _res => {
+            next: () => {
                 this.snackBar.open("Contact created successfully!", "Close", { duration: 3000 });
                 this.router.navigate(["/contacts"]);
             },

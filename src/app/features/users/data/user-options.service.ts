@@ -1,4 +1,4 @@
-import { Inject, inject, Injectable, Optional, signal } from "@angular/core";
+import { inject, Injectable, signal } from "@angular/core";
 import { InjectionToken } from '@angular/core';
 import { UserService } from "./user.service";
 import { UserSelectionFilterCriteria, UserInfoForSelection } from "./user.model";
@@ -24,18 +24,11 @@ export class UserOptionsService {
     private readonly filterCriteria: UserSelectionFilterCriteria = {
         pageIndex: 0,
         pageSize: 20,
+        permissions: inject(UserOptionsService.USER_PERMISSIONS_TOKEN, { optional: true }),
+        isManager: inject(UserOptionsService.IS_MANAGER_TOKEN, { optional: true }),
+        isAssignedToContact: inject(UserOptionsService.IS_ASSIGNED_TO_CONTACT, { optional: true }),
+        isAssignedToSaleOrder: inject(UserOptionsService.IS_ASSIGNED_TO_SALE_ORDER, { optional: true }),
     };
-
-    public constructor(
-        @Optional() @Inject(UserOptionsService.USER_PERMISSIONS_TOKEN) permissions?: Permission[] | null,
-        @Optional() @Inject(UserOptionsService.IS_MANAGER_TOKEN) isManager?: boolean | null,
-        @Optional() @Inject(UserOptionsService.IS_ASSIGNED_TO_CONTACT) isAssignedToContact?: boolean | null,
-        @Optional() @Inject(UserOptionsService.IS_ASSIGNED_TO_SALE_ORDER) isAssignedToSaleOrder?: boolean | null,) {
-        this.filterCriteria.permissions = permissions;
-        this.filterCriteria.isManager = isManager;
-        this.filterCriteria.isAssignedToContact = isAssignedToContact;
-        this.filterCriteria.isAssignedToSaleOrder = isAssignedToSaleOrder;
-    }
 
     public loadNextUsers() {
         if (this._isLoading() || this.isLastPage) {

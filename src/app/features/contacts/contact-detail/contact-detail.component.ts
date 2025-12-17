@@ -13,10 +13,10 @@ import { catchError, of, shareReplay, switchMap } from "rxjs";
     templateUrl: "contact-detail.component.html",
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
-        TextOrPipe,
         RouterLink,
-        SafeDatePipe,
         LoadingIndicator,
+        SafeDatePipe,
+        TextOrPipe,
     ],
 })
 export class ContactDetailComponent {
