@@ -58,7 +58,7 @@ export class NewContactsWidgetComponent {
         tap(() => this._isLoading.set(true)),
         switchMap(event => {
             const sortModel: SortModel = {
-                name: "createdBy",
+                name: "createdAt",
                 asc: false,
             }
 
@@ -83,7 +83,7 @@ export class NewContactsWidgetComponent {
     protected onSelectSizeChange(event: MatSelectChange<number>) {
         const newSize = event.value
         if (!Number.isSafeInteger(newSize)) {
-            throw new Error("Value is not an integer");
+            throw new Error("Size value is not an integer");
         }
 
         this.pageSizeChangeEvent$.next(event.value);

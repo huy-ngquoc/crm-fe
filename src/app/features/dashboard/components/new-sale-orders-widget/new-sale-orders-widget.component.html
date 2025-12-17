@@ -1,0 +1,58 @@
+<mat-card class="h-100 mat-elevation-z2">
+    <mat-card-header>
+        <div mat-card-avatar class="example-header-image d-flex align-items-center justify-content-center bg-light">
+            <mat-icon color="primary">shopping_bag</mat-icon>
+        </div>
+        <mat-card-title>Newest Sale orders</mat-card-title>
+        <mat-card-subtitle>Overview of newest sale orders</mat-card-subtitle>
+    </mat-card-header>
+
+    @let isLoading = this.isLoading();
+    @if (isLoading) {
+        <mat-progress-bar mode="indeterminate" />
+    }
+
+    <mat-card-content>
+        <table mat-table [dataSource]="dataSource()" class="w-100 table-hover">
+            <ng-container matColumnDef="id">
+                <th mat-header-cell *matHeaderCellDef>ID</th>
+                <td mat-cell *matCellDef="let saleOrder">{{ saleOrder.id }}</td>
+            </ng-container>
+            <ng-container matColumnDef="subject">
+                <th mat-header-cell *matHeaderCellDef>Subject</th>
+                <td mat-cell *matCellDef="let saleOrder">{{ saleOrder.subject }}</td>
+            </ng-container>
+            <ng-container matColumnDef="status">
+                <th mat-header-cell *matHeaderCellDef>Status</th>
+                <td mat-cell *matCellDef="let saleOrder">
+                    {{ saleOrder.status }}
+                </td>
+            </ng-container>
+            <ng-container matColumnDef="createdAt">
+                <th mat-header-cell *matHeaderCellDef>Created at</th>
+                <td mat-cell *matCellDef="let saleOrder">
+                    {{ saleOrder.createdAt | safeDate: "dd/MM/yyy HH:mm:ss" | textOr: "-" }}
+                </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+            <tr class="mat-row" *matNoDataRow>
+                <td class="mat-cell text-center p-3" [attr.colspan]="displayedColumns.length">No data found!</td>
+            </tr>
+        </table>
+    </mat-card-content>
+
+    <mat-divider />
+
+    <mat-card-actions align="end" class="px-3 py-2">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="density-compact">
+            <mat-label>Size</mat-label>
+            <mat-select [value]="3" (selectionChange)="onSelectSizeChange($event)" [disabled]="isLoading">
+                <mat-option [value]="3">3 rows</mat-option>
+                <mat-option [value]="5">5 rows</mat-option>
+                <mat-option [value]="10">10 rows</mat-option>
+            </mat-select>
+        </mat-form-field>
+    </mat-card-actions>
+</mat-card>

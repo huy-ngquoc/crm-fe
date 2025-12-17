@@ -14,6 +14,7 @@ import { catchError, map, of, shareReplay, startWith, Subject, switchMap } from 
 import { defaultPageSize } from "../../shared/models/pagination.model";
 import { SortModel } from "../../shared/models/sort.model";
 import { NewContactsWidgetComponent } from "./components/new-contacts-widget/new-contacts-widget.component";
+import { NewSaleOrdersWidgetComponent } from "./components/new-sale-orders-widget/new-sale-orders-widget.component";
 
 @Component({
     standalone: true,
@@ -26,6 +27,7 @@ import { NewContactsWidgetComponent } from "./components/new-contacts-widget/new
         MatPaginatorModule,
         MatCardModule,
         NewContactsWidgetComponent,
+        NewSaleOrdersWidgetComponent,
     ],
     providers: [provideCharts(withDefaultRegisterables())],
 })
