@@ -1,10 +1,11 @@
-import { Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from "@angular/core";
 
 @Component({
     standalone: true,
-    selector: "app-main-footer",
-    imports: [],
     templateUrl: "main-footer.component.html",
+    selector: "app-main-footer",
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [],
 })
 export class MainFooterComponent {
 }

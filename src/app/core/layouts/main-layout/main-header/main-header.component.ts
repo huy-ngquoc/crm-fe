@@ -1,13 +1,14 @@
-import { AfterViewInit, Component, inject, Renderer2 } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, inject, Renderer2 } from "@angular/core";
 import { PlatformService } from "../../../services/platform.service";
 import { AuthService } from "../../../services/auth.service";
 import { TextOrPipe } from "../../../../shared/pipes/text-or.pipe";
 
 @Component({
     standalone: true,
-    selector: "app-main-header",
-    imports: [TextOrPipe],
     templateUrl: "main-header.component.html",
+    selector: "app-main-header",
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [TextOrPipe],
 })
 export class MainHeaderComponent implements AfterViewInit {
     protected readonly platformService = inject(PlatformService);

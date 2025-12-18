@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from "@angular/common";
-import { Component, ContentChild, inject, Input, OnInit, TemplateRef } from "@angular/core";
+import { ChangeDetectionStrategy, Component, ContentChild, inject, Input, OnInit, TemplateRef } from "@angular/core";
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 import { LoadingService } from "../../../services/loading.service";
 import { RouteConfigLoadEnd, RouteConfigLoadStart, Router } from "@angular/router";
@@ -8,6 +8,7 @@ import { RouteConfigLoadEnd, RouteConfigLoadStart, Router } from "@angular/route
     standalone: true,
     selector: "loading-indicator",
     templateUrl: "loading-indicator.component.html",
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         MatProgressSpinnerModule,
         NgTemplateOutlet,
@@ -26,20 +27,22 @@ export class LoadingIndicator implements OnInit {
     public readonly customLoadingIndicator: TemplateRef<unknown> | null = null;
 
     public ngOnInit(): void {
-        if (this.detectRouteTransitions) {
-            this.router.events
-                .pipe()
-                .subscribe((
-                    event => {
-                        if (event instanceof RouteConfigLoadStart) {
-                            this.loadingService.loadingOn();
-                        } else if (event instanceof RouteConfigLoadEnd) {
-                            this.loadingService.loadingOff();
-                        } else {
-                            // Do nothing.
-                        }
-                    }
-                ));
+        if (!this.detectRouteTransitions) {
+            return;
         }
+
+        this.router.events
+            .pipe()
+            .subscribe((
+                event => {
+                    if (event instanceof RouteConfigLoadStart) {
+                        this.loadingService.loadingOn();
+                    } else if (event instanceof RouteConfigLoadEnd) {
+                        this.loadingService.loadingOff();
+                    } else {
+                        // Do nothing.
+                    }
+                }
+            ));
     }
 }
