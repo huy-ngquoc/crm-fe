@@ -2,7 +2,7 @@ import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../../environments/environment";
 import { Observable } from "rxjs";
-import { SaleOrderCreationFormRawValue, SaleOrderCreationRequest, SaleOrderDetailinfo, SaleOrderListFilterCriteria, SaleOrderPagedModel, SaleOrderUpdateFormRawValue, SaleOrderUpdateRequest } from "./sale-order.model";
+import { SaleOrderCreationFormRawValue, SaleOrderCreationRequest, SaleOrderDetailinfo, SaleOrderListFilterCriteria, SaleOrderPagedModel, SaleOrderUpdateFormRawValue, SaleOrderUpdateRequest, Status } from "./sale-order.model";
 import { DateUtil } from "../../../shared/utils/date.util";
 import { buildListParams, FilterValue } from "../../../shared/utils/http.util";
 
@@ -46,6 +46,10 @@ export class SaleOrderService {
         }
 
         return this.httpClient.post<void>(this.apiUrl, payload);
+    }
+
+    public countGroupedByStatus(): Observable<Record<Status, number>> {
+        return this.httpClient.get<Record<Status, number>>(`${this.apiUrl}/statuses`);
     }
 
     public update(id: number, formRawValue: SaleOrderUpdateFormRawValue): Observable<void> {

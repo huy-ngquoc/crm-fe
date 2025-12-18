@@ -15,6 +15,8 @@ import { defaultPageSize } from "../../shared/models/pagination.model";
 import { SortModel } from "../../shared/models/sort.model";
 import { NewContactsWidgetComponent } from "./components/new-contacts-widget/new-contacts-widget.component";
 import { NewSaleOrdersWidgetComponent } from "./components/new-sale-orders-widget/new-sale-orders-widget.component";
+import { CustomerSourceChartWidgetComponent } from "./components/customer-source-chart-widget/customer-source-chart-widget.component";
+import { SaleOrderSourceChartWidgetComponent } from "./components/sale-order-status-chart-widget/sale-order-status-chart-widget.component";
 
 @Component({
     standalone: true,
@@ -28,6 +30,8 @@ import { NewSaleOrdersWidgetComponent } from "./components/new-sale-orders-widge
         MatCardModule,
         NewContactsWidgetComponent,
         NewSaleOrdersWidgetComponent,
+        CustomerSourceChartWidgetComponent,
+        SaleOrderSourceChartWidgetComponent,
     ],
     providers: [provideCharts(withDefaultRegisterables())],
 })

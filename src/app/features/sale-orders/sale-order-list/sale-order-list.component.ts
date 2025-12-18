@@ -20,7 +20,7 @@ import { MatInputModule } from "@angular/material/input";
 import { MatSelectModule } from "@angular/material/select";
 import { MatTableModule } from "@angular/material/table";
 import { MatTooltipModule } from "@angular/material/tooltip";
-import { RouterLink } from "@angular/router";
+import { ActivatedRoute, RouterLink } from "@angular/router";
 import { ScrollNearEndDirective } from "../../../core/directives/scroll-near-end.directive";
 
 @Component({
@@ -50,6 +50,8 @@ import { ScrollNearEndDirective } from "../../../core/directives/scroll-near-end
     ]
 })
 export class SaleOrderListComponent {
+    private readonly activatedRoute = inject(ActivatedRoute);
+
     private readonly saleOrderService = inject(SaleOrderService);
 
     protected readonly platformService = inject(PlatformService);
@@ -64,7 +66,7 @@ export class SaleOrderListComponent {
     protected readonly filterForm = new FormGroup({
         q: new FormControl<string | null>(null),
         assignedToIds: new FormControl<number[] | null>(null),
-        statuses: new FormControl<Status[] | null>(null),
+        statuses: new FormControl<Status[] | null>(this.getInitialStatuses()),
         createdFrom: new FormControl<Date | null>(null),
         createdTo: new FormControl<Date | null>(null),
         updatedFrom: new FormControl<Date | null>(null),
@@ -140,5 +142,11 @@ export class SaleOrderListComponent {
 
     protected onEnterSearch() {
         this.enterSearch$.next();
+    }
+
+    private getInitialStatuses(): Status[] | null {
+        const source = this.activatedRoute.snapshot.queryParamMap.get("statuses");
+
+        return source ? [source as Status] : null;
     }
 }

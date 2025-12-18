@@ -36,23 +36,18 @@
                         "styles": [
                             "src/styles.scss",
                             "node_modules/bootstrap/dist/css/bootstrap.min.css",
-                            "node_modules/simple-datatables/dist/style.css",
                             "node_modules/startbootstrap-sb-admin/dist/css/styles.css",
                             "node_modules/@fortawesome/fontawesome-free/css/all.min.css"
                         ],
                         "scripts": [
                             "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js",
-                            "node_modules/startbootstrap-sb-admin/dist/js/scripts.js",
-                            "node_modules/simple-datatables/dist/index.js"
+                            "node_modules/startbootstrap-sb-admin/dist/js/scripts.js"
                         ],
                         "server": "src/main.server.ts",
                         "outputMode": "server",
                         "ssr": {
                             "entry": "src/server.ts"
-                        },
-                        "allowedCommonJsDependencies": [
-                            "simple-datatables"
-                        ]
+                        }
                     },
                     "configurations": {
                         "production": {

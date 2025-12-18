@@ -10,9 +10,10 @@ import {
     ContactSelectionFilterCriteria,
     ContactSelectionPagedModel,
     ContactUpdateFormRawValue,
-    ContactUpdateRequest
+    ContactUpdateRequest,
+    LeadSource
 } from "./contact.model";
-import { Observable } from "rxjs";
+import { map, Observable } from "rxjs";
 import { DateUtil } from "../../../shared/utils/date.util";
 import { buildListParams, FilterValue } from "../../../shared/utils/http.util";
 
@@ -46,6 +47,10 @@ export class ContactService {
 
     public findById(id: number): Observable<ContactDetailInfo> {
         return this.httpClient.get<ContactDetailInfo>(`${this.apiUrl}/${id}`);
+    }
+
+    public countGroupedByLeadSource(): Observable<Record<LeadSource, number>> {
+        return this.httpClient.get<Record<LeadSource, number>>(`${this.apiUrl}/lead-sources`);
     }
 
     public create(formRawValue: ContactCreationFormRawValue): Observable<void> {

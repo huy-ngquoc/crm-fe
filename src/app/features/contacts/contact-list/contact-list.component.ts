@@ -15,7 +15,7 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatIconModule } from "@angular/material/icon";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatTableModule } from "@angular/material/table";
-import { RouterLink } from "@angular/router";
+import { ActivatedRoute, RouterLink } from "@angular/router";
 import { MatSelectModule } from "@angular/material/select";
 import { MatInputModule } from "@angular/material/input";
 import { MatTooltipModule } from "@angular/material/tooltip";
@@ -50,6 +50,8 @@ import { UserOptionsService } from "../../users/data/user-options.service";
     ]
 })
 export class ContactListComponent {
+    private readonly activatedRoute = inject(ActivatedRoute);
+
     private readonly contactService = inject(ContactService);
 
     protected readonly platformService = inject(PlatformService);
@@ -63,7 +65,7 @@ export class ContactListComponent {
 
     protected readonly filterForm = new FormGroup({
         q: new FormControl<string | null>(null),
-        leadSources: new FormControl<LeadSource[] | null>(null),
+        leadSources: new FormControl<LeadSource[] | null>(this.getInitialLeadSources()),
         assignedToIds: new FormControl<number[] | null>(null),
         createdFrom: new FormControl<Date | null>(null),
         createdTo: new FormControl<Date | null>(null),
@@ -140,5 +142,11 @@ export class ContactListComponent {
 
     protected onEnterSearch() {
         this.enterSearch$.next();
+    }
+
+    private getInitialLeadSources(): LeadSource[] | null {
+        const source = this.activatedRoute.snapshot.queryParamMap.get("leadSources");
+
+        return source ? [source as LeadSource] : null;
     }
 }

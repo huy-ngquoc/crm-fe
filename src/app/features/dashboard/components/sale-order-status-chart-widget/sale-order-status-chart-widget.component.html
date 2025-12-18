@@ -1,0 +1,43 @@
+<mat-card class="h-100 mat-elevation-z2">
+    <mat-card-header>
+        <div mat-card-avatar class="example-header-image d-flex align-items-center justify-content-center bg-light">
+            <mat-icon color="primary">supervised_user_circle</mat-icon>
+        </div>
+        <mat-card-title>Amount sale orders</mat-card-title>
+        <mat-card-subtitle>Grouped by Status</mat-card-subtitle>
+    </mat-card-header>
+
+    @let isLoading = this.isLoading();
+    @if (isLoading) {
+        <mat-progress-bar mode="indeterminate" />
+    }
+
+    <mat-card-content class="h-100">
+        @if (this.platformService.isBrowser()) {
+            @if (isLoading) {
+                <div class="d-flex flex-column justify-content-center align-items-center h-100 py-5">
+                    <mat-icon class="text-secondary opacity-50" style="transform: scale(1.5)">hourglass_empty</mat-icon>
+                    <p class="text-secondary mt-3 small">Loading...</p>
+                </div>
+            } @else {
+                @let chartData = this.chartData();
+                @if (chartData != null) {
+                    <div class="h-100 w-100" style="min-height: 300px">
+                        <canvas
+                            baseChart
+                            type="bar"
+                            [data]="chartData"
+                            [options]="this.chartOptions"
+                            (chartClick)="this.onChartClick($event)"
+                        ></canvas>
+                    </div>
+                } @else {
+                    <div class="d-flex flex-column justify-content-center align-items-center h-100 py-5">
+                        <mat-icon class="text-secondary opacity-50" style="transform: scale(2)">bar_chart</mat-icon>
+                        <p class="text-secondary mt-3">No data available.</p>
+                    </div>
+                }
+            }
+        }
+    </mat-card-content>
+</mat-card>

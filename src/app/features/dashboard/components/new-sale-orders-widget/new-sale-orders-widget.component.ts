@@ -1,7 +1,6 @@
 import { CommonModule } from "@angular/common";
 import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from "@angular/core";
 import { MatTableModule } from "@angular/material/table";
-import { ContactService } from "../../../contacts/data/contact.service";
 import { MatPaginator } from "@angular/material/paginator";
 import { catchError, finalize, map, of, shareReplay, startWith, Subject, switchMap, tap } from "rxjs";
 import { defaultPageSize } from "../../../../shared/models/pagination.model";
