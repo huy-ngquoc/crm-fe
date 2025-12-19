@@ -3,89 +3,140 @@
     <li class="breadcrumb-item active">Dashboard</li>
 </ol>
 
-<div class="row">
-    <div class="col-xl-3 col-md-6">
-        <div class="card bg-primary text-white mb-4">
-            <div class="card-body">Primary Card</div>
-            <div class="card-footer d-flex align-items-center justify-content-between">
-                <a class="small text-white stretched-link" href="#">View Details</a>
-                <div class="small text-white"><i class="fas fa-angle-right"></i></div>
-            </div>
-        </div>
-    </div>
-    <div class="col-xl-3 col-md-6">
-        <div class="card bg-warning text-white mb-4">
-            <div class="card-body">Warning Card</div>
-            <div class="card-footer d-flex align-items-center justify-content-between">
-                <a class="small text-white stretched-link" href="#">View Details</a>
-                <div class="small text-white"><i class="fas fa-angle-right"></i></div>
-            </div>
-        </div>
-    </div>
-    <div class="col-xl-3 col-md-6">
-        <div class="card bg-success text-white mb-4">
-            <div class="card-body">Success Card</div>
-            <div class="card-footer d-flex align-items-center justify-content-between">
-                <a class="small text-white stretched-link" href="#">View Details</a>
-                <div class="small text-white"><i class="fas fa-angle-right"></i></div>
-            </div>
-        </div>
-    </div>
-    <div class="col-xl-3 col-md-6">
-        <div class="card bg-danger text-white mb-4">
-            <div class="card-body">Danger Card</div>
-            <div class="card-footer d-flex align-items-center justify-content-between">
-                <a class="small text-white stretched-link" href="#">View Details</a>
-                <div class="small text-white"><i class="fas fa-angle-right"></i></div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="row">
-    <div class="col-xl-6">
-        <div class="card mb-4" style="height: 360px">
-            <div class="card-header">
-                <i class="fas fa-chart-area me-1"></i>
-                Area Chart (Chart.js v4)
-            </div>
-            <div class="card-body" style="height: 300px">
-                @if (this.platformService.isBrowser()) {
-                    <canvas baseChart type="line" [data]="lineChartData" [options]="lineChartOptions"></canvas>
-                }
-            </div>
-        </div>
-    </div>
-
-    <div class="col-xl-6">
-        <div class="card mb-4" style="height: 360px">
-            <div class="card-header">
-                <i class="fas fa-chart-bar me-1"></i>
-                Bar Chart (Chart.js v4)
-            </div>
-            <div class="card-body" style="height: 300px">
-                @if (this.platformService.isBrowser()) {
-                    <canvas baseChart type="bar" [data]="barChartData" [options]="barChartOptions"></canvas>
-                }
-            </div>
-        </div>
-    </div>
-</div>
-
 <div class="row r-3">
-    <div class="col-xl-6 col-12 mb-3">
-        <app-customer-source-chart-widget />
-    </div>
-    <div class="col-xl-6 col-12 mb-3">
-        <app-new-contacts-widget />
-    </div>
+    <ng-template #loadingTpl>
+        <div class="col-12">
+            <p class="alert alert-secondary">Loading statistic...</p>
+        </div>
+    </ng-template>
+
+    <ng-template #errorTpl>
+        <div class="col-12">
+            <p class="alert alert-danger">Error fetching statistic...</p>
+        </div>
+    </ng-template>
+
+    @if (this.hasContactPermission && this.hasSalePermission) {
+        @let statistic = this.generalStatistic();
+        @if (statistic != null) {
+            <div class="col-xl-4 col-12">
+                <div class="card bg-primary text-white mb-4">
+                    <div class="card-body">Total contacts</div>
+                    <div class="card-footer d-flex align-items-center justify-content-between">
+                        <span class="h4">
+                            <span class="h4">
+                                {{ statistic.amountContacts }}
+                            </span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-4 col-12">
+                <div class="card bg-secondary text-white mb-4">
+                    <div class="card-body">Total valid orders this month</div>
+                    <div class="card-footer d-flex align-items-center justify-content-between">
+                        <span class="h4">
+                            <span class="h4">{{ statistic.amountOrdersApprovedAndDeliveredThisMonth }}</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-4 col-12">
+                <div class="card bg-success text-white mb-4">
+                    <div class="card-body">Total income this month</div>
+                    <div class="card-footer d-flex align-items-center justify-content-between">
+                        <span class="h4">
+                            <span class="h4">{{ statistic.sumIncomeFromOrdersApprovedAndDelivered }}</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        } @else if (this.isGeneralStatisticLoading()) {
+            <ng-container *ngTemplateOutlet="loadingTpl"></ng-container>
+        } @else {
+            <ng-container *ngTemplateOutlet="errorTpl"></ng-container>
+        }
+    } @else if (this.hasContactPermission) {
+        @let statistic = this.contactStatistic();
+        @if (statistic != null) {
+            <div class="col-xl-6 col-12">
+                <div class="card bg-primary text-white mb-4">
+                    <div class="card-body">Total contacts</div>
+                    <div class="card-footer d-flex align-items-center justify-content-between">
+                        <span class="h4">
+                            <span class="h4">{{ statistic.amountContacts }}</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-6 col-12">
+                <div class="card bg-success text-white mb-4">
+                    <div class="card-body">Total income this month</div>
+                    <div class="card-footer d-flex align-items-center justify-content-between">
+                        <span class="h4">
+                            <span class="h4">{{ statistic.sumIncomeFromOrdersApprovedAndDelivered }}</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        } @else if (this.isContactStatisticLoading()) {
+            <ng-container *ngTemplateOutlet="loadingTpl"></ng-container>
+        } @else {
+            <ng-container *ngTemplateOutlet="errorTpl"></ng-container>
+        }
+    } @else if (this.hasSalePermission) {
+        @let statistic = this.saleOrderStatistic();
+        @if (statistic != null) {
+            <div class="col-xl-6 col-12">
+                <div class="card bg-secondary text-white mb-4">
+                    <div class="card-body">Total valid orders this month</div>
+                    <div class="card-footer d-flex align-items-center justify-content-between">
+                        <span class="h4">
+                            <span class="h4">{{ statistic.amountOrdersApprovedAndDeliveredThisMonth }}</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-6 col-12">
+                <div class="card bg-success text-white mb-4">
+                    <div class="card-body">Total income this month</div>
+                    <div class="card-footer d-flex align-items-center justify-content-between">
+                        <span class="h4">
+                            <span class="h4">{{ statistic.sumIncomeFromOrdersApprovedAndDelivered }}</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        } @else if (this.isSaleOrderStatisticLoading()) {
+            <ng-container *ngTemplateOutlet="loadingTpl"></ng-container>
+        } @else {
+            <ng-container *ngTemplateOutlet="errorTpl"></ng-container>
+        }
+    } @else {
+        <div class="col-12">
+            <p class="alert alert-info">No statistic to display</p>
+        </div>
+    }
 </div>
 
-<div class="row r-3">
-    <div class="col-xl-6 col-12 mb-3">
-        <app-sale-order-status-chart-widget />
+@if (hasContactPermission) {
+    <div class="row r-3">
+        <div class="col-xl-6 col-12 mb-3">
+            <app-customer-source-chart-widget />
+        </div>
+        <div class="col-xl-6 col-12 mb-3">
+            <app-new-contacts-widget />
+        </div>
     </div>
-    <div class="col-xl-6 col-12 mb-3">
-        <app-new-sale-orders-widget />
+}
+
+@if (hasSalePermission) {
+    <div class="row r-3">
+        <div class="col-xl-6 col-12 mb-3">
+            <app-sale-order-status-chart-widget />
+        </div>
+        <div class="col-xl-6 col-12 mb-3">
+            <app-new-sale-orders-widget />
+        </div>
     </div>
-</div>
+}
