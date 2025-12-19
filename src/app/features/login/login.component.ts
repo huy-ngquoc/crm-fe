@@ -1,7 +1,9 @@
 import { Component, inject } from "@angular/core";
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from "@angular/forms";
 import { AuthService, LoginRequestDto } from "../../core/services/auth.service";
 import { ActivatedRoute, Router } from "@angular/router";
+import { LoadingService } from "../../core/services/loading.service";
+import { HttpErrorResponse } from "@angular/common/http";
 
 @Component({
     standalone: true,
@@ -11,21 +13,28 @@ import { ActivatedRoute, Router } from "@angular/router";
 export class LoginComponent {
     private readonly router = inject(Router);
     private readonly route = inject(ActivatedRoute);
+
+    protected readonly loadingService = inject(LoadingService);
+
     private readonly authService = inject(AuthService);
 
-    protected readonly form: FormGroup;
+    protected readonly loginForm = new FormGroup({
+        username: new FormControl("", {
+            validators: [Validators.required],
+            nonNullable: true,
+        }),
+        password: new FormControl("", {
+            validators: [Validators.required],
+            nonNullable: true,
+        }),
+    });
 
-    public constructor() {
-        const formBuilder = inject(FormBuilder);
+    protected loginErrorType: "auth" | "server" | "network" | null = null;
 
-        this.form = formBuilder.group({
-            username: ["", Validators.required],
-            password: ["", Validators.required],
-        });
-    }
+    protected onLogin(): void {
+        this.loginErrorType = null;
 
-    protected submit(): void {
-        const val = this.form.value;
+        const val = this.loginForm.getRawValue();
 
         const requestDto: LoginRequestDto = {
             username: val.username,
@@ -37,7 +46,16 @@ export class LoginComponent {
                 const returnUrl = this.route.snapshot.queryParamMap.get("redirect") ?? "/";
                 this.router.navigateByUrl(returnUrl);
             },
-            error: () => {
+            error: (err: HttpErrorResponse) => {
+                if (err.status === 401) {
+                    this.loginErrorType = "auth";
+                }
+                else if (err.status >= 500) {
+                    this.loginErrorType = "server";
+                }
+                else {
+                    this.loginErrorType = "network";
+                }
             },
         });
     }

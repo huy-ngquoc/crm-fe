@@ -43,15 +43,20 @@ export class AuthService {
 
     public login(requestDto: LoginRequestDto): Observable<AuthTokenResponseDto> {
         return this.httpClient
-            .post<AuthTokenResponseDto>(`${environment.authBaseUrl}/login`, requestDto).pipe(
-                tap((responseDto: AuthTokenResponseDto) => {
-                    localStorage.setItem(AuthService.ACCESS_KEY, responseDto.accessToken);
-                    localStorage.setItem(AuthService.REFRESH_KEY, responseDto.refreshToken);
-                    localStorage.setItem(AuthService.USERNAME_KEY, responseDto.username);
-                    localStorage.setItem(AuthService.FULLNAME_KEY, responseDto.fullName);
-                }),
-                shareReplay(),
-            );
+            .post<AuthTokenResponseDto>(
+                `${environment.authBaseUrl}/login`,
+                requestDto,
+                {
+                    context: new HttpContext().set(SKIP_AUTH, true),
+                }).pipe(
+                    tap((responseDto: AuthTokenResponseDto) => {
+                        localStorage.setItem(AuthService.ACCESS_KEY, responseDto.accessToken);
+                        localStorage.setItem(AuthService.REFRESH_KEY, responseDto.refreshToken);
+                        localStorage.setItem(AuthService.USERNAME_KEY, responseDto.username);
+                        localStorage.setItem(AuthService.FULLNAME_KEY, responseDto.fullName);
+                    }),
+                    shareReplay(1),
+                );
     }
 
     public logout(): void {

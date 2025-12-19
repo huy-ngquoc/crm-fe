@@ -3,20 +3,46 @@
 </div>
 
 <div class="card-body">
-    <form [formGroup]="form" (ngSubmit)="submit()">
+    @if (this.loginErrorType === "auth") {
+        <p class="alert alert-danger">Invalid credentials, please check input and try again.</p>
+    } @else if (this.loginErrorType === "server") {
+        <p class="alert alert-danger">Server error, please try again later.</p>
+    } @else if (this.loginErrorType === "network") {
+        <p class="alert alert-danger">Network error, please check the network and try again.</p>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="this.onLogin()">
         <div class="form-floating mb-3">
-            <input id="inputUsername" class="form-control" name="username" formControlName="username" type="text"
-                placeholder="Username" />
+            <input
+                id="inputUsername"
+                class="form-control"
+                name="username"
+                formControlName="username"
+                type="text"
+                placeholder="Username"
+            />
             <label for="inputUsername">Username</label>
         </div>
         <div class="form-floating mb-3">
-            <input id="inputPassword" class="form-control" name="password" formControlName="password" type="password"
-                placeholder="Password" />
+            <input
+                id="inputPassword"
+                class="form-control"
+                name="password"
+                formControlName="password"
+                type="password"
+                placeholder="Password"
+            />
             <label for="inputPassword">Password</label>
         </div>
+
+        @let isLoading = this.loadingService.isLoading();
         <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
-            <a class="small" href="password.html">Forget password?</a>
-            <button type="submit" class="btn btn-primary">Login</button>
+            <button type="submit" class="btn btn-primary" [disabled]="this.loginForm.invalid || isLoading">
+                @if (isLoading) {
+                    <span class="spinner-border spinner-border-sm me-1"></span>
+                }
+                Login
+            </button>
         </div>
     </form>
 </div>

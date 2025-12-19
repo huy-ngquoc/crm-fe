@@ -1,18 +1,11 @@
-import { ChangeDetectionStrategy, Component, ViewChild, inject, signal, viewChild } from "@angular/core";
-import { ChartConfiguration } from "chart.js";
+import { ChangeDetectionStrategy, Component, inject, signal } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { provideCharts, withDefaultRegisterables, BaseChartDirective } from "ng2-charts";
+import { provideCharts, withDefaultRegisterables } from "ng2-charts";
 import { PlatformService } from "../../core/services/platform.service";
-import { MatTableDataSource } from "@angular/material/table";
-import { MatPaginator, PageEvent } from "@angular/material/paginator";
 import { MatTableModule } from '@angular/material/table';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatCardModule } from '@angular/material/card';
-import { ContactService } from "../contacts/data/contact.service";
-import { SaleOrderService } from "../sale-orders/data/sale-order.service";
-import { catchError, finalize, map, of, shareReplay, startWith, Subject, switchMap } from "rxjs";
-import { defaultPageSize } from "../../shared/models/pagination.model";
-import { SortModel } from "../../shared/models/sort.model";
+import { catchError, finalize, of } from "rxjs";
 import { NewContactsWidgetComponent } from "./components/new-contacts-widget/new-contacts-widget.component";
 import { NewSaleOrdersWidgetComponent } from "./components/new-sale-orders-widget/new-sale-orders-widget.component";
 import { CustomerSourceChartWidgetComponent } from "./components/customer-source-chart-widget/customer-source-chart-widget.component";
@@ -21,7 +14,6 @@ import { StatisticService } from "../statistic/data/statistic.service";
 import { AuthService } from "../../core/services/auth.service";
 import { Permission } from "../../core/enums/permission.enum";
 import { toSignal } from "@angular/core/rxjs-interop";
-import { TextOrPipe } from "../../shared/pipes/text-or.pipe";
 
 @Component({
     standalone: true,
